@@ -1,0 +1,43 @@
+/* PARETİZ ext module: front3d — 3B Pareto Cephesi / 3D Pareto Front. Colours come from paretiz-theme.css tokens. */
+.ext-panel.f3-panel { width: min(1000px, calc(100% - 28px)); max-height: calc(100% - 80px); }
+.f3-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 12.5px; color: var(--ink, #2d2925); }
+.f3-top, .f3-bottom { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.f3-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; min-width: 0; }
+.f3-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 100%; color: var(--muted, #6f665c); font-size: 11.5px; }
+.f3-field[hidden] { display: none; }
+.f3-run { flex: 1 1 260px; }
+.f3-axes { flex: 2 1 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.f3-axes select { width: 100%; }
+.f3-row { display: flex; gap: 6px; min-width: 0; }
+.f3-root select, .f3-root input[type="text"] { font: inherit; font-size: 12.5px; min-height: 30px; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid var(--line2, #ece2d4); border-radius: 7px; background: var(--panel, #fff); color: var(--ink, #2d2925); }
+.f3-runsel { width: 100%; }
+.f3-cand { width: 110px; text-transform: uppercase; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.f3-btn { font: inherit; font-weight: 600; min-height: 30px; border: 1px solid var(--line2, #ece2d4); background: var(--panel3, #f5efe4); color: var(--ink, #2d2925); border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.f3-btn:hover { border-color: var(--teal, #1f9b8e); }
+.f3-btn.primary { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.f3-root button:focus-visible, .f3-root input:focus-visible, .f3-root select:focus-visible, .f3-view:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.f3-check { display: inline-flex; align-items: center; gap: 5px; color: var(--ink2, #524c45); min-height: 30px; }
+.f3-note, .f3-small { margin: 0; color: var(--muted, #6f665c); line-height: 1.45; }
+.f3-small { font-size: 11px; overflow-wrap: anywhere; }
+.f3-err { margin: 0; color: var(--final-no, #9a4a33); overflow-wrap: anywhere; }
+.f3-stage { position: relative; width: 100%; height: clamp(300px, 58vh, 640px); border-radius: 10px; overflow: hidden; border: 1px solid var(--line, #e3d7c6); background: var(--bg2, #efe8dd); }
+.f3-stage[hidden] { display: none; }
+.f3-view { position: absolute; inset: 0; touch-action: none; }
+.f3-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.f3-tip { position: absolute; z-index: 2; pointer-events: none; min-width: 150px; max-width: min(260px, calc(100% - 12px)); padding: 7px 9px; border-radius: 9px; background: var(--panel, #fff); color: var(--ink, #2d2925); border: 1px solid var(--line, #e3d7c6); box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 11.5px; }
+.f3-tip strong { display: block; margin-bottom: 3px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.f3-tip div { display: flex; gap: 6px; align-items: baseline; }
+.f3-tip span { color: var(--muted, #6f665c); min-width: 64px; }
+.f3-tip small { color: var(--muted, #6f665c); }
+.f3-msg { position: absolute; inset: auto 10px 10px 10px; margin: 0; padding: 8px; border-radius: 8px; background: var(--panel, #fff); color: var(--final-no, #9a4a33); }
+.f3-views { display: flex; flex-wrap: wrap; gap: 6px; }
+.f3-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.f3-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--muted, #6f665c); min-width: 0; }
+.f3-ramp { display: inline-block; width: 120px; max-width: 30vw; height: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); }
+.f3-ramp-lab { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--ink2, #524c45); }
+.f3-chip { display: inline-flex; align-items: center; gap: 4px; }
+.f3-chip i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+@media (max-width: 720px) {
+  .f3-stage { height: clamp(260px, 48vh, 440px); }
+  .f3-run { flex-basis: 100%; }
+}

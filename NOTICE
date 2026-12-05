@@ -1,0 +1,61 @@
+PARETİZ
+Copyright (c) 2026, Yusuf Eminoğlu
+Licensed under the BSD 3-Clause License (see LICENSE).
+
+Third-party software bundled with this distribution
+----------------------------------------------------
+
+The platform's web client loads the following libraries and fonts from
+platform/static/vendor/ so that it works without network access. Each is
+distributed unmodified, under its own licence, whose full text sits next to it.
+
+1. MapLibre GL JS 4.7.1
+   platform/static/vendor/maplibre-gl-4.7.1/
+   BSD 3-Clause License. Copyright (c) 2023, MapLibre contributors; portions
+   Copyright (c) 2020, Mapbox, with further bundled notices (Evan Wallace,
+   Mike Bostock and others) reproduced in LICENSE.txt in that folder.
+
+2. Apache ECharts 5.4.3
+   platform/static/vendor/echarts-5.4.3/
+   Apache License 2.0. Copyright The Apache Software Foundation.
+   Licence: LICENSE in that folder.
+
+3. three.js 0.160.0
+   platform/static/vendor/three-0.160.0/
+   MIT License. Copyright (c) 2010-2023 three.js authors.
+   Licence: LICENSE in that folder.
+
+4. KaTeX 0.16.9 (with the auto-render extension and its fonts)
+   platform/static/vendor/katex-0.16.9/
+   MIT License. Copyright (c) 2013-2020 Khan Academy and other contributors.
+   Licence: LICENSE in that folder.
+
+5. Fonts, packaged by Fontsource
+   platform/static/vendor/fonts/
+   - DM Sans                 SIL Open Font License 1.1 (LICENSE-dm-sans-OFL.txt)
+   - DM Serif Display        SIL Open Font License 1.1 (LICENSE-dm-serif-display-OFL.txt)
+   - JetBrains Mono          SIL Open Font License 1.1 (LICENSE-jetbrains-mono-OFL.txt)
+
+Python dependencies (numpy, scipy, pandas, HiGHS/highspy, OR-Tools, pymoo,
+FastAPI, geopandas, shapely, h3, ReportLab, matplotlib and others listed in
+pyproject.toml) are installed by the user and are not redistributed here.
+
+Data
+----
+
+No data are included. The İzmir study inputs used during development
+(buildings, population, parks, administrative boundaries, the pedestrian
+network and derived tables) belong to their owners, mainly İzmir Metropolitan
+Municipality (İBB), and are not part of this distribution. Layers fetched at
+run time from OpenStreetMap (Overpass API) are (c) OpenStreetMap contributors,
+ODbL 1.0; users who store or redistribute them must follow that licence.
+
+Methods
+-------
+
+The model implements published methods, cited in the documentation and in the
+module docstrings: NSGA-II (Deb et al. 2002) through pymoo (Blank and Deb
+2020); CVaR (Rockafellar and Uryasev 2000); the ε-constraint method with
+AUGMECON2 (Mavrotas and Florios 2013); MCLP (Church and ReVelle 1974),
+p-median (Hakimi 1964) and p-center models; hypervolume, IGD+ and the additive
+ε indicator.

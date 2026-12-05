@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paretiz-core"
+dynamic = ["version"]
+description = "Capacity-constrained, network-based multi-objective park intervention portfolios (exact MIP reference + NSGA-II) and the PARETİZ planning-support platform."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Yusuf Eminoğlu" }]
+keywords = ["park planning", "green space", "multi-objective optimisation", "NSGA-II", "MILP",
+            "accessibility", "capacity-constrained allocation", "CVaR", "planning support system"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "numpy>=1.26,<3",
+  "scipy>=1.13,<2",
+  "pandas>=2.0",
+  "pyarrow>=15",
+  "highspy>=1.7",
+  "ortools>=9.10",
+  "pymoo>=0.6.1",
+  "psutil>=5.9",
+]
+
+[project.urls]
+Homepage = "https://geophilo1.gitlab.io/paretiz/"
+Documentation = "https://geophilo1.gitlab.io/paretiz/"
+Repository = "https://github.com/YusufEminoglu/paretiz"
+Mirror = "https://gitlab.com/geophilo1/paretiz"
+Issues = "https://github.com/YusufEminoglu/paretiz/issues"
+
+[project.optional-dependencies]
+# Spatial input adapters (paretiz_core.adapters) read GeoParquet with geopandas/shapely.
+geo = ["geopandas>=1.0,<2", "shapely>=2.0", "pyogrio>=0.7", "pyproj>=3.5"]
+# The planning-support platform in platform/ (FastAPI + MapLibre); mirrors platform/api/requirements.txt.
+platform = [
+  "fastapi>=0.110,<1",
+  "uvicorn[standard]>=0.27,<1",
+  "geopandas>=1.0,<2",
+  "shapely>=2.0",
+  "pyogrio>=0.7",
+  "pyproj>=3.5",
+  "h3>=4.1,<5",
+  "reportlab>=4,<5",
+  "matplotlib>=3.8,<4",
+  "openpyxl>=3.1",
+  "python-docx>=1.1",
+  "python-pptx>=0.6.23",
+  "pillow>=10",
+  "pymupdf>=1.24",
+]
+test = [
+  "paretiz-core[geo,platform]",
+  "pytest>=7.4",
+  "httpx2>=2.12,<3",
+  "pypdf>=4",
+]
+docs = ["mkdocs-material>=9.5", "pymdown-extensions>=10.0"]
+
+[tool.hatch.version]
+path = "src/paretiz_core/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/paretiz_core"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "platform", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "CITATION.cff", "pyproject.toml"]
+exclude = ["platform/.local", "platform/data"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "platform/tests"]
+pythonpath = ["platform"]
+addopts = "-ra -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["platform/static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E402", "E501", "E701", "E702", "E731", "E741"]

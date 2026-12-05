@@ -1,0 +1,45 @@
+# CI on every push: the data-independent test suite on two Python versions, a lint job and the
+# documentation site. Tests that need the private study data skip themselves (platform/tests/conftest.py).
+
+stages: [test, docs]
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  MPLBACKEND: "Agg"
+  PARETIZ_RAM_GUARD: "0"
+  PARETIZ_WARMUP: "0"
+
+cache:
+  paths: [.cache/pip]
+
+.test: &test
+  stage: test
+  script:
+    - python -m pip install -e ".[test]"
+    - python -m pytest -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+test:py312: {<<: *test, image: "python:3.12"}
+test:py313: {<<: *test, image: "python:3.13"}
+
+lint:
+  stage: test
+  image: "python:3.13"
+  allow_failure: true
+  script:
+    - python -m pip install ruff
+    - python -m ruff check src tests platform examples
+
+pages:
+  stage: docs
+  image: "python:3.13"
+  script:
+    - python -m pip install "mkdocs-material>=9.5" "pymdown-extensions>=10.0"
+    - python -m mkdocs build --strict --site-dir public
+  artifacts: {paths: [public]}
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

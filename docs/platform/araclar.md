@@ -1,0 +1,1 @@
+--8<-- "platform/docs/MEKANSAL_ARACLAR_KILAVUZU.md"

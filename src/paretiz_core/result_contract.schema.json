@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paretiz.final_run_result/1.2",
+  "title": "PARETİZ final run result contract (written by paretiz_core.runner)",
+  "description": "One file per run: 06_analysis_outputs/final_runs/<run_id>/result_contract.json. Sibling files: manifest.json (sealed), manifest_pre_run.json, allocations/<solution_id>.parquet (gitignored), hv_by_generation.csv, candidate_stability.csv, quality_per_seed.csv, baselines.csv, mip_equivalence.csv, exact_pareto_front.csv. The platform must display research_result_ready, gates, labels and never pick a single winner. Version 1.1 (2026-11-12): objective C is C-bar (mean cost per served person, seconds); R is minimised over (U, C)-optimal allocations (third lexicographic stage); each solution carries served, C_total, R_exact, R_stage2_upper; labels carry C_definition and R_definition. Readers must accept 1.0 files (C = total person-seconds, R from the stage-2 allocation). Sibling archive_by_seed.csv: per-seed final fronts (seed, seed_solution, U, C, R, Q, n_selected, selected). Version 1.2 (2026-11-13, minor, additive): optional fields only -- engine.repository_url (R3; null unless PARETIZ_REPOSITORY_URL is set); in assembled contracts (run_kind full_fur_assembled_<role>, written by paretiz_core.experiments.chain.assemble) quality_vs_exact.ladder and validation_runs[].r4, cross_evaluation.summary, building_level_reevaluation.detail, stability.core_scenario_persistence, the full seed_noise_floor distribution and paper_index (R4). Readers must accept 1.0 and 1.1 files; the runner still writes 1.1 for single runs. The 1.1 schema is kept as result_contract.schema.v1_1.json.",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "run_kind",
+    "created_utc",
+    "engine",
+    "manifest",
+    "objectives",
+    "cvar_alpha",
+    "labels",
+    "nsga2",
+    "merged_front",
+    "pareto_solutions",
+    "stability",
+    "determinism",
+    "mip_equivalence",
+    "gates",
+    "research_result_ready"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "paretiz.final_run_result/1.2",
+        "paretiz.final_run_result/1.1",
+        "paretiz.final_run_result/1.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "description": "<UTC stamp>_<run_kind>_<config hash8>; never reused"
+    },
+    "run_kind": {
+      "type": "string",
+      "examples": [
+        "validation_KONAK",
+        "full_fur"
+      ]
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "evaluation_policy"
+      ],
+      "properties": {
+        "repository_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "public source repository of paretiz_core (R3); null unless configured via PARETIZ_REPOSITORY_URL"
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "description": "sealed run manifest: inputs.input_sha256, code_revision{head, branch, dirty_paretiz_core, paretiz_core_sha256}, environment, instance, instance_qa, crs, profile, scenario, access_threshold, cost_source, candidate_filter, conditional_review_included, capacity_model, cost_model, reduction, cvar_alpha, seeds, settings, normalisation{ideal,nadir,ref_point,source}, outcome_sha256, manifest_sha256"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "sense"
+        ]
+      },
+      "description": "U, C, R, Q -- all minimised"
+    },
+    "cvar_alpha": {
+      "type": "number"
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "cost_unit",
+        "solution_status",
+        "conditional",
+        "no_single_winner"
+      ],
+      "properties": {
+        "cost_unit": {
+          "const": "relative_proxy_only"
+        }
+      }
+    },
+    "exact_reference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "reduced instances only: enumeration Pareto front (4 objectives), epsilon_constraint_UQ (MILP, statuses), payoff matrix, all_proven_optimal"
+    },
+    "quality_vs_exact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "merged + per_seed: hv, hv_reference, hv_ratio, igd_plus, additive_epsilon, coverage_*, reference_points_recovered, feasibility_rate; assembled contracts: validation_runs[{run_id, K, objectives, merged, r4}] where r4 = {district, hv_ratio, reference_points_recovered, igd_plus, additive_epsilon, feasibility_rate, space_2K, feasible_portfolios, feasible_share_of_2K, evals_per_seed, n_seeds, evals_share_of_2K, evals_share_of_feasible, evals_merged, evals_merged_share_of_2K, per_seed, random_repair_equal_budget_hv_ratio, exact_all_proven_optimal}; ladder[{K, objectives, districts, <metric>{min,median,max,n}}]; skipped; network_vs_milp_medium_all_ok"
+    },
+    "baselines": {
+      "type": "array",
+      "description": "MCLP / p-median / p-center rows: model, p, status, records[{stage,status,objective,mip_gap,dual_bound,seconds}], selected, policy_objectives{U,C,R,Q}, within_budget"
+    },
+    "nsga2": {
+      "type": "object",
+      "required": [
+        "settings",
+        "seeds"
+      ],
+      "properties": {
+        "seeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "seed",
+              "status",
+              "n_evaluations",
+              "seconds",
+              "feasibility_rate",
+              "archive_size",
+              "hv_curve"
+            ]
+          }
+        }
+      }
+    },
+    "merged_front": {
+      "type": "object",
+      "required": [
+        "n",
+        "dominance_clean",
+        "n_completed_seeds"
+      ]
+    },
+    "pareto_solutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "solution_id",
+          "label",
+          "objectives",
+          "selected_candidate_ids",
+          "n_create",
+          "n_upgrade",
+          "source_seed",
+          "audit",
+          "allocation_file",
+          "served",
+          "C_total",
+          "R_exact"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "nondominated_heuristic_solution",
+              "exact_pareto_optimal"
+            ]
+          },
+          "objectives": {
+            "type": "object",
+            "required": [
+              "U",
+              "C",
+              "R",
+              "Q"
+            ]
+          },
+          "audit": {
+            "type": "object",
+            "required": [
+              "passed",
+              "checks"
+            ]
+          },
+          "allocation_file": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256",
+              "rows",
+              "unmet_total"
+            ],
+            "description": "parquet columns: demand_id, facility_id, flow, cost"
+          },
+          "contributing_seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "every seed whose final archive contains this portfolio (source_seed is the first)"
+          }
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "required": [
+        "selection_frequency",
+        "share_of_seeds_selecting",
+        "mean_pairwise_jaccard_merged_front",
+        "sensitivity"
+      ],
+      "properties": {
+        "core_scenario_persistence": {
+          "type": "object",
+          "description": "assembled only: {n_scenarios, share_by_candidate{candidate_id: share of sensitivity scenarios whose core keeps it}, distribution{min,median,max,n}, n_ge_80pct, n_eq_100pct}"
+        },
+        "seed_noise_floor": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "assembled only: {k, n_subsets, jaccard_vs_full_core{min, p05, median, p25, p75, max, mean, values[]}}"
+        },
+        "robust_core_80pct": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "determinism": {
+      "type": "object",
+      "required": [
+        "identical"
+      ]
+    },
+    "mip_equivalence": {
+      "type": "object",
+      "required": [
+        "passed"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "research_result_ready",
+        "gates",
+        "blocking_reasons"
+      ]
+    },
+    "research_result_ready": {
+      "type": "boolean"
+    },
+    "role": {
+      "enum": [
+        "afet",
+        "gundelik"
+      ],
+      "description": "assembled contracts only"
+    },
+    "assembled_from": {
+      "type": "object"
+    },
+    "d3_reevaluation": {
+      "type": "object",
+      "description": "deviation D3 record (evaluator hash then/now, max deltas, dominance changes)"
+    },
+    "cross_evaluation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "assembled only: cross_eval step record {<src>_in_<dst>{file,n}} + summary{<src>_in_<dst>{file, n_portfolios, n_portfolios_with_dropped_candidates, dropped_candidates_total, dropped_candidates_per_portfolio, upgrades_without_effect_total, ids_not_in_other_pool_total, n_within_other_budget, own_objectives, other_role_objectives}}; per-portfolio rows in the linked file"
+    },
+    "building_level_reevaluation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "assembled only: step record {file, n, n_front, subset_rule, n_nondominated_at_building_level, n_dropped_by_building_dominance, median_rel_diff, max_rel_diff} + detail{dropped_solution_ids, rel_diff{U,C,R,Q}{median,p90,max}, signed_diff_building_minus_node}"
+    },
+    "full_scale_baselines": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "propositions": {
+      "type": "object",
+      "description": "afet assembled contract only: propositions.json (schema paretiz.propositions/1.0) with P1, P2 summaries"
+    },
+    "archive_by_seed_csv": {
+      "type": "string"
+    },
+    "paper_index": {
+      "type": "object",
+      "description": "R4: item -> JSON pointer within this contract"
+    },
+    "propositions_dir": {
+      "type": "string",
+      "description": "afet assembled contract only: propositions run directory (propositions.json, front_comparisons.csv, p2_u_gap_by_mahalle.csv)"
+    }
+  }
+}

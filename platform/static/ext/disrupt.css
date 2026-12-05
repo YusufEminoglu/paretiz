@@ -1,0 +1,59 @@
+/* PARETİZ ext module: disrupt — Ağ Kesintisi. Uses paretiz-theme.css tokens (light/dark). */
+.disrupt-panel.ext-panel { width: min(440px, calc(100% - 28px)); }
+.disrupt-root { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.disrupt-root h4 { margin: 0; font-size: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--ink, #2d2925); }
+.disrupt-root h5 { margin: 6px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.disrupt-intro { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2, #524c45); }
+.disrupt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.disrupt-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); min-width: 64px; }
+.disrupt-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
+.disrupt-chip { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); cursor: pointer; }
+.disrupt-chip[aria-pressed="true"] { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.disrupt-chip:focus-visible, .disrupt-sbtn:focus-visible, .disrupt-x:focus-visible, .disrupt-table tr:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.disrupt-num { width: 64px; }
+.disrupt-draw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.disrupt-buf { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted, #6f665c); }
+.disrupt-inputs { border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 6px 10px 8px; background: var(--panel2, #faf6ef); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.disrupt-clist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.disrupt-clist li { display: inline-flex; align-items: center; gap: 5px; padding: 2px 4px 2px 8px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); font-size: 12px; }
+.disrupt-ck { width: 14px; height: 10px; display: inline-block; }
+.disrupt-ck.line { border-top: 3px dashed #c96e52; height: 0; }
+.disrupt-ck.polygon { background: rgba(201, 110, 82, .35); border: 1px solid #8c2d04; border-radius: 2px; }
+.disrupt-presets { display: flex; flex-direction: column; gap: 4px; }
+.disrupt-check { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; color: var(--ink, #2d2925); line-height: 1.35; }
+.disrupt-check input { margin-top: 2px; accent-color: var(--teal, #1f9b8e); }
+.disrupt-check small { color: var(--muted, #6f665c); }
+.disrupt-small { font-size: 11px; }
+.disrupt-runrow { display: flex; justify-content: flex-end; }
+.disrupt-status:empty { display: none; }
+.disrupt-muted { color: var(--muted, #6f665c); margin: 0; font-size: 12px; }
+.disrupt-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; }
+.disrupt-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; white-space: nowrap; }
+.disrupt-res { display: flex; flex-direction: column; gap: 7px; border: 1px solid var(--line, #e3d7c6); border-radius: 12px; padding: 9px 10px; background: var(--panel, #fff); min-width: 0; }
+.disrupt-reshead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.disrupt-sum { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: var(--ink, #2d2925); overflow-wrap: anywhere; }
+.disrupt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 6px; }
+.disrupt-card { display: flex; flex-direction: column; gap: 1px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line2, #ece2d4); border-top: 3px solid #b2182b; background: var(--panel2, #faf6ef); min-width: 0; }
+.disrupt-card b { font-size: 18px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--ink, #2d2925); line-height: 1.15; }
+.disrupt-card span { font-size: 11px; color: var(--ink2, #524c45); }
+.disrupt-card small { font-size: 10.5px; color: var(--muted, #6f665c); overflow-wrap: anywhere; }
+.disrupt-card .disrupt-card-thr { font-size: 10.5px; font-weight: 700; color: var(--muted, #6f665c); }
+.ext-legend.disrupt-legend { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 4px 10px; font-size: 11px; align-items: center; text-align: left; }
+.ext-legend.disrupt-legend strong { flex-basis: 100%; font-size: 11px; color: var(--ink2, #524c45); }
+.ext-legend.disrupt-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.ext-legend.disrupt-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 0; }
+.ext-legend.disrupt-legend i.unreach { background: var(--ink, #2d2925); }
+.ext-legend.disrupt-legend i.line { width: 14px; height: 0; border-radius: 0; border-top: 3px solid; background: none; }
+.ext-legend.disrupt-legend i.area { width: 14px; border-radius: 2px; background: rgba(201, 110, 82, .35); border: 1px solid #8c2d04; }
+.disrupt-tw { max-height: 230px; overflow: auto; }
+.disrupt-table tbody tr[data-fly] { cursor: pointer; }
+.disrupt-place { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.disrupt-place code { font-size: 11px; }
+.disrupt-cmp th, .disrupt-cmp td { white-space: nowrap; }
+.disrupt-cmp th.cur, .disrupt-cmp td.cur { background: var(--teal-bg, #e2f2ef); }
+.disrupt-sbtn { font: inherit; font-size: 11.5px; font-weight: 700; background: none; border: 0; padding: 0; color: var(--teal-d, #14756a); cursor: pointer; }
+.disrupt-x { font: inherit; width: 20px; height: 20px; margin-left: 4px; border-radius: 6px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--muted, #6f665c); cursor: pointer; line-height: 1; }
+@media (max-width: 440px) {
+  .disrupt-lbl { min-width: 0; flex-basis: 100%; }
+  .disrupt-place { max-width: 120px; }
+}

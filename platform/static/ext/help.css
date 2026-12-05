@@ -1,0 +1,486 @@
+/* PARETİZ ext module: help — Help centre panel, KaTeX method cards, floating tool chip.
+ * Uses paretiz-theme.css variables only; light/dark theme; no horizontal overflow at 400 px. */
+
+#extPanel-help {
+  width: min(720px, calc(100% - 28px));
+}
+
+.help-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.help-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.help-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+}
+
+.help-search-wrap input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #e3d7c6);
+  background: var(--panel2, #faf6ef);
+  color: var(--ink, #2d2925);
+  font: inherit;
+}
+
+.help-search-wrap input[type="search"]:focus-visible {
+  outline: 2px solid var(--focus-ring, #14756a);
+  outline-offset: 1px;
+}
+
+.help-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line, #e3d7c6);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.help-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 600;
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted, #6f665c);
+  cursor: pointer;
+}
+
+.help-tab:hover {
+  color: var(--ink, #2d2925);
+}
+
+.help-tab[aria-selected="true"] {
+  color: var(--teal-d, #14756a);
+  border-bottom-color: var(--teal, #1f9b8e);
+}
+
+.help-tab:focus-visible,
+.help-tool-head:focus-visible,
+.help-open-btn:focus-visible,
+.help-method-chip:focus-visible,
+.help-chip-btn:focus-visible,
+.help-chip-close:focus-visible {
+  outline: 2px solid var(--focus-ring, #14756a);
+  outline-offset: 2px;
+}
+
+.help-intro {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted, #6f665c);
+}
+
+.help-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.help-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.help-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line2, #ece2d4);
+}
+
+.help-group-title {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--teal-d, #14756a);
+}
+
+.help-group-count {
+  font-size: 11px;
+  color: var(--muted, #6f665c);
+}
+
+.help-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.help-tool-card {
+  border: 1px solid var(--line, #e3d7c6);
+  border-radius: 10px;
+  background: var(--panel2, #faf6ef);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.help-tool-card[data-expanded="true"] {
+  border-color: var(--teal, #1f9b8e);
+  background: var(--panel, #ffffff);
+}
+
+.help-tool-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #2d2925);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-tool-head:hover {
+  background: var(--teal-bg, #e2f2ef);
+}
+
+.help-tool-icon {
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.help-tool-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.help-tool-titles strong {
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.help-tool-titles small {
+  font-size: 11.5px;
+  color: var(--muted, #6f665c);
+  overflow-wrap: anywhere;
+}
+
+.help-tool-caret {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--muted, #6f665c);
+  transition: transform .15s ease;
+}
+
+.help-tool-card[data-expanded="true"] .help-tool-caret {
+  transform: rotate(180deg);
+}
+
+.help-tool-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line2, #ece2d4);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink2, #524c45);
+  min-width: 0;
+}
+
+.help-tool-body[hidden] {
+  display: none;
+}
+
+.help-block-label {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted, #6f665c);
+}
+
+.help-answer {
+  margin: 0;
+  color: var(--ink, #2d2925);
+}
+
+.help-steps,
+.help-limits {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.help-data {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink2, #524c45);
+  overflow-wrap: anywhere;
+}
+
+.help-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.help-open-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--teal, #1f9b8e);
+  background: var(--teal, #1f9b8e);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.help-open-btn:hover {
+  background: var(--teal-d, #14756a);
+  border-color: var(--teal-d, #14756a);
+}
+
+/* Method cards */
+.help-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.help-method-card {
+  border: 1px solid var(--line, #e3d7c6);
+  border-radius: 10px;
+  background: var(--panel2, #faf6ef);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.help-method-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.help-method-head h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink, #2d2925);
+}
+
+.help-method-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.help-method-chip {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--line, #e3d7c6);
+  background: var(--panel, #ffffff);
+  color: var(--teal-d, #14756a);
+  cursor: pointer;
+}
+
+.help-method-chip:hover {
+  border-color: var(--teal, #1f9b8e);
+  background: var(--teal-bg, #e2f2ef);
+}
+
+.help-formula {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line2, #ece2d4);
+  background: var(--panel, #ffffff);
+  color: var(--ink, #2d2925);
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+.help-formula .katex-display {
+  margin: 0.25em 0;
+}
+
+.help-symbols {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink2, #524c45);
+}
+
+.help-symbols li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.help-sym-code {
+  font-weight: 600;
+  color: var(--ink, #2d2925);
+  background: var(--panel3, #f5efe4);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.help-method-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted, #6f665c);
+}
+
+.help-empty {
+  margin: 8px 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--line, #e3d7c6);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted, #6f665c);
+}
+
+/* Floating "Bu araç hakkında" chip */
+.help-float-chip {
+  /* bottom-left of the map, under every tool panel (panels: z 40+, overlays: 90) */
+  position: absolute;
+  left: 14px;
+  bottom: 104px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  max-width: min(320px, calc(100% - 20px));
+  border-radius: 99px;
+  border: 1px solid var(--teal, #1f9b8e);
+  background: var(--panel, #ffffff);
+  color: var(--ink, #2d2925);
+  box-shadow: var(--shadow, 0 4px 20px rgba(0, 0, 0, .18));
+  overflow: hidden;
+}
+
+.help-float-chip[hidden] {
+  display: none;
+}
+
+.help-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 10px 6px 11px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-chip-btn:hover {
+  background: var(--teal-bg, #e2f2ef);
+}
+
+.help-chip-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--teal, #1f9b8e);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.help-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.help-chip-close {
+  border: 0;
+  border-left: 1px solid var(--line2, #ece2d4);
+  background: transparent;
+  color: var(--muted, #6f665c);
+  font-size: 14px;
+  line-height: 1;
+  padding: 6px 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.help-chip-close:hover {
+  background: var(--panel3, #f5efe4);
+  color: var(--ink, #2d2925);
+}
+
+@media (max-width: 720px) {
+  #extPanel-help {
+    width: auto;
+  }
+  .help-float-chip {
+    left: 8px;
+    bottom: 104px;
+    max-width: calc(100% - 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-tool-caret {
+    transition: none;
+  }
+}

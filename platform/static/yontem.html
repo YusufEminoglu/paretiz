@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n-html="yontem.paretiz_yontem_kilavuzu">PARETİZ · Yöntem Kılavuzu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex-0.16.9/katex.min.css">
+  <script defer src="vendor/katex-0.16.9/katex.min.js"></script>
+  <script defer src="vendor/katex-0.16.9/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="paretiz-theme.css?v=20261113-i18n2">
+  <link rel="stylesheet" href="yontem.css?v=20261113-i18n2">
+  <script src="paretiz-ui.js?v=20261113-i18n2"></script>
+</head>
+<body class="manual">
+  <a class="skip-link" href="#icerik" data-i18n-html="yontem.icerige_gec">İçeriğe geç</a>
+  <header class="manual-head">
+    <div>
+      <p class="eyebrow" data-i18n-html="yontem.paretiz_yontem_kilavuzu_2">PARETİZ · YÖNTEM KILAVUZU</p>
+      <h1 data-i18n-html="yontem.kapasite_kisitli_ag_tabanli_park">Kapasite kısıtlı, ağ tabanlı park müdahale portföyü optimizasyonu</h1>
+      <p class="manual-lead" data-i18n-html="yontem.veriden_kabul_kapilarina_kadar_tek">Veriden kabul kapılarına kadar tek motorun (<code>src/paretiz_core</code>) adımları. Her denklem kartı, sonucu üreten fonksiyonun adını taşır; platform bu hesapları yapmaz, yayımlanmış koşuları gösterir.</p>
+    </div>
+    <div class="manual-actions">
+      <button class="icon-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temaya geç"><span aria-hidden="true">◐</span><span class="theme-toggle-label">Açık</span></button>
+      <button class="icon-toggle" id="langToggle" type="button" aria-pressed="false" aria-label="İngilizceye geç (English)" title="İngilizceye geç (English)"><span aria-hidden="true">⇄</span><span class="theme-toggle-label">TR</span></button>
+      <button class="primary" id="btnPrint" type="button" data-i18n-html="yontem.yazdir_pdf">Yazdır / PDF</button>
+      <a class="btn-secondary" href="./" data-i18n-html="yontem.uygulamaya_don">Uygulamaya dön</a>
+    </div>
+  </header>
+
+  <nav class="manual-toc" aria-label="Kılavuz bölümleri" data-i18n-attr="aria-label:yontem.kilavuz_bolumleri">
+    <ol>
+      <li data-i18n-html="yontem.veri_ve_sozlesme"><a href="#veri">Veri ve sözleşme</a></li>
+      <li data-i18n-html="yontem.ag_od_maliyeti"><a href="#od">Ağ OD maliyeti</a></li>
+      <li data-i18n-html="yontem.sozluksel_kapasiteli_degerlendirici"><a href="#degerlendirici">Sözlüksel kapasiteli değerlendirici</a></li>
+      <li data-i18n-html="yontem.kesin_kisit_referansi"><a href="#kesin">Kesin ε-kısıt referansı</a></li>
+      <li data-i18n-html="yontem.mclp_p_medyan_p_merkez"><a href="#tabanlar">MCLP · p-medyan · p-merkez</a></li>
+      <li><a href="#nsga2">NSGA-II</a></li>
+      <li data-i18n-html="yontem.kalite_olcutleri"><a href="#kalite">Kalite ölçütleri</a></li>
+      <li data-i18n-html="yontem.kabul_kapilari"><a href="#kapilar">Kabul kapıları</a></li>
+    </ol>
+  </nav>
+
+  <main id="icerik" class="manual-body">
+    <section id="veri" class="manual-step" data-step="veri_od">
+      <h2 data-i18n-html="yontem.1_veri_ve_sozlesme"><span>1</span>Veri ve sözleşme</h2>
+      <p data-i18n-html="yontem.talep_dugumleri_in_i_d">Talep düğümleri <span class="m">\(i\in I\)</span> (talep \(d_i\), kırılganlık ağırlığı \(w_i\)), mevcut tesisler \(J^E\) ve aday müdahaleler \(k\in J^C\cup J^U\) tek bir problem örneğinde toplanır. Ölçümsel işlemler EPSG:5253'te yapılır. Yalnız <code>model_eligible</code> adaylar varsayılan havuza girer; <code>data_insufficient</code> ve <code>hard_exclusion</code> hiçbir koşulda giremez. <code>connect</code> karar uzayında yoktur.</p>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.erisilebilir_ciftler">Erişilebilir çiftler</h3><code class="fn">paretiz_core.contract.build_instance</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.reachable">$$A^{(p,s)}=\{(i,j)\;:\;c_{ij}^{(p,s)}\le \tau\},\qquad c_{ij}^{(p,s)}\ \text{yalnız ağ maliyeti (cost\_source = network)}$$</div>
+        <p data-i18n-html="yontem.esik_ustu_sonsuz_ya_da">Eşik üstü, sonsuz ya da tanımsız maliyetli çift modele hiç girmez; Öklid yedeği yoktur. Sıfır kapasite artışlı adaylar karar uzayından düşer ve QA kaydına yazılır.</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.dugum_duzeyi_arama_bina_duzeyi">Düğüm düzeyi arama, bina düzeyi raporlama</h3><code class="fn">contract.aggregate_demand · contract.quantize_instance</code></header>
+        <p data-i18n-html="yontem.arama_50_284_talep_dugumunde">Arama talep düğümlerinde yapılır; raporlanan Pareto portföyleri bina düzeyinde yeniden değerlendirilir ve iki düzey arasındaki farklar raporlanır.</p>
+      </article>
+    </section>
+
+    <section id="od" class="manual-step" data-step="veri_od">
+      <h2 data-i18n-html="yontem.2_profil_duyarli_ag_od"><span>2</span>Profil-duyarlı ağ OD maliyeti</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.en_kisa_yol_maliyeti">En kısa yol maliyeti</h3><code class="fn" data-i18n="yontem.fn_od">A2 · tf_od_node_facility (veri sözleşmesi v2 §2.7)</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.shortest_path">$$c_{ij}^{(p,s)}=\min_{P\in\mathcal{P}(i,j)}\sum_{e\in P} t_e^{(p,s)},\qquad t_e^{(p,s)}=\frac{\ell_e}{v_p}\,\phi_p(\text{eğim}_e,\ \text{merdiven}_e,\ \dots)$$</div>
+        <p data-i18n-html="yontem.profil_hiz_egim_merdiven_yuzey">Profil \(p\) (hız, eğim, merdiven, yüzey) ve senaryo \(s\) kenar maliyetini değiştirir; harita filtresi değildir. Erişim noktası bağlantı süreleri toplam maliyete dahildir.</p>
+      </article>
+    </section>
+
+    <section id="degerlendirici" class="manual-step" data-step="degerlendirici">
+      <h2 data-i18n-html="yontem.3_sozluksel_kapasiteli_degerlendirici"><span>3</span>Sözlüksel kapasiteli değerlendirici</h2>
+      <p data-i18n-html="yontem.her_portfoy_in_j_c">Her portföy \(y\in\{0,1\}^{|J^C\cup J^U|}\) aynı kod yolunda değerlendirilir; NSGA-II, kesin referans, tabanlar ve PARETİZ aynı politikayı kullanır.</p>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.kisitlar">Kısıtlar</h3><code class="fn">paretiz_core.evaluator.Evaluator.evaluate</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.constraints">$$\sum_{j:(i,j)\in A} a_{ij}+u_i=d_i\ \ \forall i,\qquad \sum_{i:(i,j)\in A} a_{ij}\le K_j^{s}+\sum_{k\to j}\Delta K_k^{s}\,y_k\ \ \forall j,\qquad a_{ij},u_i\ge 0$$</div>
+        <p data-i18n-html="yontem.upgrade_ayni_fiziksel_parkin_kapasitesine">Upgrade aynı fiziksel parkın kapasitesine eklenir; ikinci bir park sayılmaz. Create alanının taban kapasitesi sıfırdır, bu yüzden bağlama kısıtı kapasite satırıyla örtük sağlanır.</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.1_asama_u">1. aşama · U</h3><code class="fn">Evaluator.evaluate (stage 1)</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.stage1">$$U^*(y)=\min\ \sum_i w_i\,u_i$$</div>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.2_asama_c_ve_c">2. aşama · C ve C̄</h3><code class="fn">Evaluator.evaluate (stage 2) · Evaluator.allocation</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.stage2">$$\min\ \sum_{(i,j)} c_{ij}\,a_{ij}\quad\text{s.t.}\quad \sum_i w_i u_i\le U^*(y),\qquad \bar C(y)=\frac{\sum_{(i,j)} c_{ij}\,a_{ij}}{\sum_{(i,j)} a_{ij}}$$</div>
+        <p data-i18n-html="yontem.raporlanan_c_karsilanan_kisi_basina">Raporlanan C, karşılanan kişi başına ortalama ağ maliyetidir (\(\bar C\)); toplam maliyet daha az kişiye hizmet eden portföyleri ödüllendirdiği için bırakıldı (sonuç sözleşmesi 1.1). Sözleşme 1.0 koşularında C toplam maliyettir; platform hangisinin kullanıldığını her ekranda belirtir.</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.3_asama_r_cvar">3. aşama · R = CVaR<sub>α</sub></h3><code class="fn">paretiz_core.evaluator.cvar</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.stage3">$$R(y)=\min_{\eta}\ \eta+\frac{1}{(1-\alpha)\sum a_{ij}}\sum_{(i,j)} a_{ij}\,\big(c_{ij}-\eta\big)^+,\qquad \alpha=0{,}90$$</div>
+        <p data-i18n-html="yontem.atanan_talebin_erisim_maliyetinin_akis">Atanan talebin erişim maliyetinin akış-ağırlıklı üst kuyruk ortalaması. Karara göre R, \((U,C)\)-eşit-optimal tahsisler arasında en düşük CVaR'ı seçen üçüncü sözlüksel aşamayla tekilleştirilir; bir koşunun hangi sürümle üretildiği <code>engine.evaluation_policy</code> alanında yazar.</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.q_goreli_uygulama_maliyeti">Q · göreli uygulama maliyeti</h3><code class="fn">ProblemInstance.portfolio_cost</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.cost">$$Q(y)=\sum_k q_k\,y_k\le B^s,\qquad q_k=A_k\big(c_{\text{dev}}[\text{tür}]+c_{\text{acq}}\,s^{\text{acq}}_k+c_{\text{clear}}\,s^{\text{built}}_k\big)$$</div>
+        <p data-i18n-html="yontem.birim_goreli_maliyettir_rcu_tl">Birim göreli maliyettir (RCU), <strong>TL değildir</strong>; katsayılar kalibre edilmemiştir ve duyarlılık senaryosuyla raporlanır.</p>
+      </article>
+    </section>
+
+    <section id="kesin" class="manual-step" data-step="kesin_referans">
+      <h2 data-i18n-html="yontem.4_kesin_kisit_referansi_kucuk"><span>4</span>Kesin ε-kısıt referansı (küçük örnek)</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.kisit">ε-kısıt</h3><code class="fn">paretiz_core.exact.epsilon_constraint_UQ · exact.lex_milp</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.epsilon">$$\min\ U(y)\quad\text{s.t.}\quad Q(y)\le\varepsilon_t,\qquad \varepsilon_t\in\{\varepsilon_1 \lt \dots \lt \varepsilon_T\}$$</div>
+        <p data-i18n-html="yontem.ayni_sozluksel_politikanin_highs_milp">Aynı sözlüksel politikanın HiGHS MILP karşılığı. Çözücü kanıtlı optimum bildirmedikçe nokta “optimal” diye etiketlenmez; durum, boşluk ve süre saklanır.</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.tam_numaralandirma_ve_kazanc_matrisi">Tam numaralandırma ve kazanç matrisi</h3><code class="fn">exact.enumerate_reference · exact.payoff_matrix</code></header>
+        <p data-i18n-html="yontem.azaltilmis_ornekte_tum_fizibil_portfoyler">Azaltılmış örnekte tüm fizibil portföyler değerlendirilip dört amaçlı kesin Pareto kümesi çıkarılır; normalizasyonun ideal/nadir noktaları bu kümeden alınır.</p>
+      </article>
+    </section>
+
+    <section id="tabanlar" class="manual-step" data-step="tabanlar">
+      <h2 data-i18n-html="yontem.5_taban_modeller"><span>5</span>Taban modeller</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.mclp_p_medyan_p_merkez_2">MCLP · p-medyan · p-merkez</h3><code class="fn">paretiz_core.baselines.mclp · p_median · p_center · run_baselines</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.baselines">$$\text{MCLP: }\max \sum_i d_i z_i\ \ \text{s.t. }\ z_i\le\sum_{j\in N_i}x_j,\ \sum_j x_j=p;\qquad \text{p-medyan: }\min\sum_{i,j} d_i c_{ij} x_{ij};\qquad \text{p-merkez: }\min\ \max_{i,j} c_{ij}x_{ij}$$</div>
+        <p data-i18n-html="yontem.ayni_od_ve_kapasite_verisinde">Aynı OD ve kapasite verisinde çalışır; seçilen tesisler ortak değerlendiriciyle yeniden puanlanır. Çok amaçlı sonuçların yerine geçmez.</p>
+      </article>
+    </section>
+
+    <section id="nsga2" class="manual-step" data-step="nsga2">
+      <h2 data-i18n-html="yontem.6_nsga_ii_portfoy_aramasi"><span>6</span>NSGA-II portföy araması</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.kromozom_onarim_birlesik_kume">Kromozom, onarım, birleşik küme</h3><code class="fn">paretiz_core.nsga2.run_nsga2 · budget_repair · merge_seeds</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.nsga2">$$y\in\{0,1\}^{K},\qquad F(y)=\big(U(y),\bar C(y),R(y),Q(y)\big)\ \text{minimize},\qquad Q(y)\le B$$</div>
+        <p data-i18n-html="yontem.hizli_baskin_olmayan_siralama_ve">Hızlı baskın-olmayan sıralama ve kalabalık mesafesi; bütçeyi aşan bireyler onarılır. Her kromozom ortak değerlendiriciyle tahsis edilir (aday katkıları toplanmaz). En az 10 bağımsız seed; birleşik yüz yeniden dominans temizliğinden geçer. Sonuç “sezgisel Pareto yaklaşımı”dır.</p>
+      </article>
+    </section>
+
+    <section id="kalite" class="manual-step" data-step="kalite">
+      <h2 data-i18n-html="yontem.7_kalite_ve_kararlilik_olcutleri"><span>7</span>Kalite ve kararlılık ölçütleri</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.hypervolume">Hypervolume</h3><code class="fn">paretiz_core.metrics.hypervolume</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.hypervolume">$$HV(S)=\lambda\Big(\bigcup_{s\in S}[\hat f(s),\,r]\Big),\qquad \hat f=\frac{f-f^{\text{ideal}}}{f^{\text{nadir}}-f^{\text{ideal}}},\quad r=(1{,}1,\dots,1{,}1)$$</div>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.igd_ve_toplamsal">IGD+ ve toplamsal ε</h3><code class="fn">metrics.igd_plus · metrics.additive_epsilon</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.igd">$$IGD^{+}(S,Z)=\frac{1}{|Z|}\sum_{z\in Z}\min_{s\in S}\Big(\sum_m\max\{\hat f_m(s)-\hat z_m,0\}^2\Big)^{1/2},\qquad \varepsilon_{+}(S,Z)=\max_{z\in Z}\min_{s\in S}\max_m\big(\hat f_m(s)-\hat z_m\big)$$</div>
+        <p data-i18n-html="yontem.kesin_referans_kumesi_kapsama_referans">\(Z\): kesin referans kümesi. Kapsama, referans noktası kurtarma ve fizibilite oranı da raporlanır (<code>metrics.coverage</code>, <code>metrics.reference_recovery</code>).</p>
+      </article>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.secim_sikligi_ve_benzerlik">Seçim sıklığı ve benzerlik</h3><code class="fn">metrics.selection_frequency · metrics.mean_pairwise_jaccard</code></header>
+        <div class="eq-math" data-i18n="yontem.eq.frequency">$$\pi_k=\frac{1}{|S|}\sum_{s\in S}y_k^{(s)},\qquad J(a,b)=\frac{|a\cap b|}{|a\cup b|}$$</div>
+      </article>
+    </section>
+
+    <section id="kapilar" class="manual-step">
+      <h2 data-i18n-html="yontem.8_kabul_kapilari"><span>8</span>Kabul kapıları</h2>
+      <article class="eq-card">
+        <header><h3 data-i18n-html="yontem.7_kapilari">§7 kapıları</h3><code class="fn">paretiz_core.gates.evaluate_gates</code></header>
+        <ol class="gate-list">
+          <li data-i18n-html="yontem.girdi_sozlesmesi_ve_manifest">Girdi sözleşmesi ve manifest</li><li data-i18n-html="yontem.profil_duyarli_ag_od_kaniti">Profil-duyarlı ağ OD kanıtı</li><li data-i18n-html="yontem.fizibilite_kapasite_ve_talep_korunumu">Fizibilite, kapasite ve talep korunumu</li>
+          <li data-i18n-html="yontem.degerlendirici_belirlenimciligi_ve_mip_esdegerligi">Değerlendirici belirlenimciliği ve MIP eşdeğerliği</li><li data-i18n-html="yontem.kucuk_ornek_kesin_referans">Küçük örnek kesin referans</li><li data-i18n-html="yontem.en_az_10_bagimsiz_seed">En az 10 bağımsız seed</li>
+          <li data-i18n-html="yontem.birlesik_pareto_kumesi_dominans_temizligi">Birleşik Pareto kümesi dominans temizliği</li><li data-i18n-html="yontem.aday_secim_sikligi_benzerlik_ve">Aday seçim sıklığı, benzerlik ve duyarlılık</li>
+          <li data-i18n-html="yontem.izlenebilir_cikti_sozlesmesi">İzlenebilir çıktı sözleşmesi</li><li data-i18n-html="yontem.durust_bilimsel_etiketleme">Dürüst bilimsel etiketleme</li>
+        </ol>
+        <p data-i18n-html="yontem.bir_kapi_gecmezse_kosu_korunur">Bir kapı geçmezse koşu korunur fakat <code>research_result_ready=false</code> olur; PARETİZ böyle bir koşuyu “Nihai sonuç değil” rozetiyle gösterir.</p>
+      </article>
+    </section>
+
+    <section class="manual-step manual-refs" aria-labelledby="kaynaklarBaslik">
+      <h2 id="kaynaklarBaslik" data-i18n-html="yontem.kaynaklar"><span>§</span>Kaynaklar</h2>
+      <p class="px-note" id="refSource" data-i18n-default="yontem.refs_loading">Kaynaklar tez kaynakçasından (doğrulanmış girdiler) okunuyor…</p>
+      <div id="refList"></div>
+    </section>
+  </main>
+  <script src="config.js?v=20261113-i18n2"></script>
+  <script src="yontem.js?v=20261113-i18n2"></script>
+</body>
+</html>

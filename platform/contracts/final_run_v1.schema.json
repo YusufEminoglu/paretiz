@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.paretiz/contracts/final_run_v1.schema.json",
+  "title": "PARETİZ — paretiz_core final run output contract v1 (platform-facing)",
+  "description": "Expected JSON written by src/paretiz_core as <run_dir>/output_contract.json under 06_analysis_outputs/final_runs/<run_id>/. The platform reads it read-only after an explicit publish step (platform/etl). Derived from the earlier platform result contract and the final runner specification (sections 4 and 7). Missing values are null (never 0) and are shown as 'Veri yok'. research_result_ready=true is allowed only when every §7 gate passed; the UI shows 'nihai sonuç değil' otherwise.",
+  "type": "object",
+  "required": ["schema", "run_id", "status", "research_result_ready", "gates", "provenance", "method", "objectives", "pareto_front", "quality"],
+  "properties": {
+    "schema": {"const": "paretiz.final_run/1"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,127}$"},
+    "title": {"type": "string"},
+    "status": {"enum": ["completed", "partial", "failed", "not_evaluated"]},
+    "research_result_ready": {"type": "boolean"},
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["gate", "passed"],
+        "properties": {
+          "gate": {"enum": ["input", "od", "feasibility", "evaluator", "exact_reference", "seeds", "pareto", "stability", "output", "interpretation"]},
+          "passed": {"type": "boolean"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["engine", "engine_version", "code_revision", "input_contract_sha256", "started_at", "crs", "cost_model"],
+      "properties": {
+        "engine": {"const": "paretiz_core"},
+        "engine_version": {"type": "string"},
+        "code_revision": {"type": "string"},
+        "input_contract_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "instance_hash": {"type": "string"},
+        "started_at": {"type": "string", "format": "date-time"},
+        "completed_at": {"type": ["string", "null"], "format": "date-time"},
+        "crs": {"const": "EPSG:5253"},
+        "profile": {"type": "string"},
+        "profile_version": {"type": "string"},
+        "scenario": {"type": "string"},
+        "candidate_filter": {"type": "array", "items": {"enum": ["model_eligible", "conditional_review"]}},
+        "cost_model": {"const": "relative_proxy_only"},
+        "budget": {"type": ["number", "null"]},
+        "access_threshold": {"type": ["number", "null"]},
+        "environment": {"type": "object"},
+        "inputs": {
+          "type": "array",
+          "items": {"type": "object", "required": ["name", "sha256"], "properties": {"name": {"type": "string"}, "path": {"type": "string"}, "sha256": {"type": "string"}}}
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["family", "solution_label"],
+      "properties": {
+        "family": {"enum": ["nsga_ii", "epsilon_constraint_mip", "capacitated_location_allocation_mip", "mclp", "p_median", "p_center"]},
+        "solution_label": {"enum": ["pareto_approximation_heuristic", "proven_optimal", "exact_reference_reduced_instance", "baseline"]},
+        "parameters": {"type": "object"}
+      }
+    },
+    "seeds": {"type": "array", "items": {"type": "integer"}},
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["key", "name", "direction", "unit"],
+        "properties": {
+          "key": {"enum": ["U", "C", "R", "Q"]},
+          "name": {"enum": ["vulnerability_weighted_unserved_demand", "total_profile_network_cost", "mean_network_cost_per_served_person", "tail_access_risk", "implementation_cost_proxy"], "description": "C: total cost (paretiz_core schema 1.0) or mean cost per served person C̄ (schema 1.1)"},
+          "direction": {"const": "minimize"},
+          "unit": {"type": "string"},
+          "definition": {"type": "string"},
+          "alpha": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "pareto_front": {
+      "type": "object",
+      "required": ["solutions"],
+      "properties": {
+        "dominance_cleaned": {"type": "boolean"},
+        "solutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["solution_id", "feasible", "objective_values", "selected_interventions"],
+            "properties": {
+              "solution_id": {"type": "string"},
+              "seed": {"type": ["integer", "null"]},
+              "feasible": {"type": "boolean"},
+              "objective_values": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+              "selected_interventions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["candidate_id", "kind"],
+                  "properties": {
+                    "candidate_id": {"type": "string"},
+                    "kind": {"enum": ["create", "upgrade"]},
+                    "capacity_gain": {"type": ["number", "null"]},
+                    "cost_proxy": {"type": ["number", "null"]},
+                    "audit_class": {"enum": ["model_eligible", "conditional_review"]},
+                    "implementation_instrument": {"enum": ["plan_degisikligi_gerekli", "kamu_tasinmazi_tahsis", "imar_programi_kamulastirma_md10", "duzenleme_ortakligi_md18", null], "description": "Data contract v2.1 evidence-based classification (rules R1-R5); not a legal determination"}
+                  }
+                }
+              },
+              "assignment_summary": {"type": "object"},
+              "constraint_audit": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "feasible_solution_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "hypervolume": {"type": ["number", "null"]},
+        "igd_plus": {"type": ["number", "null"]},
+        "epsilon_indicator": {"type": ["number", "null"]},
+        "hv_reference_point": {"type": ["array", "null"]},
+        "normalization": {"type": ["object", "null"]}
+      }
+    },
+    "baselines": {"type": "array", "items": {"type": "object", "required": ["family"], "properties": {"family": {"enum": ["mclp", "p_median", "p_center"]}, "objective_values": {"type": "object"}, "selected_interventions": {"type": "array"}}}},
+    "exact_reference": {"type": ["object", "null"]},
+    "selection_frequency": {"type": "array", "items": {"type": "object", "required": ["candidate_id", "frequency"], "properties": {"candidate_id": {"type": "string"}, "kind": {"enum": ["create", "upgrade"]}, "frequency": {"type": "number", "minimum": 0, "maximum": 1}}}},
+    "sensitivity": {"type": "array", "items": {"type": "object"}},
+    "files": {
+      "type": "array",
+      "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}, "bytes": {"type": "integer"}, "role": {"type": "string"}}}
+    }
+  }
+}

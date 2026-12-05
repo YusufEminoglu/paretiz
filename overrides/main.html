@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{#- The banner appears only on the pages of a development or pre-release version. The block
+    must render nothing at all otherwise: any whitespace left in it makes Material draw an
+    empty bar. -#}
+{% block announce -%}
+  {%- if config.extra.unreleased -%}
+    These pages document the development version {{ config.extra.package_version }}.
+    See the <a href="{{ 'about/changelog/' | url }}">changelog</a> for what is not released yet.
+  {%- endif -%}
+{%- endblock %}

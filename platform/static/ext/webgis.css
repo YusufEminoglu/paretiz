@@ -1,0 +1,82 @@
+/* PARETİZ ext module: webgis — palette, share/export panels, tour, presentation mode. Theme tokens from paretiz-theme.css. */
+.webgis-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- topbar palette button ---------- */
+.webgis-pal-btn { display: inline-flex; align-items: center; gap: 6px; }
+.webgis-pal-btn kbd { font: 600 10px/1 "JetBrains Mono", ui-monospace, monospace; padding: 2px 5px; border-radius: 5px; border: 1px solid currentColor; opacity: .7; }
+
+/* ---------- command palette ---------- */
+.webgis-palette { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+.webgis-palette[hidden] { display: none; }
+.webgis-pal-backdrop { position: absolute; inset: 0; background: rgba(15, 12, 9, .42); backdrop-filter: blur(2px); }
+.webgis-pal-box { position: relative; width: min(640px, 100%); max-height: 70vh; display: flex; flex-direction: column; background: var(--panel, #fff); color: var(--ink, #2d2925); border: 1px solid var(--line, #e3d7c6); border-radius: 14px; box-shadow: var(--shadow-lg, 0 18px 48px rgba(0,0,0,.3)); overflow: hidden; }
+.webgis-pal-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line, #e3d7c6); }
+.webgis-pal-icon { font-size: 18px; color: var(--teal, #1f9b8e); }
+.webgis-pal-head input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 0; outline: none; background: transparent; color: inherit; }
+.webgis-pal-kbd, .webgis-shortcut kbd { font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; padding: 3px 6px; border: 1px solid var(--line, #e3d7c6); border-radius: 6px; color: var(--muted, #6f665c); }
+.webgis-pal-list { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; }
+.webgis-pal-opt { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; padding: 7px 10px; border-radius: 9px; cursor: pointer; }
+.webgis-pal-opt[aria-selected="true"] { background: var(--teal-bg, #e2f2ef); outline: 1px solid var(--teal, #1f9b8e); }
+.webgis-pal-group { grid-row: 1 / span 2; align-self: center; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #6f665c); }
+.webgis-pal-label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.webgis-pal-sub { grid-column: 2; font-size: 11.5px; color: var(--muted, #6f665c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.webgis-pal-empty { padding: 18px; text-align: center; color: var(--muted, #6f665c); }
+.webgis-pal-foot { display: flex; justify-content: space-between; gap: 8px; padding: 7px 14px; font-size: 11.5px; color: var(--muted, #6f665c); border-top: 1px solid var(--line, #e3d7c6); background: var(--panel2, #faf6ef); }
+
+/* ---------- share / export panels ---------- */
+.webgis-panel .ext-panel-body { gap: 14px; }
+.webgis-sec { display: flex; flex-direction: column; gap: 7px; }
+.webgis-sec + .webgis-sec { border-top: 1px solid var(--line, #e3d7c6); padding-top: 12px; }
+.webgis-sec h4 { margin: 0; font-size: 13px; }
+.webgis-copyrow { display: flex; gap: 6px; }
+.webgis-copyrow input { flex: 1; min-width: 0; font: 12px/1.3 "JetBrains Mono", ui-monospace, monospace !important; }
+.webgis-panel textarea { width: 100%; box-sizing: border-box; font: 11.5px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--ink, #2d2925); background: var(--panel3, #f5efe4); border: 1px solid var(--line2, #ece2d4); border-radius: 8px; padding: 6px 8px; resize: vertical; }
+.webgis-steps summary { cursor: pointer; font-weight: 700; font-size: 12.5px; }
+.webgis-steps ol { margin: 6px 0; padding-left: 20px; font-size: 12.5px; line-height: 1.5; }
+.webgis-steps code, .webgis-coll-list code { font-size: 11px; word-break: break-all; }
+.webgis-coll-list ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.webgis-coll-list a { color: var(--teal-d, #14756a); }
+.webgis-qr-row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.webgis-qr { width: 156px; height: 156px; flex: none; border-radius: 8px; overflow: hidden; border: 1px solid var(--line, #e3d7c6); background: #fff; }
+.webgis-qr svg { display: block; width: 100%; height: 100%; }
+.webgis-qr p { padding: 8px; }
+.webgis-qr-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.webgis-warn { color: var(--pilot, #8a5a12); background: var(--pilot-bg, #fbf1de); border-radius: 8px; padding: 6px 8px; }
+.webgis-chip { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); }
+.webgis-chip.final { background: var(--final-ok-bg, #e2f2ef); color: var(--final-ok, #14756a); }
+.webgis-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.webgis-export-table td { vertical-align: middle; white-space: normal; }
+.webgis-export-table td:first-child, .webgis-export-table th:first-child { width: 28px; }
+.webgis-dl { padding: 3px 10px; }
+
+/* ---------- onboarding tour ---------- */
+.webgis-tour { position: fixed; inset: 0; z-index: 9990; pointer-events: none; }
+.webgis-tour[hidden] { display: none; }
+.webgis-tour-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(15, 12, 9, .5), 0 0 0 2px var(--teal, #1f9b8e); transition: all .25s ease; }
+.webgis-tour-pop { position: fixed; pointer-events: auto; background: var(--panel, #fff); color: var(--ink, #2d2925); border: 1px solid var(--line, #e3d7c6); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-lg, 0 18px 48px rgba(0,0,0,.3)); box-sizing: border-box; }
+.webgis-tour-pop:focus { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 2px; }
+.webgis-tour-step { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-d, #14756a); }
+.webgis-tour-pop h3 { margin: 4px 0 6px; font-size: 15px; }
+.webgis-tour-pop p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink2, #524c45); }
+.webgis-tour-actions { display: flex; gap: 6px; align-items: center; }
+.webgis-tour-actions span { flex: 1; }
+
+/* ---------- presentation mode (#present=1) ---------- */
+.webgis-present .topbar, .webgis-present .subnav, .webgis-present #leftRail, .webgis-present #rightSplitter, .webgis-present #rightRail,
+.webgis-present .workspace-main > :not(#scene), .webgis-present #mapSpatialToolsHub, .webgis-present .decision-context-hud,
+.webgis-present .live-coords-overlay, .webgis-present .ext-panel, .webgis-present #webgisPaletteBtn { display: none !important; }
+.webgis-present .studio { display: block !important; height: 100vh !important; min-height: 0 !important; }
+.webgis-present .workspace-main { height: 100vh !important; padding: 0 !important; overflow: hidden !important; }
+.webgis-present .scene { height: 100% !important; min-height: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.webgis-present body { overflow: hidden; }
+.webgis-present-exit { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 9000; font: 600 12px/1 inherit; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line, #e3d7c6); background: var(--glass, rgba(255,255,255,.94)); color: var(--ink, #2d2925); cursor: pointer; box-shadow: var(--shadow, 0 4px 20px rgba(0,0,0,.2)); }
+.webgis-present-exit:hover, .webgis-present-exit:focus-visible { border-color: var(--teal, #1f9b8e); }
+.webgis-present-exit[hidden] { display: none; }
+
+@media (max-width: 720px) {
+  .webgis-palette { padding-top: 8vh; }
+  .webgis-pal-opt { grid-template-columns: 72px minmax(0, 1fr); }
+  .webgis-pal-btn .theme-toggle-label, .webgis-pal-btn kbd { display: none; }
+  .webgis-qr { width: 132px; height: 132px; }
+}
+@media (prefers-reduced-motion: reduce) { .webgis-tour-spot { transition: none; } }

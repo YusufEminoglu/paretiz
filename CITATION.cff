@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Eminoğlu"
+    given-names: "Yusuf"
+    orcid: "https://orcid.org/0009-0005-6000-2934"
+    affiliation: "Dokuz Eylül University"
+title: "PARETİZ: capacity-constrained, network-based multi-objective park intervention portfolios and planning-support platform"
+version: "1.0.0"
+date-released: "2026-12-05"
+license: "BSD-3-Clause"
+repository-code: "https://github.com/YusufEminoglu/paretiz"
+url: "https://geophilo1.gitlab.io/paretiz/"
+type: software
+abstract: >-
+  PARETİZ selects portfolios of park interventions (new parks and upgrades) when park capacity is
+  limited and access is measured on the pedestrian network. The paretiz_core package evaluates every
+  portfolio with one lexicographic, capacity-constrained allocation over a network OD matrix and
+  minimises four objectives: vulnerability-weighted unmet demand, mean access cost per served person,
+  the CVaR of access cost and a relative implementation cost. NSGA-II searches the portfolio space;
+  exact MILP references (epsilon-constraint with AUGMECON2, complete enumeration on reduced instances)
+  and MCLP, p-median and p-center baselines run on the same evaluator, and every run writes a sealed
+  manifest and a result contract checked against ten acceptance gates. A FastAPI and MapLibre
+  planning-support platform reads published runs and provides decision, scenario, spatial-analysis
+  and GIS tools without selecting a single winning portfolio. No data are included.
+keywords:
+  - park planning
+  - green space
+  - accessibility
+  - capacity-constrained allocation
+  - multi-objective optimisation
+  - NSGA-II
+  - mixed-integer programming
+  - CVaR
+  - planning support system

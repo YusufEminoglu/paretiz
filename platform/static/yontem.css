@@ -1,0 +1,47 @@
+/* Yöntem kılavuzu sayfası — PARETİZ tokenları paretiz-theme.css'ten gelir. */
+* { box-sizing: border-box; }
+body.manual { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans, "DM Sans", system-ui, sans-serif); line-height: 1.55; }
+:root { --font-sans: "DM Sans", system-ui, sans-serif; --font-serif: "DM Serif Display", Georgia, serif; --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; }
+.skip-link { position: absolute; left: 12px; top: -60px; padding: 8px 12px; background: var(--ink); color: var(--panel); border-radius: 6px; }
+.skip-link:focus { top: 8px; }
+.manual-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px clamp(16px, 5vw, 64px) 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.manual-head h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 3vw, 34px); margin: 4px 0 8px; max-width: 900px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); margin: 0; }
+.manual-lead { max-width: 820px; color: var(--ink2); margin: 0; }
+.manual-actions { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.primary, .btn-secondary { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.primary { background: var(--teal-d); color: #fff; border: 1px solid var(--teal-d); }
+.btn-secondary { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); }
+.manual-toc { padding: 10px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--line); background: var(--panel2); position: sticky; top: 0; z-index: 2; }
+.manual-toc ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; counter-reset: toc; font-size: 13px; }
+.manual-toc li { counter-increment: toc; }
+.manual-toc li::before { content: counter(toc) " · "; color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.manual-toc a, .manual-body a { color: var(--teal-d); }
+.manual-body { max-width: 1000px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 40px) 60px; }
+.manual-step { margin: 28px 0; }
+.manual-step h2 { display: flex; gap: 12px; align-items: baseline; font-family: var(--font-serif); font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+.manual-step h2 span { font-family: var(--font-mono); font-size: 13px; color: var(--panel); background: var(--teal-d); border-radius: 999px; padding: 2px 9px; }
+.eq-card { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius-md); background: var(--panel); }
+.eq-card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; margin-bottom: 6px; }
+.eq-card h3 { margin: 0; font-size: 15px; }
+.eq-card .fn { font-family: var(--font-mono); font-size: 11.5px; color: var(--teal-d); background: var(--teal-bg); padding: 2px 8px; border-radius: 6px; }
+.eq-card p { margin: 6px 0 0; color: var(--ink2); font-size: 14px; }
+.eq-card .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.gate-list { columns: 2; font-size: 14px; margin: 4px 0; }
+.step-refs { font-size: 12px; color: var(--muted); }
+.ref-list { font-size: 13px; padding-left: 22px; }
+.ref-list li { margin: 4px 0; }
+.manual-refs h3 { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+.px-note { font-size: 12px; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .92em; }
+@media (max-width: 640px) { .gate-list { columns: 1; } }
+@media print {
+  .manual-toc, .manual-actions, .skip-link { display: none !important; }
+  body.manual { background: #fff; color: #000; font-size: 10.5pt; }
+  .manual-head { border: 0; padding: 0 0 8pt; background: #fff; }
+  .eq-card { break-inside: avoid; border-color: #bbb; background: #fff; }
+  .manual-step h2 { break-after: avoid; }
+  a { color: #000; }
+  .ref-list a::after { content: ""; }
+  @page { size: A4; margin: 16mm 14mm; }
+}

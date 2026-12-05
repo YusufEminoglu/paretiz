@@ -1,0 +1,100 @@
+/* PARETİZ ext module: robust — Sağlamlık Atlası / Robustness Atlas. Uses paretiz-theme.css tokens. */
+.robust-panel.ext-panel-wide { width: min(860px, calc(100% - 28px)); }
+.robust-root { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.robust-root h5 { margin: 4px 0 6px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.robust-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.robust-pane[hidden] { display: none !important; }
+
+/* provenance & top bar */
+.robust-prov-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line, #e3d7c6);
+  background: var(--panel2, #faf6ef);
+}
+.robust-prov-badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+  padding: 2px 9px; border-radius: 99px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12);
+}
+.robust-prov-runs { font-size: 11px; color: var(--muted, #6f665c); font-family: "JetBrains Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+
+/* controls */
+.robust-controls {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; gap: 10px; align-items: end;
+  padding: 9px 10px; border: 1px solid var(--line, #e3d7c6); border-radius: 10px; background: var(--panel2, #faf6ef);
+}
+.robust-seg { display: inline-flex; border: 1px solid var(--line2, #ece2d4); border-radius: 8px; overflow: hidden; background: var(--panel, #fff); }
+.robust-seg button {
+  border: 0; background: transparent; color: var(--ink2, #524c45); font: inherit; font-size: 12px; font-weight: 600;
+  padding: 5px 10px; cursor: pointer; flex: 1; white-space: nowrap;
+}
+.robust-seg button[aria-pressed="true"] { background: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.robust-slider-row { display: flex; align-items: center; gap: 8px; }
+.robust-slider-row input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--teal, #1f9b8e); cursor: pointer; }
+.robust-slider-val {
+  min-width: 46px; text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.5px; font-weight: 700; color: var(--teal-d, #14756a);
+}
+.robust-downloads { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* KPIs & badges */
+.robust-kpis { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+.robust-kpis .ext-kpi b { font-size: 15px; }
+.robust-kpis .ext-kpi small { display: block; font-size: 10.5px; color: var(--muted, #6f665c); margin-top: 1px; }
+.robust-badge {
+  display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.robust-badge-kararli { background: var(--final-ok-bg, #e2f2ef); color: var(--final-ok, #14756a); }
+.robust-badge-kosullu { background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); }
+.robust-badge-nadir { background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); }
+.robust-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; white-space: nowrap; }
+.robust-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; }
+
+/* map tab */
+.robust-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #e3d7c6); background: var(--panel, #fff); font-size: 11.5px;
+}
+.robust-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.robust-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,.7); }
+.robust-swatch-ring { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 2.5px solid var(--terracotta, #c96e52); background: transparent; }
+.robust-port-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 5px 10px; border-radius: 8px; background: var(--teal-bg, #e2f2ef); color: var(--teal-d, #14756a); font-size: 12px; font-weight: 600;
+}
+.robust-map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px; align-items: start; }
+.robust-list-col, .robust-profile-col { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.robust-filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.robust-filter-row input[type="search"] { flex: 1 1 120px; }
+.robust-table-wrap { max-height: 280px; }
+.robust-table tbody tr { cursor: pointer; }
+.robust-table tbody tr.sel td { background: var(--teal-bg, #e2f2ef); }
+.robust-table tbody tr:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: -2px; }
+
+.robust-card {
+  border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 10px 11px; background: var(--panel, #fff);
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.robust-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.robust-card-head h4 { margin: 0; font-size: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.robust-dl { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3px 8px; margin: 0; font-size: 11.5px; }
+.robust-dl dt { color: var(--muted, #6f665c); }
+.robust-dl dd { margin: 0; text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+.robust-profile-chart { height: 220px; }
+
+/* matrix tab */
+.robust-matrix-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.robust-heatmap-wrap { overflow-y: auto; max-height: 460px; border: 1px solid var(--line, #e3d7c6); border-radius: 10px; background: var(--panel, #fff); padding: 4px; }
+.robust-heatmap { width: 100%; min-height: 360px; }
+
+/* dual role tab */
+.robust-dual-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.robust-scatter { height: 310px; border: 1px solid var(--line, #e3d7c6); border-radius: 10px; background: var(--panel, #fff); }
+.robust-dual-table-wrap { max-height: 250px; }
+
+@media (max-width: 720px) {
+  .robust-controls, .robust-map-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .robust-panel.ext-panel-wide { width: calc(100% - 16px); }
+  .robust-seg button { padding: 5px 7px; font-size: 11.5px; }
+}

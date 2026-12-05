@@ -1,0 +1,300 @@
+/* PARETİZ ext module: measure — Ölçüm ve Çizim (Measure and Draw).
+ * Uses paretiz-theme.css tokens only; supports light/dark via :root[data-theme] and <=400px panels. */
+
+#extPanel-measure {
+  width: min(400px, calc(100% - 28px));
+}
+
+.measure-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.measure-modes .ext-btn {
+  text-align: left;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+.measure-circle-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--panel2, #faf6ef);
+  border: 1px solid var(--line, #e3d7c6);
+}
+
+.measure-grow {
+  width: 100%;
+}
+
+.measure-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.measure-preset {
+  font-size: 11px;
+  padding: 3px 7px;
+}
+
+.measure-preset.is-active {
+  background: var(--teal-bg, #e2f2ef);
+  border-color: var(--teal, #1f9b8e);
+  color: var(--teal-d, #14756a);
+}
+
+.measure-hint {
+  margin: 0;
+}
+
+.measure-draw-acts {
+  justify-content: flex-start;
+}
+
+.measure-draw-acts .ext-btn {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+
+.measure-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--panel2, #faf6ef);
+  border: 1px solid var(--line, #e3d7c6);
+  min-width: 0;
+}
+
+.measure-live {
+  border-color: var(--teal, #1f9b8e);
+  background: var(--teal-bg, #e2f2ef);
+}
+
+.measure-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.measure-card-head strong {
+  font-size: 12.5px;
+  color: var(--ink, #2d2925);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.measure-badge {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--panel3, #f5efe4);
+  color: var(--ink2, #524c45);
+  border: 1px solid var(--line, #e3d7c6);
+  white-space: nowrap;
+}
+
+.measure-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.measure-big {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teal-d, #14756a);
+  word-break: break-word;
+}
+
+.measure-meta {
+  font-size: 12px;
+  color: var(--ink2, #524c45);
+}
+
+.measure-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.measure-kv-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.measure-kv-grid span {
+  font-size: 11px;
+  color: var(--muted, #6f665c);
+}
+
+.measure-kv-grid b {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+  color: var(--ink, #2d2925);
+}
+
+.measure-subhead {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted, #6f665c);
+}
+
+.measure-segs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 110px;
+  overflow: auto;
+}
+
+.measure-segs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line2, #ece2d4);
+}
+
+.measure-warn-note {
+  color: var(--pilot, #8a5a12);
+  background: var(--pilot-bg, #fbf1de);
+  border-radius: 6px;
+  padding: 5px 7px;
+}
+
+.measure-percap-out {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.measure-percap-val {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal-d, #14756a);
+}
+
+.measure-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.measure-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow: auto;
+}
+
+.measure-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line, #e3d7c6);
+  background: var(--panel, #ffffff);
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+
+.measure-item.is-selected {
+  border-color: var(--terracotta, #c96e52);
+  background: var(--panel2, #faf6ef);
+}
+
+.measure-item-btn {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #2d2925);
+  font: inherit;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.measure-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.measure-empty {
+  font-size: 12px;
+  color: var(--muted, #6f665c);
+  padding: 4px 2px;
+}
+
+.measure-foot {
+  justify-content: space-between;
+}
+
+.measure-foot .ext-btn {
+  flex: 1;
+}
+
+/* MapLibre HTML midpoint / total labels */
+.measure-map-label {
+  pointer-events: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: var(--glass, rgba(255, 255, 255, 0.94));
+  color: var(--ink, #2d2925);
+  border: 1px solid var(--line, #e3d7c6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.measure-map-label.is-total {
+  background: var(--teal-d, #14756a);
+  color: var(--panel, #fff);
+  border-color: var(--teal-d, #14756a);
+}
+
+.measure-map-label.is-sel {
+  border-color: var(--terracotta, #c96e52);
+}
+
+.measure-map-label.is-draft {
+  opacity: 0.9;
+  border-style: dashed;
+}
+
+@media (forced-colors: active) {
+  .measure-card,
+  .measure-item,
+  .measure-map-label {
+    border: 1px solid CanvasText;
+  }
+}

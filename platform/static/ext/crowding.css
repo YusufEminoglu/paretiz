@@ -1,0 +1,32 @@
+/* PARETİZ ext module: crowding — Park Kapasite Baskısı. Uses paretiz-theme.css tokens (light/dark). */
+.crowding-panel.ext-panel { width: min(440px, calc(100% - 28px)); }
+.crowding-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.crowding-root h5 { margin: 6px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.crowding-intro { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2, #524c45); padding: 6px 9px; border-left: 3px solid var(--teal, #1f9b8e); background: var(--panel2, #faf6ef); border-radius: 0 8px 8px 0; }
+.crowding-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.crowding-field span { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); }
+.crowding-field select { width: 100%; max-width: 100%; min-width: 0; font-size: 12px; }
+.crowding-event { margin: 0; padding: 5px 9px; border-radius: 8px; background: var(--teal-bg, #e2f2ef); color: var(--teal-d, #14756a); font-size: 12px; }
+.crowding-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crowding-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); }
+.crowding-chip { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); cursor: pointer; }
+.crowding-chip[aria-pressed="true"] { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.crowding-chip:focus-visible, .crowding-table tr:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.crowding-muted { margin: 0; font-size: 12px; color: var(--muted, #6f665c); }
+.crowding-small { font-size: 11px; }
+.crowding-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; white-space: nowrap; }
+.crowding-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.crowding-kpi { display: flex; flex-direction: column; gap: 1px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line2, #ece2d4); background: var(--panel2, #faf6ef); min-width: 0; }
+.crowding-kpi b { font-size: 17px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--ink, #2d2925); overflow-wrap: anywhere; }
+.crowding-kpi span { font-size: 11px; color: var(--muted, #6f665c); }
+.crowding-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--ink, #2d2925); }
+.crowding-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.crowding-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.crowding-chart { height: 190px; }
+.crowding-tw { max-height: 220px; overflow: auto; }
+.crowding-table tbody tr[data-fly] { cursor: pointer; }
+.crowding-table td code { font-size: 11px; }
+.crowding-place { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crowding-actions { display: flex; justify-content: flex-end; }
+.crowding-actions a.ext-btn { text-decoration: none; }
+@media (max-width: 440px) { .crowding-place { max-width: 120px; } }

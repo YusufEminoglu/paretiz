@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paretiz.final_run_result/1.1",
+  "title": "PARETİZ final run result contract (written by paretiz_core.runner)",
+  "description": "One file per run: 06_analysis_outputs/final_runs/<run_id>/result_contract.json. Sibling files: manifest.json (sealed), manifest_pre_run.json, allocations/<solution_id>.parquet (gitignored), hv_by_generation.csv, candidate_stability.csv, quality_per_seed.csv, baselines.csv, mip_equivalence.csv, exact_pareto_front.csv. The platform must display research_result_ready, gates, labels and never pick a single winner. Version 1.1 (2026-11-12): objective C is C-bar (mean cost per served person, seconds); R is minimised over (U, C)-optimal allocations (third lexicographic stage); each solution carries served, C_total, R_exact, R_stage2_upper; labels carry C_definition and R_definition. Readers must accept 1.0 files (C = total person-seconds, R from the stage-2 allocation). Sibling archive_by_seed.csv: per-seed final fronts (seed, seed_solution, U, C, R, Q, n_selected, selected).",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "run_kind",
+    "created_utc",
+    "engine",
+    "manifest",
+    "objectives",
+    "cvar_alpha",
+    "labels",
+    "nsga2",
+    "merged_front",
+    "pareto_solutions",
+    "stability",
+    "determinism",
+    "mip_equivalence",
+    "gates",
+    "research_result_ready"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "paretiz.final_run_result/1.1",
+        "paretiz.final_run_result/1.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "description": "<UTC stamp>_<run_kind>_<config hash8>; never reused"
+    },
+    "run_kind": {
+      "type": "string",
+      "examples": [
+        "validation_KONAK",
+        "full_fur"
+      ]
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "evaluation_policy"
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "description": "sealed run manifest: inputs.input_sha256, code_revision{head, branch, dirty_paretiz_core, paretiz_core_sha256}, environment, instance, instance_qa, crs, profile, scenario, access_threshold, cost_source, candidate_filter, conditional_review_included, capacity_model, cost_model, reduction, cvar_alpha, seeds, settings, normalisation{ideal,nadir,ref_point,source}, outcome_sha256, manifest_sha256"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "sense"
+        ]
+      },
+      "description": "U, C, R, Q -- all minimised"
+    },
+    "cvar_alpha": {
+      "type": "number"
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "cost_unit",
+        "solution_status",
+        "conditional",
+        "no_single_winner"
+      ],
+      "properties": {
+        "cost_unit": {
+          "const": "relative_proxy_only"
+        }
+      }
+    },
+    "exact_reference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "reduced instances only: enumeration Pareto front (4 objectives), epsilon_constraint_UQ (MILP, statuses), payoff matrix, all_proven_optimal"
+    },
+    "quality_vs_exact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "merged + per_seed: hv, hv_reference, hv_ratio, igd_plus, additive_epsilon, coverage_*, reference_points_recovered, feasibility_rate"
+    },
+    "baselines": {
+      "type": "array",
+      "description": "MCLP / p-median / p-center rows: model, p, status, records[{stage,status,objective,mip_gap,dual_bound,seconds}], selected, policy_objectives{U,C,R,Q}, within_budget"
+    },
+    "nsga2": {
+      "type": "object",
+      "required": [
+        "settings",
+        "seeds"
+      ],
+      "properties": {
+        "seeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "seed",
+              "status",
+              "n_evaluations",
+              "seconds",
+              "feasibility_rate",
+              "archive_size",
+              "hv_curve"
+            ]
+          }
+        }
+      }
+    },
+    "merged_front": {
+      "type": "object",
+      "required": [
+        "n",
+        "dominance_clean",
+        "n_completed_seeds"
+      ]
+    },
+    "pareto_solutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "solution_id",
+          "label",
+          "objectives",
+          "selected_candidate_ids",
+          "n_create",
+          "n_upgrade",
+          "source_seed",
+          "audit",
+          "allocation_file",
+          "served",
+          "C_total",
+          "R_exact"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "nondominated_heuristic_solution",
+              "exact_pareto_optimal"
+            ]
+          },
+          "objectives": {
+            "type": "object",
+            "required": [
+              "U",
+              "C",
+              "R",
+              "Q"
+            ]
+          },
+          "audit": {
+            "type": "object",
+            "required": [
+              "passed",
+              "checks"
+            ]
+          },
+          "allocation_file": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256",
+              "rows",
+              "unmet_total"
+            ],
+            "description": "parquet columns: demand_id, facility_id, flow, cost"
+          },
+          "contributing_seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "every seed whose final archive contains this portfolio (source_seed is the first)"
+          }
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "required": [
+        "selection_frequency",
+        "share_of_seeds_selecting",
+        "mean_pairwise_jaccard_merged_front",
+        "sensitivity"
+      ]
+    },
+    "determinism": {
+      "type": "object",
+      "required": [
+        "identical"
+      ]
+    },
+    "mip_equivalence": {
+      "type": "object",
+      "required": [
+        "passed"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "research_result_ready",
+        "gates",
+        "blocking_reasons"
+      ]
+    },
+    "research_result_ready": {
+      "type": "boolean"
+    }
+  }
+}

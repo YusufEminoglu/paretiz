@@ -1,0 +1,56 @@
+/* PARETİZ ext module: districts — İlçe Karşılaştırma. Uses paretiz-theme.css tokens (light/dark). */
+.districts-panel.ext-panel { width: min(820px, calc(100% - 28px)); }
+.districts-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.districts-intro { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2, #524c45); padding: 6px 9px; border-left: 3px solid var(--teal, #1f9b8e); background: var(--panel2, #faf6ef); border-radius: 0 8px 8px 0; }
+.districts-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.districts-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.districts-field span { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); }
+.districts-field select { width: 100%; max-width: 100%; min-width: 0; font-size: 12px; }
+.districts-event { margin: 0; padding: 5px 9px; border-radius: 8px; background: var(--teal-bg, #e2f2ef); color: var(--teal-d, #14756a); font-size: 12px; }
+.districts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.districts-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); min-width: 52px; }
+.districts-chip { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); cursor: pointer; }
+.districts-chip[aria-pressed="true"] { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.districts-chip:disabled { opacity: .5; cursor: default; }
+.districts-chip:focus-visible, .districts-sort:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.districts-muted { margin: 0; font-size: 12px; color: var(--muted, #6f665c); }
+.districts-small { font-size: 11px; }
+.districts-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; white-space: nowrap; }
+.districts-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.districts-tw { max-height: 430px; overflow: auto; max-width: 100%; }
+.districts-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px; }
+.districts-table thead th { position: sticky; top: 0; z-index: 2; background: var(--panel, #fff); vertical-align: bottom; }
+.districts-table thead tr:nth-child(2) th { top: 22px; }
+.districts-table th.districts-gh { font-size: 10.5px; font-weight: 700; color: var(--muted, #6f665c); text-align: center; border-bottom: 1px solid var(--line2, #ece2d4); white-space: nowrap; }
+.districts-sort { font: inherit; font-size: 11px; font-weight: 600; color: var(--ink, #2d2925); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; white-space: normal; min-width: 64px; }
+.districts-table .districts-name { position: sticky; left: 0; z-index: 1; background: var(--panel, #fff); text-align: left; font-weight: 600; white-space: nowrap; }
+.districts-table thead th:nth-child(2) { left: 0; z-index: 3; }
+.districts-table td.num { min-width: 70px; vertical-align: top; }
+.districts-cell { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
+.districts-d { color: var(--teal-d, #14756a); font-size: 10px; }
+.districts-bar { position: relative; height: 4px; margin-top: 3px; border-radius: 2px; background: var(--line2, #ece2d4); }
+.districts-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--teal, #1f9b8e); }
+.districts-bar i.below { background: var(--peach-d, #c96e52); }
+.districts-bar b { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1.5px solid var(--ink, #2d2925); }
+.districts-pick, .districts-pick-h { width: 22px; text-align: center; }
+.districts-fur th, .districts-fur td { border-top: 1px solid var(--line, #e3d7c6); font-weight: 600; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
+.districts-fur th { font-family: inherit; position: sticky; left: 0; background: var(--panel, #fff); }
+
+.districts-multi { min-height: 260px; }
+.districts-radar { height: 340px; }
+.districts-picks { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.districts-picks label { display: inline-flex; align-items: center; gap: 4px; }
+.districts-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--ink, #2d2925); }
+.districts-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.districts-legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid var(--line, #e3d7c6); }
+.districts-legend i.nd { background: #d9d2c7; }
+:root[data-theme="dark"] .districts-legend i.nd { background: #4a443d; }
+.districts-notes { font-size: 11.5px; color: var(--ink2, #524c45); }
+.districts-notes ul { margin: 4px 0 0; padding-left: 18px; }
+.districts-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.districts-actions a.ext-btn { text-decoration: none; }
+@media (max-width: 520px) {
+  .districts-pickers { grid-template-columns: minmax(0, 1fr); }
+  .districts-tw { max-height: 360px; }
+}

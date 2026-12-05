@@ -1,0 +1,203 @@
+/* PARETİZ ext module: flow — step tool chips, portfolio pill, one-time hint.
+ * paretiz-theme.css tokens only; light/dark through the tokens; no horizontal overflow at 400 px. */
+
+.flow-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+  min-width: 0;
+}
+
+.flow-tools-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted, #6d6257);
+}
+
+.flow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.flow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line2, rgba(0, 0, 0, .16));
+  background: var(--panel3, #fff);
+  color: var(--ink, #2b2622);
+  cursor: pointer;
+}
+
+.flow-chip:hover {
+  border-color: var(--teal, #1f9b8e);
+  background: var(--teal-bg, #e2f3f0);
+}
+
+.flow-chip:focus-visible,
+.flow-pill button:focus-visible,
+.flow-hint-ok:focus-visible {
+  outline: 2px solid var(--teal, #1f9b8e);
+  outline-offset: 2px;
+}
+
+.flow-chip-icon {
+  flex-shrink: 0;
+}
+
+.flow-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the AKTİF GÖREV card is a dark accent card in both themes: inherit its ink */
+.decision-overview .flow-tools-title,
+.decision-overview .flow-none {
+  color: inherit;
+  opacity: .82;
+}
+
+.flow-none {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted, #6d6257);
+}
+
+.flow-pill {
+  position: absolute;
+  /* bottom centre, above the map legend: the top edge is taken by the tool hub and the panels open there */
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  /* under tool panels (z 40+) and overlays (90): an open panel always wins over the context pill */
+  z-index: 39;
+  display: flex;
+  align-items: stretch;
+  max-width: calc(100% - 32px);
+  border-radius: 99px;
+  background: var(--panel, #fbf8f2);
+  color: var(--ink, #2b2622);
+  border: 1px solid var(--teal, #1f9b8e);
+  box-shadow: var(--shadow-lg, 0 8px 22px rgba(0, 0, 0, .22));
+  overflow: hidden;
+}
+
+.flow-pill-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 6px 5px 12px;
+  cursor: pointer;
+}
+
+.flow-pill-label {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--teal-d, #14756a);
+}
+
+.flow-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.flow-pill-x {
+  flex-shrink: 0;
+  border: 0;
+  border-left: 1px solid var(--line, rgba(0, 0, 0, .1));
+  background: transparent;
+  color: var(--muted, #6d6257);
+  font-size: 16px;
+  line-height: 1;
+  width: 32px;
+  cursor: pointer;
+}
+
+.flow-pill-x:hover,
+.flow-pill-main:hover {
+  background: var(--teal-bg, #e2f3f0);
+}
+
+.flow-hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 45;
+  width: min(300px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel, #fbf8f2);
+  color: var(--ink, #2b2622);
+  border: 1px solid var(--teal, #1f9b8e);
+  box-shadow: var(--shadow-lg, 0 10px 26px rgba(0, 0, 0, .25));
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.flow-hint::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 22px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-left: 1px solid var(--teal, #1f9b8e);
+  border-top: 1px solid var(--teal, #1f9b8e);
+  transform: rotate(45deg);
+}
+
+.flow-hint-title {
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 3px;
+}
+
+.flow-hint p {
+  margin: 0 0 8px;
+  color: var(--muted, #6d6257);
+}
+
+.flow-hint-ok {
+  font: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  border: 1px solid var(--teal-d, #14756a);
+  background: var(--teal-d, #14756a);
+  color: var(--panel, #fff);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .flow-pill-label {
+    display: none;
+  }
+}

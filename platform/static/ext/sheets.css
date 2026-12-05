@@ -1,0 +1,32 @@
+/* PARETİZ ext module: sheets — Müdahale Föyleri / Intervention Sheets. Uses paretiz-theme.css tokens (light/dark). */
+.sheets-panel.ext-panel { width: min(420px, calc(100% - 28px)); }
+.sh-root { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.sh-intro { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2, #524c45); }
+.sh-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.sh-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); }
+.sh-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sh-inline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 160px; }
+.sh-input { font: inherit; font-size: 12px; width: 100%; min-width: 0; max-width: 100%; padding: 5px 7px; border-radius: 8px;
+  border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); }
+textarea.sh-input { resize: vertical; }
+.sh-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.sh-chips { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.sh-chip { font: inherit; font-size: 12px; padding: 3px 11px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); cursor: pointer; }
+.sh-chip[aria-pressed="true"] { background: var(--teal, #1f9b8e); border-color: var(--teal, #1f9b8e); color: #fff; }
+.sh-hint { margin: 0; font-size: 11px; color: var(--muted, #6f665c); }
+.sh-resolved { margin: 0; font-size: 12px; color: var(--ink2, #524c45); overflow-wrap: anywhere; }
+.sh-resolved:empty { display: none; }
+.sh-resolved[data-st="ok"] { color: var(--teal-d, #14756a); font-weight: 600; }
+.sh-resolved[data-st="err"] { color: var(--final-no, #9a4a33); }
+.sh-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-build { flex: 1 1 160px; }
+.sh-bar { height: 7px; border-radius: 99px; background: var(--panel2, #faf6ef); border: 1px solid var(--line2, #ece2d4); overflow: hidden; margin-top: 6px; }
+.sh-bar i { display: block; height: 100%; background: var(--teal, #1f9b8e); transition: width .3s; }
+.sh-status { margin: 6px 0 0; font-size: 12px; color: var(--ink2, #524c45); overflow-wrap: anywhere; }
+.sh-status:empty { display: none; }
+.sh-prev { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line, #e3d7c6); padding-top: 8px; }
+.sh-prev:empty { display: none; }
+.sh-prev h4 { margin: 0; font-size: 12px; color: var(--ink2, #524c45); }
+.sh-img img { display: block; width: 100%; height: auto; border: 1px solid var(--line, #e3d7c6); border-radius: 6px; background: #fff; }
+.sh-claim { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--muted, #6f665c); border-top: 1px solid var(--line, #e3d7c6); padding-top: 6px; }
+.sh-chip:focus-visible, .sh-input:focus-visible, .sh-img:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }

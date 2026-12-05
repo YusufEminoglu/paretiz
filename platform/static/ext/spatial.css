@@ -1,0 +1,69 @@
+/* PARETİZ ext module: spatial — Mekânsal Analiz Araç Kutusu. Uses paretiz-theme.css tokens. */
+@media (min-width: 721px) { .ext-panel.ext-sp { width: min(500px, calc(100% - 28px)); } }
+.ext-sp .ext-panel-body { gap: 12px; }
+.ext-sp .ext-tabs { position: sticky; top: -12px; z-index: 2; margin: -12px -12px 0; padding: 4px 8px 0; background: var(--panel, #fff); overflow-x: auto; scrollbar-width: thin; }
+.ext-sp .ext-tabs button { white-space: nowrap; }
+.ext-sp .ext-tabs button:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: -2px; border-radius: 6px 6px 0 0; }
+.ext-sp-pane { display: flex; flex-direction: column; gap: 10px; }
+.ext-sp-pane[hidden] { display: none; }
+.ext-sp-result { display: flex; flex-direction: column; gap: 10px; }
+.ext-sp-result:empty { display: none; }
+
+.ext-sp-form { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; }
+.ext-sp-form .ext-field { min-width: 0; }
+.ext-sp-form .ext-field select { max-width: 100%; }
+.ext-sp-grow { flex: 1 1 220px; }
+.ext-sp-grow select { width: 100%; }
+.ext-sp-narrow input { width: 84px; }
+.ext-sp .ext-field[hidden] { display: none; }
+
+.ext-sp-seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ext-sp-seg legend { font-size: 12px; color: var(--muted, #6f665c); margin-bottom: 4px; padding: 0; width: 100%; }
+.ext-sp-seg label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line, #e3d7c6); border-radius: 99px; cursor: pointer; font-size: 12.5px; background: var(--panel3, #f5efe4); }
+.ext-sp-seg label:has(input:checked) { border-color: var(--teal, #1f9b8e); background: var(--teal-bg, #e2f2ef); font-weight: 600; }
+.ext-sp-seg input { accent-color: var(--teal, #1f9b8e); margin: 0; }
+.ext-sp-seg label:focus-within { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+
+.ext-sp .ext-kpis { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.ext-sp .ext-kpi { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line2, #ece2d4); }
+.ext-sp .ext-kpi b { font-size: 16px; line-height: 1.2; color: var(--ink, #2d2925); font-variant-numeric: tabular-nums; }
+.ext-sp .ext-kpi b small { font-size: 10.5px; font-weight: 500; color: var(--muted, #6f665c); font-family: inherit; }
+.ext-sp-sub { font-style: normal; font-size: 10.5px; color: var(--muted, #6f665c); }
+.ext-sp-nd { display: inline-block; font-size: 11px; font-weight: 600; font-family: inherit; padding: 1px 6px; border-radius: 6px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); }
+
+.ext-sp-h { margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink, #2d2925); }
+.ext-sp-h small { font-weight: 500; color: var(--muted, #6f665c); }
+.ext-sp-metric { margin: 0; font-size: 12px; color: var(--ink2, #524c45); }
+.ext-sp-label { font-size: 12px; color: var(--muted, #6f665c); }
+.ext-sp-chart-md { height: 260px; }
+.ext-sp-chart-sm { height: 200px; }
+.ext-sp-split { display: flex; flex-direction: column; gap: 10px; }
+.ext-sp-two { display: flex; flex-direction: column; gap: 10px; }
+.ext-sp-legendbox { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--line2, #ece2d4); border-radius: 10px; background: var(--panel2, #faf6ef); }
+.ext-sp-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 14px; }
+.ext-sp-legend li { display: flex; align-items: center; gap: 0; color: var(--ink2, #524c45); }
+.ext-sp-legend li b { margin-left: auto; padding-left: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted, #6f665c); font-weight: 600; }
+.ext-sp-legend i { flex: none; width: 16px; height: 11px; border: 1px solid rgba(0, 0, 0, 0.12); }
+.ext-sp-legend i.ext-sp-outline { background: transparent; border: 2.5px solid #7a1f12; }
+.ext-sp-legend i.ext-sp-netline { background: transparent; border: 0; border-top: 2px solid #14756a; height: 0; }
+.ext-sp-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, 0.15); }
+.ext-sp-table-sm { max-height: 210px; }
+.ext-sp .ext-table td:first-child { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.ext-sp .ext-table tr[data-sp-unit] { cursor: pointer; }
+.ext-sp .ext-table tr[data-sp-unit]:focus-visible td { background: var(--teal-bg, #e2f2ef); outline: none; }
+.ext-sp .ext-table td.num small { color: var(--muted, #6f665c); font-family: inherit; }
+.ext-sp-actions { justify-content: flex-end; border-top: 1px solid var(--line2, #ece2d4); padding-top: 8px; }
+.ext-sp-viewrow { gap: 6px; }
+.ext-sp-warn { margin: 0; padding: 6px 10px; border-radius: 8px; font-size: 12px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); }
+.ext-sp-error { margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); }
+.ext-sp .ext-btn:focus-visible, .ext-sp select:focus-visible, .ext-sp input:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+
+:root[data-theme="dark"] .ext-sp-legend i { border-color: rgba(255, 255, 255, 0.18); }
+:root[data-theme="dark"] .ext-sp-legend i.ext-sp-outline { border-color: #f2a58c; }
+:root[data-theme="dark"] .ext-sp .ext-btn.primary { color: #10201e; }
+
+@media (max-width: 720px) {
+  .ext-sp .ext-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ext-sp-chart-md { height: 230px; }
+  .ext-sp .ext-table td:first-child { max-width: 150px; }
+}

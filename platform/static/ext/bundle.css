@@ -1,0 +1,44 @@
+/* PARETİZ ext module: bundle — Teslim Paketi. Uses paretiz-theme.css tokens (light/dark). */
+.bundle-panel.ext-panel { width: min(420px, calc(100% - 28px)); }
+.bundle-root { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.bundle-root h5 { margin: 6px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.bundle-intro { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2, #524c45); }
+.bundle-event { margin: 0; padding: 6px 9px; border-radius: 8px; background: var(--teal-bg, #e2f2ef); color: var(--teal-d, #14756a); font-size: 12px; overflow-wrap: anywhere; }
+.bundle-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bundle-field span { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); }
+.bundle-field input { width: 100%; box-sizing: border-box; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; }
+.bundle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bundle-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted, #6f665c); margin-right: 2px; }
+.bundle-chip { font: inherit; font-size: 12px; padding: 3px 12px; border-radius: 99px; border: 1px solid var(--line2, #ece2d4); background: var(--panel, #fff); color: var(--ink, #2d2925); cursor: pointer; }
+.bundle-chip[aria-pressed="true"] { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.bundle-chip:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.bundle-check { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; line-height: 1.35; color: var(--ink, #2d2925); }
+.bundle-check input { margin-top: 2px; accent-color: var(--teal, #1f9b8e); }
+.bundle-contents { font-size: 12px; color: var(--ink2, #524c45); }
+.bundle-contents summary { cursor: pointer; font-weight: 600; }
+.bundle-contents ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.45; }
+.bundle-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.bundle-actions a.ext-btn { text-decoration: none; }
+.bundle-muted { margin: 0; font-size: 12px; color: var(--muted, #6f665c); }
+.bundle-small { font-size: 11px; }
+.bundle-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; }
+.bundle-job { display: flex; flex-direction: column; gap: 7px; border: 1px solid var(--line, #e3d7c6); border-radius: 12px; padding: 9px 10px; background: var(--panel, #fff); min-width: 0; }
+.bundle-jobhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink, #2d2925); }
+.bundle-jobhead code { font-size: 11.5px; color: var(--muted, #6f665c); }
+.bundle-bar { height: 8px; border-radius: 99px; background: var(--panel2, #faf6ef); border: 1px solid var(--line2, #ece2d4); overflow: hidden; }
+.bundle-bar i { display: block; height: 100%; background: var(--teal, #1f9b8e); transition: width .4s ease; }
+.bundle-job[data-status="error"] .bundle-bar i, .bundle-job[data-status="cancelled"] .bundle-bar i { background: var(--muted, #6f665c); }
+.bundle-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.bundle-st { display: flex; justify-content: space-between; gap: 8px; padding: 2px 6px; border-radius: 6px; }
+.bundle-st small { color: var(--muted, #6f665c); white-space: nowrap; }
+.bundle-st.done small { color: var(--teal-d, #14756a); }
+.bundle-st.failed { background: var(--final-no-bg, #fbe9e2); }
+.bundle-st.failed small { color: var(--final-no, #9a4a33); }
+.bundle-st.running { background: var(--teal-bg, #e2f2ef); }
+.bundle-failed { font-size: 11.5px; padding: 6px 9px; border-radius: 8px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); overflow-wrap: anywhere; }
+.bundle-failed ul { margin: 4px 0 0; padding-left: 16px; }
+.bundle-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.bundle-hist li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; min-width: 0; }
+.bundle-hid { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bundle-hist small { color: var(--muted, #6f665c); }
+.bundle-hist a { color: var(--teal-d, #14756a); white-space: nowrap; }

@@ -1,0 +1,86 @@
+/* PARETİZ extension core — floating tool panels, hub group, toasts. Uses paretiz-theme.css tokens. */
+.ext-panel {
+  position: absolute; top: 64px; right: 14px; z-index: 40;
+  width: min(420px, calc(100% - 28px)); max-height: calc(100% - 90px);
+  display: flex; flex-direction: column;
+  background: var(--panel, #fbf8f2); color: var(--ink, #2b2622);
+  border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 14px;
+  box-shadow: var(--shadow-lg, 0 18px 40px rgba(0,0,0,.22));
+  font-size: 13px; overflow: hidden;
+}
+.ext-panel-wide { width: min(760px, calc(100% - 28px)); }
+.ext-panel-head {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px;
+  border-bottom: 1px solid var(--line, rgba(0,0,0,.1)); cursor: grab; user-select: none;
+  background: var(--panel2, #f4efe6);
+}
+.ext-panel-head:active { cursor: grabbing; }
+.ext-panel:focus { outline: none; }
+.ext-panel:focus-visible { outline: 2px solid var(--teal, #1f9b8e); outline-offset: 2px; }
+.ext-panel-icon { font-size: 16px; }
+.ext-panel-title { flex: 1; margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+.ext-panel-prov { font-size: 10.5px; padding: 2px 7px; border-radius: 99px; background: var(--pilot-bg, #fff3d6); color: var(--pilot, #8a5a00); white-space: nowrap; }
+.ext-panel-btn { border: 0; background: transparent; color: inherit; font-size: 17px; line-height: 1; width: 26px; height: 26px; border-radius: 7px; cursor: pointer; }
+.ext-panel-btn:hover, .ext-panel-btn:focus-visible { background: var(--line, rgba(0,0,0,.08)); }
+.ext-panel-body { padding: 12px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.ext-panel.ext-min .ext-panel-body { display: none; }
+.ext-panel.ext-min .ext-panel-head { cursor: pointer; }
+.ext-panel.ext-busy .ext-panel-body { opacity: .55; pointer-events: none; }
+.ext-panel.ext-busy .ext-panel-head::after { content: ""; width: 14px; height: 14px; border: 2px solid var(--teal, #1f9b8e); border-right-color: transparent; border-radius: 50%; animation: ext-spin .8s linear infinite; }
+@keyframes ext-spin { to { transform: rotate(360deg); } }
+
+/* shared building blocks for modules */
+.ext-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted, #6d6257); }
+.ext-field select, .ext-field input, .ext-panel select, .ext-panel input[type="number"], .ext-panel input[type="text"], .ext-panel input[type="search"] {
+  font: inherit; color: var(--ink, #2b2622); background: var(--panel3, #fff); border: 1px solid var(--line2, rgba(0,0,0,.16)); border-radius: 8px; padding: 5px 8px; min-width: 0;
+}
+.ext-btn { font: inherit; font-weight: 600; border: 1px solid var(--line2, rgba(0,0,0,.16)); background: var(--panel3, #fff); color: var(--ink, #2b2622); border-radius: 8px; padding: 6px 11px; cursor: pointer; }
+.ext-btn:hover { border-color: var(--teal, #1f9b8e); }
+/* dark teal behind panel-coloured text: ≥ 4.5:1 in both themes (--teal-d is light in dark mode) */
+.ext-btn.primary { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.ext-btn.primary:hover { filter: brightness(1.08); }
+.ext-btn:disabled, .ext-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.ext-btn:focus-visible, .ext-tabs button:focus-visible { outline: 2px solid var(--teal, #1f9b8e); outline-offset: 1px; }
+.ext-btn[aria-pressed="true"] { background: var(--teal-bg, #e2f3f0); border-color: var(--teal, #1f9b8e); }
+.ext-chart { width: 100%; height: 300px; }
+.ext-chart.tall { height: 420px; }
+.ext-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.ext-kpi { background: var(--panel2, #f4efe6); border-radius: 10px; padding: 8px 10px; }
+.ext-kpi b { display: block; font-size: 17px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.ext-kpi span { font-size: 11px; color: var(--muted, #6d6257); }
+.ext-note { font-size: 11.5px; color: var(--muted, #6d6257); line-height: 1.45; margin: 0; }
+.ext-table-wrap { overflow: auto; max-height: 320px; border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 8px; }
+.ext-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.ext-table th, .ext-table td { padding: 5px 8px; border-bottom: 1px solid var(--line, rgba(0,0,0,.07)); text-align: left; white-space: nowrap; }
+.ext-table th { position: sticky; top: 0; background: var(--panel2, #f4efe6); cursor: pointer; font-weight: 700; }
+.ext-table td.num { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.ext-table tr:hover td { background: var(--teal-bg, #e2f3f0); }
+.ext-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line, rgba(0,0,0,.1)); overflow-x: auto; scrollbar-width: thin; flex-shrink: 0; }
+.ext-tabs button { flex-shrink: 0; white-space: nowrap; font: inherit; border: 0; background: transparent; color: var(--muted, #6d6257); padding: 6px 10px; border-bottom: 2px solid transparent; cursor: pointer; font-weight: 600; }
+.ext-tabs button[aria-selected="true"] { color: var(--ink, #2b2622); border-bottom-color: var(--teal, #1f9b8e); }
+.ext-legend { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
+.ext-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+/* search box that ext-core puts above long selects (> 150 options); its inner styles live in its shadow root */
+.ext-ss-host { display: block; min-width: 0; max-width: 100%; }
+.ext-row > .ext-ss-host { flex-basis: 100%; }
+
+/* hub group */
+.ext-hub-group { border-top: 1px solid var(--map-line, rgba(255,255,255,.12)); margin-top: 6px; padding-top: 4px; }
+.ext-hub-group:has(.ext-hub-list:empty) { display: none; }
+/* Wide screens: the hub grows with the map and lists tools in two columns, so all groups fit without long scrolling. */
+@media (min-width: 1100px) {
+  .spatial-tools-hub-menu { width: min(640px, calc(100vw - 720px)); max-height: min(calc(100vh - 190px), 760px); }
+  .ext-hub-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .ext-hub-list .hub-tool-item { min-width: 0; }
+  .ext-hub-list .hub-tool-item small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* toasts */
+.ext-toast-host { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; }
+.ext-toast { background: var(--ink, #2b2622); color: var(--panel, #fbf8f2); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; box-shadow: var(--shadow, 0 6px 18px rgba(0,0,0,.2)); max-width: min(560px, 90vw); text-align: center; }
+
+@media (max-width: 720px) {
+  .ext-panel, .ext-panel-wide { left: 8px !important; right: 8px !important; top: auto !important; bottom: 8px; width: auto; max-height: min(62vh, calc(100% - 76px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ext-panel.ext-busy .ext-panel-head::after { animation: none; } }

@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="main.paretiz_izmir_fur_park_portfoyu">PARETİZ · İzmir FUR Park Portföyü Karar Stüdyosu</title>
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="light dark">
+  <!-- Tüm kütüphaneler ve fontlar yerel (static/vendor); dış CDN yok. tests/test_offline_assets.py bunu denetler. -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/maplibre-gl-4.7.1/maplibre-gl.css">
+  <link rel="stylesheet" href="vendor/katex-0.16.9/katex.min.css">
+  <script defer src="vendor/katex-0.16.9/katex.min.js"></script>
+  <script defer src="vendor/katex-0.16.9/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261126-hdr">
+  <link rel="stylesheet" href="paretiz-theme.css?v=20261113-i18n">
+  <link rel="stylesheet" href="ext/ext-core.css?v=20261205c">
+  <link rel="stylesheet" href="ext/radial.css?v=20261205c">
+  <link rel="stylesheet" href="ext/spatial.css?v=20261205c">
+  <link rel="stylesheet" href="ext/mapux.css?v=20261205c">
+  <link rel="stylesheet" href="ext/sites.css?v=20261205c">
+  <link rel="stylesheet" href="ext/webgis.css?v=20261205c">
+  <link rel="stylesheet" href="ext/measure.css?v=20261205c">
+  <link rel="stylesheet" href="ext/robust.css?v=20261205c">
+  <link rel="stylesheet" href="ext/phasing.css?v=20261205c">
+  <link rel="stylesheet" href="ext/equity.css?v=20261205c">
+  <link rel="stylesheet" href="ext/multimap.css?v=20261205c">
+  <link rel="stylesheet" href="ext/whatif.css?v=20261205c">
+  <link rel="stylesheet" href="ext/decide.css?v=20261205c">
+  <link rel="stylesheet" href="ext/importer.css?v=20261205c">
+  <link rel="stylesheet" href="ext/shade.css?v=20261205c">
+  <link rel="stylesheet" href="ext/story.css?v=20261205c">
+  <link rel="stylesheet" href="ext/standards.css?v=20261205c">
+  <link rel="stylesheet" href="ext/coolwalk.css?v=20261205c">
+  <link rel="stylesheet" href="ext/dossier.css?v=20261205c">
+  <link rel="stylesheet" href="ext/disrupt.css?v=20261205c">
+  <link rel="stylesheet" href="ext/flow.css?v=20261205c">
+  <link rel="stylesheet" href="ext/notes.css?v=20261205c">
+  <link rel="stylesheet" href="ext/atlas.css?v=20261205c">
+  <link rel="stylesheet" href="ext/cockpit.css?v=20261205c">
+  <link rel="stylesheet" href="ext/help.css?v=20261205c">
+  <link rel="stylesheet" href="ext/bundle.css?v=20261205c">
+  <link rel="stylesheet" href="ext/feasible.css?v=20261205c">
+  <link rel="stylesheet" href="ext/crowding.css?v=20261205c">
+  <link rel="stylesheet" href="ext/sheets.css?v=20261205c">
+  <link rel="stylesheet" href="ext/flows.css?v=20261205c">
+  <link rel="stylesheet" href="ext/site3d.css?v=20261205c">
+  <link rel="stylesheet" href="ext/budget.css?v=20261205c">
+  <link rel="stylesheet" href="ext/front3d.css?v=20261205c">
+  <link rel="stylesheet" href="ext/offline.css?v=20261205c">
+  <link rel="stylesheet" href="ext/evidence.css?v=20261205c">
+  <link rel="stylesheet" href="ext/deck.css?v=20261205c">
+  <link rel="stylesheet" href="ext/catalog.css?v=20261205c">
+  <link rel="stylesheet" href="ext/scenario.css?v=20261205c">
+  <link rel="stylesheet" href="ext/districts.css?v=20261205c">
+  <link rel="stylesheet" href="ext/monitor.css?v=20261205c">
+  <link rel="stylesheet" href="ext/plotsheet.css?v=20261205c">
+  <script src="paretiz-ui.js?v=20261205c"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace" data-i18n="main.calisma_alanina_gec">Çalışma alanına geç</a>
+
+  <!-- TOP BAR & STATUS HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true"><span>P</span></div>
+      <div>
+        <strong><span data-i18n="main.paretiz">PARETİZ</span> <em data-i18n="main.karar_studyosu">Karar Stüdyosu</em></strong>
+        <small data-i18n="main.izmir_fur_park_mudahale_portfoyu">İzmir FUR · park müdahale portföyü zekâsı</small>
+      </div>
+    </div>
+
+    <!-- DOKTORA TEZİ 6 AŞAMALI YATAY KARAR ŞERİDİ (TEK SATIR) -->
+    <div class="stage-ribbon-horizontal" role="status" aria-label="Karar destek kapsamı" data-i18n-attr="aria-label:main.karar_destek_kapsami">
+      <span class="stage-pill active"><span class="num">FUR</span><span class="lbl" data-i18n="main.11_merkez_ilce">11 merkez ilçe</span></span>
+      <span class="stage-pill"><span class="num">N0</span><span class="lbl" data-i18n="main.gundelik_erisim">Gündelik erişim</span></span>
+      <span class="stage-pill stage-pill-warning"><span class="num" data-i18n="main.pilot">PİLOT</span><span class="lbl" data-i18n="main.nihai_tez_sonucu_degil">Nihai tez sonucu değil</span></span>
+      <span class="stage-pill final-run-pill" id="finalRunHeaderBadge" data-state="loading"><span class="num" data-i18n="fr.pill">NİHAİ</span><span class="lbl" data-i18n="main.kosular_denetleniyor">Koşular denetleniyor…</span></span>
+    </div>
+
+    <!-- CRS & API DURUM BİLGİLERİ -->
+    <div class="header-status-group">
+      <div class="crs-badge" id="crsBadge" title="Analitik Koordinat Referans Sistemi" data-i18n-attr="title:main.analitik_koordinat_referans_sistemi">
+        <span class="crs-icon" aria-hidden="true">🌐</span>
+        <div>
+          <span class="crs-title"><span data-i18n="main.analitik">ANALİTİK:</span> <b>EPSG:5253</b></span>
+          <small class="crs-sub" data-i18n="main.turef_tm27_web_4326">TUREF / TM27 · Web: 4326</small>
+        </div>
+      </div>
+
+      <div class="run-status">
+        <span class="status-dot" id="apiDot"></span>
+        <span id="apiStatus" data-i18n-default="main.yerel_api_araniyor">Yerel API aranıyor…</span>
+        <span class="divider"></span>
+        <span class="pill-mini" id="activeProfilePill" data-i18n-default="main.profil_yetiskin">Profil: Yetişkin</span>
+      </div>
+      <button class="icon-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temaya geç" aria-keyshortcuts="T">
+        <span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Açık</span>
+      </button>
+      <button class="icon-toggle" id="langToggle" type="button" aria-pressed="false" aria-label="İngilizceye geç (English)" title="İngilizceye geç (English)">
+        <span class="theme-toggle-icon" aria-hidden="true">⇄</span><span class="theme-toggle-label">TR</span>
+      </button>
+      <a class="icon-toggle" id="methodologyLink" href="yontem.html" target="_blank" rel="noopener" title="Yöntem kılavuzu (yeni sekme)" data-i18n-attr="title:main.yontem_kilavuzu_yeni_sekme"><span aria-hidden="true">∑</span><span class="theme-toggle-label" data-i18n="main.yontem">Yöntem</span></a>
+      <button class="icon-toggle" id="shortcutsOpen" type="button" aria-haspopup="dialog" aria-controls="shortcutsDialog" aria-keyshortcuts="Shift+/" title="Klavye kısayolları" data-i18n-attr="title:main.klavye_kisayollari">
+        <span aria-hidden="true">⌨</span><span class="sr-only" data-i18n="main.klavye_kisayollari">Klavye kısayolları</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ANA NAVİGASYON MODÜL SEÇİCİ -->
+  <nav class="subnav" aria-label="Ana Gezinme ve Modüller" data-i18n-attr="aria-label:main.ana_gezinme_ve_moduller">
+    <div class="subnav-container">
+      <div class="top-nav">
+        <button class="top-nav-active" type="button" data-module="scene"><span>01</span><span class="nav-copy"><strong data-i18n="main.kesfet">Keşfet</strong><small data-i18n="main.alan_ve_katman">Alan ve katman</small></span></button>
+        <button type="button" data-module="mahalle"><span>02</span><span class="nav-copy"><strong data-i18n="main.teshis">Teşhis</strong><small data-i18n="main.acik_ve_kirilganlik">Açık ve kırılganlık</small></span></button>
+        <button type="button" data-module="pilot"><span>03</span><span class="nav-copy"><strong data-i18n="main.uret">Üret</strong><small data-i18n="main.portfoy_alternatifleri">Portföy alternatifleri</small></span></button>
+        <button type="button" data-module="compare"><span>04</span><span class="nav-copy"><strong data-i18n="main.karsilastir">Karşılaştır</strong><small data-i18n="main.odunlesim_ve_adalet">Ödünleşim ve adalet</small></span></button>
+        <button type="button" data-module="gates"><span>05</span><span class="nav-copy"><strong data-i18n="main.dogrula">Doğrula</strong><small data-i18n="main.kanit_kapilari">Kanıt kapıları</small></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DİNAMİK SDSS ÇALIŞMA ALANI (3 SÜTUNLU DİNAMİK GRID) -->
+  <main class="studio" id="workspace">
+
+    <!-- SOL PANEL: MEKÂNSAL KATMANLAR & ALTLIKLAR (SOL ÜSTTE VE DÜZENLİ) -->
+    <aside class="left-rail" id="leftRail" aria-label="Mekânsal katmanlar ve girdi parametreleri" data-i18n-attr="aria-label:main.mekansal_katmanlar_ve_girdi_parametreleri">
+      
+      <!-- MEKÂNSAL KATMANLAR ÇEKMECESİ / PANELİ -->
+      <section class="layer-panel-card" aria-labelledby="layerPanelTitle">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow" data-i18n="main.katman_yonetimi">KATMAN YÖNETİMİ</p>
+            <h3 id="layerPanelTitle" data-i18n="main.mekansal_katmanlar">Mekânsal Katmanlar</h3>
+          </div>
+          <button class="layer-panel-toggle" id="toggleLayerPanel" type="button" aria-expanded="true" data-i18n="main.katmanlari_daralt">Katmanları daralt</button>
+        </div>
+        <div id="layerPanelBody">
+        <!-- 1. 3B GÖRÜNÜM & YÜKSELTI DENETLEYICILERI -->
+        <div class="layer-subgroup">
+          <span class="subgroup-title" data-i18n="main.3b_arazi_yapi_gorunumu">3B Arazi & Yapı Görünümü</span>
+          <div class="toggle-row">
+            <label class="switch-wrap">
+              <input type="checkbox" id="tool3dTerrain">
+              <span class="switch-slider"></span>
+            </label>
+            <span data-i18n="main.3b_arazi_global_dem_yukselti">⛰️ 3B Arazi (Global DEM Yükselti)</span>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-wrap">
+              <input type="checkbox" id="tool3dBuildings">
+              <span class="switch-slider"></span>
+            </label>
+            <span data-i18n="main.3b_yapi_yukseklikleri_extrusion">🏢 3B Yapı Yükseklikleri (Extrusion)</span>
+          </div>
+        </div>
+
+        <!-- 3. ANALİTİK VEKTÖR KATMANLARI -->
+        <div class="layer-subgroup">
+          <div class="subgroup-header">
+            <span class="subgroup-title" data-i18n="main.analitik_vektor_katmanlari">Analitik Vektör Katmanları</span>
+            <button class="text-button-mini" id="btnRefreshLayers" type="button" data-i18n-default="main.yenile">↻ Yenile</button>
+          </div>
+          <input class="layer-search" id="layerSearch" type="search" placeholder="Katman ara (mahalle, bina, yol, park)…" data-i18n-attr="placeholder:main.katman_ara_mahalle_bina_yol">
+          <div class="layer-scroll-list" id="layerList" aria-live="polite">
+            <div class="layer-loading" data-i18n="main.sabit_yerel_katman_menusu_hazirlaniyor">Sabit yerel katman menüsü hazırlanıyor…</div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="map-tool-dock" id="mapToolDock" aria-label="Bağlamsal harita araçları" data-i18n-attr="aria-label:main.baglamsal_harita_araclari">
+        <div class="dock-heading">
+          <div><p class="eyebrow" data-i18n="main.harita_araclari">HARİTA ARAÇLARI</p><h3 data-i18n="main.baglamsal_arac">Bağlamsal araç</h3></div>
+          <span data-i18n="main.yalnizca_actiginiz_arac_burada_gorunur">Yalnızca açtığınız araç burada görünür</span>
+        </div>
+      </section>
+
+      <footer>
+        <span data-i18n="main.paretiz_v2_1_tek_motor">PARETİZ v2.1 · tek motor (paretiz_core), iki yüz</span>
+      </footer>
+    </aside>
+
+    <!-- ORTA PANEL: HARİTA KANVASI, ANALİZ ARAÇLARI & DASHBOARD -->
+    <section class="workspace-main" aria-label="3B Harita ve analiz alanı" data-i18n-attr="aria-label:main.3b_harita_ve_analiz_alani">
+      
+      <!-- 3B MAP SCENE VIEWPORT -->
+      <div class="scene" id="scene">
+        <div class="maplibre-canvas" id="maplibre"></div>
+        <div class="decision-context-hud" aria-live="polite">
+          <div><span class="context-kicker" data-i18n="main.aktif_karar_gorevi">AKTİF KARAR GÖREVİ</span><strong id="activeDecisionTask" data-i18n-default="main.01_calisma_alanini_kesfet">01 · Çalışma alanını keşfet</strong></div>
+          <div class="context-facts"><span data-i18n="main.izmir_fur">İzmir FUR</span><span id="activePlanningMode" data-i18n-default="main.gundelik_erisim_n0">Gündelik erişim · N0</span><span class="context-pilot" data-i18n="main.pilot_nihai_degil">Pilot · nihai değil</span></div>
+        </div>
+        <div class="live-coords-overlay" id="liveCoordsHud" aria-label="Canlı koordinatlar" data-i18n-attr="aria-label:main.canli_koordinatlar">
+          <span><b class="tag-crs">EPSG:5253</b> <span id="coord5253">E: 500,000.0 m · N: 4,250,000.0 m</span></span>
+          <span class="coord-divider">|</span>
+          <span><b class="tag-wgs">WGS84</b> <span id="coord4326">27.1420°D · 38.4230°K · z11.2 · p45°</span></span>
+        </div>
+
+        <!-- 1. HARİTA İÇİ SOL ÜST: MEKÂNSAL ANALİZ ARAÇLARI MENÜSÜ (DİRİ STİLİ) -->
+        <div class="map-spatial-tools-hub" id="mapSpatialToolsHub">
+          <button class="spatial-tools-hub-btn" id="btnSpatialToolsHub" type="button" aria-expanded="false" title="Mekânsal Analiz ve CBS Araçları Menüsü" data-i18n-attr="title:main.mekansal_analiz_ve_cbs_araclari">
+            <span class="hub-icon">⚡</span>
+            <span class="hub-label" data-i18n="main.kesifsel_araclar">Keşifsel Araçlar</span>
+            <span class="hub-arrow">▾</span>
+          </button>
+          <div class="territorial-scale-tabs" role="group" aria-label="Ölçek bazlı analiz haritaları" data-i18n-attr="aria-label:main.olcek_bazli_analiz_haritalari">
+            <button class="territorial-scale-tab" id="btnMahalleAnalysisMap" type="button" data-territorial-open="mahalle" aria-controls="territorialMapWindow" title="Yalnız mahalle analiz haritasını aç" data-i18n-attr="title:main.yalniz_mahalle_analiz_haritasini_ac">
+              <span aria-hidden="true">◇</span><b data-i18n="main.mahalle">Mahalle</b><small id="mahalleTopCount">391</small>
+            </button>
+            <button class="territorial-scale-tab" id="btnGridAnalysisMap" type="button" data-territorial-open="h3" aria-controls="territorialMapWindow" title="11 ilçeyi eksiksiz örten gerçek H3 r9 analiz haritasını aç" data-i18n-attr="title:main.11_ilceyi_eksiksiz_orten_gercek">
+              <span aria-hidden="true">⬡</span><b data-i18n="main.h3_grid">H3 Grid</b><small id="gridTopCount">8.713</small>
+            </button>
+          </div>
+          
+          <div class="spatial-tools-hub-menu" id="spatialToolsHubMenu" hidden>
+            <div class="hub-menu-header">
+              <span data-i18n="main.mekansal_cbs_ag_modelleri">MEKÂNSAL CBS & AĞ MODELLERİ</span>
+              <button id="closeSpatialToolsHub" type="button" aria-label="Kapat" data-i18n-attr="aria-label:main.kapat">×</button>
+            </div>
+            <div class="hub-tools-list">
+              <button class="hub-tool-item" type="button" data-tool="routing3d">
+                <span class="tool-emoji">📍</span>
+                <div>
+                  <strong data-i18n="main.3b_cok_profilli_ag_rotasi">3B Çok-Profilli Ağ Rotası</strong>
+                  <small data-i18n="main.zero2route3d_dem_6_yaya_avatari">zero2route3d + DEM + 6 Yaya Avatarı</small>
+                </div>
+              </button>
+              <button class="hub-tool-item" type="button" data-tool="accessibility">
+                <span class="tool-emoji">⬡</span>
+                <div>
+                  <strong data-i18n="main.servis_alani_2sfca">Servis Alanı & 2SFCA</strong>
+                  <small data-i18n="main.5_10_15_dk_ag">5/10/15 dk Ağ Havzası & H3 Grid</small>
+                </div>
+              </button>
+              <button class="hub-tool-item" type="button" data-tool="flowlines">
+                <span class="tool-emoji">⚡</span>
+                <div>
+                  <strong data-i18n="main.tahsis_akis_cizgileri">Tahsis Akış Çizgileri</strong>
+                  <small data-i18n="main.bina_talebi_park_atama_vektorleri">Bina Talebi - Park Atama Vektörleri</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. HARİTA İÇİ EN SAĞ ÜST: ALTLIK HARİTALAR AÇILIR MENÜSÜ (KOMPAKT) -->
+        <div class="map-basemap-dropdown" id="mapBasemapDropdown">
+          <button class="basemap-dropdown-btn" id="btnBasemapDropdown" type="button" aria-expanded="false" title="Altlık Harita Değiştir" data-i18n-attr="title:main.altlik_harita_degistir">
+            <span class="bm-active-icon" id="bmActiveIcon">🛰️</span>
+            <span class="bm-active-label" id="bmActiveLabel" data-i18n-default="main.esri_uydu">Esri Uydu</span>
+            <span class="bm-chevron">▾</span>
+          </button>
+          
+          <div class="basemap-dropdown-menu" id="basemapDropdownMenu" hidden>
+            <div class="basemap-menu-title" data-i18n="main.altlik_harita">ALTLIK HARİTA</div>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="local">
+              <span class="bm-opt-icon" aria-hidden="true">◫</span>
+              <span class="bm-opt-name" data-i18n="main.yerel_altlik_cevrimdisi_ibb_yol">Yerel altlık (çevrimdışı · İBB yol ağı)</span>
+            </label>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="positron">
+              <span class="bm-opt-icon">☀️</span>
+              <span class="bm-opt-name" data-i18n="main.esri_acik_gri">Esri Açık Gri</span>
+            </label>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="dark">
+              <span class="bm-opt-icon">🌙</span>
+              <span class="bm-opt-name" data-i18n="main.esri_koyu_gri">Esri Koyu Gri</span>
+            </label>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="osm">
+              <span class="bm-opt-icon">🗺️</span>
+              <span class="bm-opt-name" data-i18n="main.openstreetmap_standart">OpenStreetMap (Standart)</span>
+            </label>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="satellite" checked>
+              <span class="bm-opt-icon">🛰️</span>
+              <span class="bm-opt-name" data-i18n="main.esri_world_imagery_uydu">Esri World Imagery (Uydu)</span>
+            </label>
+            <label class="basemap-menu-opt">
+              <input type="radio" name="basemap" value="topo">
+              <span class="bm-opt-icon">⛰️</span>
+              <span class="bm-opt-name" data-i18n="main.esri_topografik">Esri Topografik</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. SAĞ ALT BİRLEŞİK HARİTA KONTROLLERİ -->
+        <div class="map-bottom-controls" role="toolbar" aria-label="Harita Navigasyon ve Ölçüm Kontrolleri" data-i18n-attr="aria-label:main.harita_navigasyon_ve_olcum_kontrolleri">
+          <button class="map-ctrl-btn" id="ctrlHome" type="button" title="Başlangıç görünümüne dön" data-i18n-attr="title:main.baslangic_gorunumune_don">⌂</button>
+          <button class="map-ctrl-btn" id="ctrlZoomIn" type="button" title="Yaklaş (＋)" data-i18n-attr="title:main.yaklas">＋</button>
+          <button class="map-ctrl-btn" id="ctrlZoomOut" type="button" title="Uzaklaş (－)" data-i18n-attr="title:main.uzaklas">－</button>
+          <button class="map-ctrl-btn" id="ctrlPitch" type="button" title="3B / 2B Eğim (0° / 55°)" data-i18n-attr="title:main.3b_2b_egim_0_55">📐</button>
+          <button class="map-ctrl-btn" id="ctrlNorth" type="button" title="Kuzeye Sıfırla (Pusula)" data-i18n-attr="title:main.kuzeye_sifirla_pusula">🧭</button>
+          <button class="map-ctrl-btn" id="ctrlMeasure" type="button" title="Metrik Mesafe ve Alan Ölçümü (EPSG:5253)" data-i18n-attr="title:main.metrik_mesafe_ve_alan_olcumu">📏</button>
+        </div>
+
+        <!-- 4. HARİTA İÇİ AÇILIR İNTERAKTİF ÇEKMECELER (DRAWER MODALS) -->
+        <!-- ÖLÇÜM ÇEKMECESİ -->
+        <div class="map-floating-drawer" id="measureDrawer" hidden>
+          <div class="drawer-title">
+            <span data-i18n="main.metrik_mesafe_ve_alan_olcer">📏 Metrik Mesafe ve Alan Ölçer (EPSG:5253)</span>
+            <button id="closeMeasure" type="button" aria-label="Kapat" data-i18n-attr="aria-label:main.kapat">×</button>
+          </div>
+              <p class="routing-hint" data-i18n="main.haritaya_tiklayarak_dogru_mesafe_veya">Haritaya tıklayarak doğru (mesafe) veya poligon (alan) çizin. Hesaplamalar TUREF / TM27 düzleminde yapılır.</p>
+          <div class="signal-list" style="margin-top:8px;">
+            <div><span data-i18n="main.toplam_mesafe">Toplam Mesafe:</span><b id="measureDistance">0.00 m</b></div>
+            <div><span data-i18n="main.kapsanan_alan">Kapsanan Alan:</span><b id="measureArea">0.00 m²</b></div>
+            <div><span data-i18n="main.nokta_sayisi">Nokta Sayısı:</span><b id="measurePointsCount">0</b></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="secondary" id="btnClearMeasure" type="button" style="flex:1;" data-i18n="main.temizle">🗑️ Temizle</button>
+          </div>
+        </div>
+
+        <!-- 3B ROTA ÇEKMECESİ -->
+        <div class="map-floating-drawer" id="routingDrawer" hidden>
+          <div class="drawer-title">
+            <span data-i18n="main.3b_cok_profilli_ag_rotasi_2">📍 3B Çok-Profilli Ağ Rotası</span>
+            <button id="closeRoutingDrawer" type="button" aria-label="Kapat" data-i18n-attr="aria-label:main.kapat">×</button>
+          </div>
+          <p class="routing-hint" data-i18n="main.haritaya_tiklayarak_durak_ekleyin_gercek">Haritaya tıklayarak durak ekleyin. Gerçek İBB yol ağı ve DEM yükseklikleriyle hesaplanır.</p>
+          <div class="routing-points" id="routeStopsListDrawer" style="margin-top:6px;"></div>
+          <div class="route-drawer-actions">
+            <button class="add-route-stop" id="btnAddRouteStopDrawer" type="button"><b>＋</b> <span data-i18n="main.ara_durak_ekle">Ara durak ekle</span></button>
+            <button class="btn-text" id="btnClearRouteDrawer" type="button" data-i18n="main.rotayi_temizle">Rotayı temizle</button>
+          </div>
+          <fieldset class="profile-field route-drawer-profile">
+            <legend data-i18n="main.yaya_profili">Yaya profili</legend>
+            <select id="routeProfileDrawer" hidden aria-hidden="true">
+              <option value="adult" data-i18n="main.yetiskin">Yetişkin</option>
+              <option value="older_adult" data-i18n="main.yasli_bastonlu">Yaşlı (Bastonlu)</option>
+              <option value="child" data-i18n="main.cocuk">Çocuk</option>
+              <option value="stroller" data-i18n="main.bebek_arabasi">Bebek Arabası</option>
+              <option value="wheelchair" data-i18n="main.tekerlekli_sandalye">Tekerlekli Sandalye</option>
+              <option value="thermal_sensitive" data-i18n="main.termal_duyarli">Termal-Duyarlı</option>
+            </select>
+            <div class="profile-ribbon" data-profile-target="routeProfileDrawer" role="radiogroup" aria-label="3B rota kullanıcı profili" data-i18n-attr="aria-label:main.3b_rota_kullanici_profili"></div>
+            <p class="routing-hint" id="routeProfileHint" data-i18n-default="main.standart_yurume_hizi_ve_temel">Standart yürüme hızı ve temel ağ maliyeti.</p>
+          </fieldset>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="primary" id="btnCalculateRouteDrawer" type="button" style="padding:4px 10px;font-size:11px;" data-i18n-default="main.hesapla">Hesapla</button>
+          </div>
+          <div id="routingDrawerResults" style="margin-top:8px;font-size:11px;" hidden>
+            <div class="signal-list">
+              <div><span data-i18n="main.mesafe">Mesafe:</span><b id="drawerRouteDist">—</b></div>
+              <div><span data-i18n="main.sure">Süre:</span><b id="drawerRouteDur">—</b></div>
+              <div><span data-i18n="main.egim">Eğim:</span><b id="drawerRouteSlope">—</b></div>
+            </div>
+            <button class="action-btn" id="btnPlaySimDrawer" type="button" style="width:100%;margin-top:6px;justify-content:center;" data-i18n-default="main.3b_simulasyonu_baslat">▶ 3B Simülasyonu Başlat</button>
+          </div>
+        </div>
+
+        <!-- SERVİS ALANI ÇEKMECESİ -->
+        <div class="map-floating-drawer" id="accessibilityDrawer" hidden>
+          <div class="drawer-title">
+            <span data-i18n="main.servis_alani_2sfca_havzasi">⬡ Servis Alanı & 2SFCA Havzası</span>
+            <button id="closeAccessibilityDrawer" type="button" aria-label="Kapat" data-i18n-attr="aria-label:main.kapat">×</button>
+          </div>
+          <p class="routing-hint" data-i18n="main.ag_zamani_izokronu_diri_park">Ağ-zamanı izokronu, DİRİ park arzlı ağ 2SFCA veya gerçek H3 yüzeyini seçin.</p>
+          <div class="access-drawer-controls">
+            <label><span data-i18n="main.analiz">Analiz</span>
+              <select id="accessibilityTypeDrawer">
+                <option value="service_area" data-i18n="main.ag_servis_alani_5_10">Ağ Servis Alanı · 5/10/15 dk</option>
+                <option value="e2sfca" data-i18n="main.diri_ag_2sfca">DİRİ Ağ 2SFCA</option>
+                <option value="h3" data-i18n="main.diri_h3_analitigi">DİRİ → H3 Analitiği</option>
+              </select>
+            </label>
+            <label id="accessibilityProfileDrawerControl"><span data-i18n="main.yaya_profili">Yaya profili</span>
+              <select id="accessibilityProfileDrawer">
+                <option value="adult" data-i18n="main.yetiskin">Yetişkin</option>
+                <option value="older_adult" data-i18n="main.yasli">Yaşlı</option>
+                <option value="child" data-i18n="main.cocuk">Çocuk</option>
+                <option value="wheelchair" data-i18n="main.tekerlekli_sandalye_2">Tekerlekli sandalye</option>
+                <option value="stroller" data-i18n="main.bebek_arabasi_2">Bebek arabası</option>
+                <option value="thermal_sensitive" data-i18n="main.termal_duyarli_2">Termal duyarlı</option>
+              </select>
+            </label>
+            <label id="accessibilityThresholdDrawerControl" hidden><span data-i18n="main.2sfca_esigi">2SFCA eşiği</span>
+              <select id="accessibilityThresholdDrawer">
+                <option value="400">400 m</option>
+                <option value="800" selected>800 m</option>
+                <option value="1200">1200 m</option>
+              </select>
+            </label>
+            <label id="accessibilityH3DrawerControl" hidden><span data-i18n="main.h3_cozunurlugu">H3 çözünürlüğü</span>
+              <select id="accessibilityH3Drawer">
+                <option value="8">H3 r8</option>
+                <option value="9" selected>H3 r9</option>
+                <option value="10">H3 r10</option>
+              </select>
+            </label>
+            <label id="accessibilityH3MetricDrawerControl" hidden><span data-i18n="main.h3_gostergesi">H3 göstergesi</span>
+              <select id="accessibilityH3MetricDrawer">
+                <option value="cvi" data-i18n="main.birlesik_kirilganlik">Birleşik kırılganlık</option>
+                <option value="pvi_on" data-i18n="main.fiziksel_kirilganlik">Fiziksel kırılganlık</option>
+                <option value="svi_on" data-i18n="main.sosyal_kirilganlik">Sosyal kırılganlık</option>
+                <option value="env_on" data-i18n="main.cevresel_kirilganlik">Çevresel kırılganlık</option>
+                <option value="eci_on" data-i18n="main.ekonomik_kirilganlik">Ekonomik kırılganlık</option>
+              </select>
+            </label>
+            <button class="primary" id="btnRunAccessDrawer" type="button" data-i18n-default="main.analizi_calistir">Analizi Çalıştır</button>
+          </div>
+          <p class="routing-hint" id="accessDrawerStatus" data-i18n-default="main.servis_alani_icin_haritada_merkez">Servis alanı için haritada merkez seçin.</p>
+          <div id="accessDrawerResults" style="margin-top:8px;font-size:11px;" hidden>
+            <div class="signal-list">
+              <div><span data-i18n="main.nufus_erisimi">Nüfus Erişimi:</span><b id="drawerAccessPop">—</b></div>
+              <div><span data-i18n="main.bina_sayisi">Bina Sayısı:</span><b id="drawerAccessBuildings">—</b></div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- 5. HARİTA LEJANTI (ORTA ALTTA SABİT & KOMPAKT) -->
+        <div class="legend">
+          <span><i class="legend-network"></i><span data-i18n="main.mahalle_a01">Mahalle (A01)</span></span>
+          <span><i class="legend-park"></i><span data-i18n="main.mevcut_park_a02">Mevcut Park (A02)</span></span>
+          <span><i class="legend-candidate-create"></i><span data-i18n="main.yeni_park_create">Yeni Park (Create)</span></span>
+          <span><i class="legend-candidate-upgrade"></i><span data-i18n="main.kapasite_upgrade">Kapasite (Upgrade)</span></span>
+        </div>
+
+        <!-- SEÇİLİ OBJE DETAY KARTI -->
+        <div class="map-selection" id="mapSelection" hidden>
+          <button id="closeSelection" type="button">×</button>
+          <small data-i18n="main.secili_mekansal_obje">SEÇİLİ MEKÂNSAL OBJE</small>
+          <h3 id="selectionTitle">—</h3>
+          <div id="selectionMeta"></div>
+          <details class="selection-details">
+            <summary data-i18n="main.oznitelikleri_goster">Öznitelikleri Göster</summary>
+            <div id="selectionProperties"></div>
+          </details>
+          <div class="selection-buttons">
+            <button class="selection-action" id="downloadSelection" type="button" data-i18n="main.geojson_indir">GeoJSON İndir</button>
+            <button class="selection-action" id="openMahalle" type="button" data-i18n="main.mahalle_analizine_git">Mahalle Analizine Git →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRİK KPI ŞERİDİ ($U, C, R, Q$) -->
+      <section class="metric-strip" id="metricStrip" aria-label="Aktif optimizasyon metrik şeridi" data-i18n-attr="aria-label:main.aktif_optimizasyon_metrik_seridi">
+        <article class="metric-card-u">
+          <span id="unmetTitle" data-i18n="main.u_acik_kirilgan_talep">U (Açık Kırılgan Talep)</span>
+          <b id="unmetMetric">—</b>
+          <small id="unmetNote" data-i18n-default="main.pilot_henuz_calismadi">Pilot henüz çalışmadı</small>
+        </article>
+        <article class="metric-card-c">
+          <span id="p90Title" data-i18n="main.c_ag_seyahat_maliyeti">C (Ağ Seyahat Maliyeti)</span>
+          <b id="p90Metric">—</b>
+          <small id="p90Note" data-i18n-default="main.pilot_henuz_calismadi">Pilot henüz çalışmadı</small>
+        </article>
+        <article class="metric-card-r">
+          <span id="riskTitle" data-i18n="main.r_cvar90_ust_kuyruk_riski">R (CVaR₉₀ Üst-Kuyruk Riski)</span>
+          <b id="riskMetric">—</b>
+          <small id="riskNote" data-i18n-default="main.pilot_henuz_calismadi">Pilot henüz çalışmadı</small>
+        </article>
+        <article class="metric-card-q">
+          <span id="costTitle" data-i18n="main.q_bagil_maliyet_vekili">Q (Bağıl Maliyet Vekili)</span>
+          <b id="costMetric">—</b>
+          <small id="costNote" data-i18n-default="main.pilot_henuz_calismadi">Pilot henüz çalışmadı</small>
+        </article>
+        <article class="metric-card-pareto">
+          <span id="stabilityTitle" data-i18n-default="main.pareto_cozum_sayisi">Pareto Çözüm Sayısı</span>
+          <b id="stabilityMetric">—</b>
+          <small id="stabilityNote" data-i18n-default="main.pilot_henuz_calismadi">Pilot henüz çalışmadı</small>
+        </article>
+      </section>
+
+      <!-- 1. MEKÂNSAL ANALİZ VE MODELLEME PANELİ (TÜM İNTERAKTİF ARAÇLAR BU BAŞLIK ALTINDA TOPLANDI) -->
+      <section class="analytics-panel" id="analyticsPanel" aria-labelledby="spatialHubTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.kesifsel_araclar_tez_sonucu_degil">KEŞİFSEL ARAÇLAR · TEZ SONUCU DEĞİL</p>
+            <h3 id="spatialHubTitle" data-i18n="main.mekansal_analiz_paneli">Mekânsal Analiz Paneli</h3>
+          </div>
+          <span class="data-chip prov-chip-exploratory" data-i18n="main.kesifsel_epsg_5253">Keşifsel · EPSG:5253</span>
+        </div>
+
+        <!-- İNTERAKTİF MEKÂNSAL ARAÇLAR GRIDİ -->
+        <div class="spatial-tools-grid">
+
+          <!-- ARAÇ 1: 3B AĞ ROTASI & HAREKETLİLİK SİMÜLASYONU (zero2route3d + DEM) -->
+          <article class="insight-card spatial-hero-card" id="cardRouting3d">
+            <div class="card-head">
+              <h4 data-i18n="main.3b_cok_profilli_ag_rotasi_3">📍 3B Çok-Profilli Ağ Rotası & Canlı Simülasyon</h4>
+              <span class="live-pill" data-i18n="main.zero2route3d_dem">zero2route3d + DEM</span>
+            </div>
+            <p class="card-note" data-i18n="main.haritaya_tiklayarak_baslangic_a_hedef">Haritaya tıklayarak Başlangıç (A), Hedef Park (B) ve ara durakları belirleyin. Yol eğimi, basamak ve termal sürtünmeyi hesaba katar.</p>
+            
+            <div class="route-status" id="routeStatus" role="status" data-i18n-default="main.baslangic_ve_hedef_icin_haritada">Başlangıç ve hedef için haritada iki nokta seçin.</div>
+            <div class="routing-points" id="routeStopsList" aria-live="polite"></div>
+            <button class="add-route-stop" id="btnAddRouteStop" type="button"><b>＋</b> <span data-i18n="main.ara_durak_ekle">Ara durak ekle</span></button>
+
+            <div class="routing-controls-grid">
+              <fieldset class="profile-field control-wide">
+                <legend data-i18n="main.yaya_profili_2">Yaya Profili</legend>
+                <select id="routeProfile" hidden aria-hidden="true">
+                  <option value="adult" data-i18n="main.yetiskin">Yetişkin</option>
+                  <option value="older_adult" data-i18n="main.yasli_yaya">Yaşlı Yaya</option>
+                  <option value="child" data-i18n="main.cocuk">Çocuk</option>
+                  <option value="stroller" data-i18n="main.bebek_arabasi">Bebek Arabası</option>
+                  <option value="wheelchair" data-i18n="main.tekerlekli_sandalye">Tekerlekli Sandalye</option>
+                  <option value="thermal_sensitive" data-i18n="main.termal_duyarli_3">Termal Duyarlı</option>
+                </select>
+                <div class="profile-ribbon" data-profile-target="routeProfile" role="radiogroup" aria-label="Rota profili" data-i18n-attr="aria-label:main.rota_profili"></div>
+              </fieldset>
+              
+              <label><span data-i18n="main.ag_durumu">Ağ Durumu:</span>
+                <select id="routeScenario">
+                  <option value="N0_undisrupted" data-i18n="main.n0_temel_ag">N0 · Temel Ağ</option>
+                  <option value="N1_degraded" data-i18n="main.n1_bozulmus_ag">N1 · Bozulmuş Ağ</option>
+                  <option value="N2_closure" data-i18n="main.n2_kapanma">N2 · Kapanma</option>
+                </select>
+              </label>
+
+              <fieldset class="profile-field">
+                <legend data-i18n="main.3b_avatar_stili">3B Avatar Stili</legend>
+                <div class="avatar-ribbon" role="radiogroup" aria-label="Avatar görünümü" data-i18n-attr="aria-label:main.avatar_gorunumu">
+                  <button type="button" class="selected" data-avatar-style="urban" aria-pressed="true" data-i18n="main.kent">Kent</button>
+                  <button type="button" data-avatar-style="sport" aria-pressed="false" data-i18n="main.spor">Spor</button>
+                  <button type="button" data-avatar-style="night" aria-pressed="false" data-i18n="main.gece">Gece</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="routing-actions">
+              <button class="primary" id="btnCalculateRoute" type="button" data-i18n-default="main.3b_ag_rotasi_hesapla">📍 3B Ağ Rotası Hesapla</button>
+              <button class="btn-secondary" id="btnPlaySimulation" type="button" disabled data-i18n-default="main.3b_avatar_animasyonunu_baslat">🚁 3B Avatar Animasyonunu Başlat</button>
+              <button class="btn-text" id="btnClearRoute" type="button" data-i18n="main.temizle_2">Temizle</button>
+            </div>
+
+            <div class="routing-results" id="routingResults" hidden>
+              <div class="routing-kpi-grid">
+                <div><span data-i18n="main.ag_mesafesi">Ağ Mesafesi</span><b id="resDistance">—</b></div>
+                <div><span data-i18n="main.yurume_suresi">Yürüme Süresi</span><b id="resDuration">—</b></div>
+                <div><span data-i18n="main.maks_egim">Maks Eğim</span><b id="resSlope">—</b></div>
+                <div><span data-i18n="main.kalori_minetti">Kalori (Minetti)</span><b id="resCalories">—</b></div>
+              </div>
+              <div class="routing-extra">
+                <span id="resAda" data-i18n-default="main.ada">ADA: —</span> · <span id="resThermal" data-i18n-default="main.termal_konfor">Termal konfor: —</span> · <span id="resCircuity" data-i18n-default="main.dolambaclilik">Dolambaçlılık: —</span>
+              </div>
+              <div class="route-source" id="resNetworkSource" data-i18n-default="main.yol_agi_kaynagi">Yol ağı kaynağı: —</div>
+              
+              <div id="simHud" class="sim-live-hud" hidden>
+                <div class="sim-hud-title"><span data-i18n="main.3b_canli_profil_takibi">🚁 3B Canlı Profil Takibi ·</span> <span id="simProgress">%0</span></div>
+                <div class="sim-hud-grid">
+                  <div><span data-i18n="main.anlik_hiz">Anlık Hız</span><b id="simSpeed">1.25 m/s</b></div>
+                  <div><span data-i18n="main.olculmus_rakim">Ölçülmüş Rakım</span><b id="simElev">—</b></div>
+                  <div><span data-i18n="main.anlik_egim">Anlık Eğim</span><b id="simSlope">—</b></div>
+                  <div><span data-i18n="main.yon_pusula">Yön (Pusula)</span><b id="simBearing">—</b></div>
+                </div>
+              </div>
+              <div id="routeWarnings" class="route-warnings"></div>
+            </div>
+          </article>
+
+          <!-- ARAÇ 2: ERİŞİLEBİLİRLİK, SERVİS ALANI & H3 STÜDYOSU -->
+          <article class="insight-card spatial-hero-card" id="cardAccessibilityHub">
+            <div class="card-head">
+              <h4 data-i18n="main.erisilebilirlik_servis_alani_h3_studyosu">⬡ Erişilebilirlik, Servis Alanı & H3 Stüdyosu</h4>
+              <span class="live-pill" data-i18n="main.5_10_15_dk_ag_2">5/10/15 dk Ağ Havzası</span>
+            </div>
+            <p class="card-note" data-i18n="main.haritaya_tiklayarak_merkez_secin_dijkstra">Haritaya tıklayarak merkez seçin. Dijkstra algoritmasıyla gerçek yol ağından 5, 10 ve 15 dakikalık erişim poligonları üretir.</p>
+            
+            <div class="route-status" id="accessibilityStatus" role="status" data-i18n-default="main.analiz_turunu_secin">Analiz türünü seçin.</div>
+            <div class="routing-points" id="accessibilityCenterRow">
+              <div class="route-pt"><b class="pt-tag a">M</b><span id="accessibilityCenterText" data-i18n-default="main.haritada_merkez_secin">Haritada merkez seçin…</span></div>
+            </div>
+
+            <div class="routing-controls-grid accessibility-controls">
+              <label class="control-wide"><span data-i18n="main.analiz_turu">Analiz Türü:</span>
+                <select id="accessibilityType">
+                  <option value="service_area" data-i18n="main.gercek_ag_servis_alani_5">Gerçek Ağ Servis Alanı (5, 10, 15 dk)</option>
+                  <option value="e2sfca" data-i18n="main.denetlenmis_ag_2sfca_m_2">Denetlenmiş Ağ 2SFCA (m²/kişi)</option>
+                  <option value="h3" data-i18n="main.diri_gercek_h3_altigen_analitigi">DİRİ → Gerçek H3 Altıgen Analitiği</option>
+                </select>
+              </label>
+
+              <fieldset class="profile-field control-wide" id="accessibilityProfileControl">
+                <legend data-i18n="main.yaya_profili">Yaya profili</legend>
+                <select id="accessibilityProfile" hidden aria-hidden="true">
+                  <option value="adult" data-i18n="main.yetiskin">Yetişkin</option>
+                  <option value="older_adult" data-i18n="main.yasli_yaya">Yaşlı Yaya</option>
+                  <option value="child" data-i18n="main.cocuk">Çocuk</option>
+                  <option value="stroller" data-i18n="main.bebek_arabasi">Bebek Arabası</option>
+                  <option value="wheelchair" data-i18n="main.tekerlekli_sandalye">Tekerlekli Sandalye</option>
+                  <option value="thermal_sensitive" data-i18n="main.termal_duyarli_3">Termal Duyarlı</option>
+                </select>
+                <div class="profile-ribbon" data-profile-target="accessibilityProfile" role="radiogroup" aria-label="Servis alanı profili" data-i18n-attr="aria-label:main.servis_alani_profili"></div>
+              </fieldset>
+
+              <label id="accessibilityThresholdControl"><span data-i18n="main.2sfca_esigi_2">2SFCA Eşiği:</span>
+                <select id="accessibilityThreshold">
+                  <option value="400">400 m</option>
+                  <option value="800" selected>800 m</option>
+                  <option value="1200">1200 m</option>
+                </select>
+              </label>
+
+              <label id="accessibilityH3ResolutionControl"><span data-i18n="main.h3_cozunurluk">H3 Çözünürlük:</span>
+                <select id="accessibilityH3Resolution">
+                  <option value="8">H3 r8</option>
+                  <option value="9" selected>H3 r9</option>
+                  <option value="10">H3 r10</option>
+                </select>
+              </label>
+
+              <label id="accessibilityH3MetricControl"><span data-i18n="main.h3_metrigi">H3 Metriği:</span>
+                <select id="accessibilityH3Metric">
+                  <option value="cvi" data-i18n="main.birlesik_kirilganlik">Birleşik kırılganlık</option>
+                  <option value="pvi_on" data-i18n="main.fiziksel">Fiziksel</option>
+                  <option value="svi_on" data-i18n="main.sosyal">Sosyal</option>
+                  <option value="env_on" data-i18n="main.cevresel">Çevresel</option>
+                  <option value="eci_on" data-i18n="main.ekonomik">Ekonomik</option>
+                </select>
+              </label>
+              <div class="h3-cluster-controls control-wide" id="h3ClusterControls">
+                <label><span data-i18n="main.komsuluk_kumesi">Komşuluk kümesi:</span>
+                  <select id="h3ClusterSize">
+                    <option value="1" data-i18n="main.1_yalniz_merkez_hucre">1 · yalnız merkez hücre</option>
+                    <option value="7" selected data-i18n="main.7_1_halka">7 · 1 halka</option>
+                    <option value="19" data-i18n="main.19_2_halka">19 · 2 halka</option>
+                    <option value="37" data-i18n="main.37_3_halka">37 · 3 halka</option>
+                    <option value="custom" data-i18n="main.n_ozel_sayi">n · özel sayı</option>
+                  </select>
+                </label>
+                <label id="h3CustomSizeControl" hidden>n:
+                  <input id="h3CustomSize" type="number" min="1" max="250" value="61">
+                </label>
+                <button class="secondary" id="btnApplyH3Cluster" type="button" data-i18n="main.secili_hucre_kumesini_goster">Seçili hücre kümesini göster</button>
+                <p id="h3ClusterState" data-i18n-default="main.h3_sonucunda_bir_hucreye_tiklayin">H3 sonucunda bir hücreye tıklayın; merkez ve komşuluk kümesi vurgulanır.</p>
+              </div>
+            </div>
+
+            <div class="routing-actions">
+              <button class="primary" id="btnRunAccessibility" type="button" data-i18n-default="main.analizi_calistir">Analizi Çalıştır</button>
+              <button class="btn-text" id="btnClearAccessibility" type="button" data-i18n="main.temizle_2">Temizle</button>
+            </div>
+
+            <div class="routing-results" id="accessibilityResults" hidden>
+              <div class="routing-kpi-grid">
+                <div><span id="accessKpiLabel1" data-i18n-default="main.yontem">Yöntem</span><b id="accessKpi1">—</b></div>
+                <div><span id="accessKpiLabel2" data-i18n-default="main.hucre_dugum">Hücre / Düğüm</span><b id="accessKpi2">—</b></div>
+                <div><span id="accessKpiLabel3" data-i18n-default="main.kaynak">Kaynak</span><b id="accessKpi3">—</b></div>
+                <div><span id="accessKpiLabel4" data-i18n-default="main.ozet">Özet</span><b id="accessKpi4">—</b></div>
+              </div>
+              <div class="accessibility-legend" id="accessibilityLegend" aria-label="Analiz renk ölçeği" data-i18n-attr="aria-label:main.analiz_renk_olcegi">
+                <span data-i18n="main.dusuk">Düşük</span><i></i><span data-i18n="main.yuksek">Yüksek</span>
+              </div>
+              <div class="route-source" id="accessibilitySource" data-i18n-default="main.kaynak_2">Kaynak: —</div>
+            </div>
+          </article>
+
+
+          <!-- ARAÇ 4: TAHSİS AKIŞLARI & AÇIK TALEP VEKTÖRLERİ -->
+          <article class="insight-card" id="cardFlowlines">
+            <div class="card-head">
+              <h4 data-i18n="main.tahsis_akis_cizgileri_acik_talep">⚡ Tahsis Akış Çizgileri & Açık Talep</h4>
+              <span class="live-pill" data-i18n="main.nufus_akislari">Nüfus Akışları</span>
+            </div>
+            <p class="card-note" data-i18n="main.bina_talep_noktalarindan_atandiklari_en">Bina talep noktalarından atandıkları en yakın/en uygun kamusal parklara doğru oluşan yönlü nüfus akış vektörlerini haritalandırır.</p>
+            <div class="pci-controls">
+              <button class="primary" id="btnToggleFlowlinesPanel" data-flowlines-toggle type="button" data-i18n="main.akis_cizgilerini_ac_kapat">⚡ Akış Çizgilerini Aç/Kapat</button>
+            </div>
+            <div class="signal-list">
+              <div><span data-i18n="main.akis_durumu">Akış Durumu:</span><b id="flowlinesState" data-i18n-default="main.hazir">Hazır</b></div>
+              <div><span data-i18n="main.tahsis_turu">Tahsis Türü:</span><b data-i18n="main.kapasite_kisitli_lp">Kapasite Kısıtlı LP</b></div>
+              <div><span data-i18n="main.karsilanmayan_talep">Karşılanmayan Talep:</span><b style="color:var(--coral);" data-i18n="main.kirmizi_nokta">Kırmızı Nokta</b></div>
+            </div>
+          </article>
+
+
+
+
+
+
+        </div>
+      </section>
+
+      <!-- 2. ÖZEL İHRAÇ VE RAPORLAMA STÜDYOSU (EXPORT PANEL) -->
+      <section class="export-panel" id="exportPanel" aria-labelledby="exportPanelTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.disa_aktarim_raporlama_studyosu">DIŞA AKTARIM & RAPORLAMA STÜDYOSU</p>
+            <h3 id="exportPanelTitle" data-i18n="main.harita_veri_ve_bilimsel_rapor">Harita, Veri ve Bilimsel Rapor İhracı</h3>
+          </div>
+          <span class="data-chip" data-i18n="main.yuksek_cozunurluk_ogc_standartlari">Yüksek Çözünürlük & OGC Standartları</span>
+        </div>
+
+        <div class="export-grid">
+          <!-- Harita Görünümü PNG İhracı -->
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.3b_2b_harita_gorunumu_png">📸 3B / 2B Harita Görünümü (PNG İhracı)</h4>
+              <span class="live-pill" data-i18n="main.yuksek_dpi">Yüksek DPI</span>
+            </div>
+            <p class="card-note" data-i18n="main.harita_uzerindeki_aktif_katmanlari_3b">Harita üzerindeki aktif katmanları, 3B araziyi ve rotayı ölçek çubuğu ve EPSG:5253 koordinat damgasıyla PNG olarak kaydeder.</p>
+            <button class="primary wide" id="btnExportMapPngAction" type="button" data-i18n="main.haritayi_png_olarak_indir">📸 Haritayı PNG Olarak İndir</button>
+          </article>
+
+          <!-- GeoJSON Katman İhracı -->
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.analitik_katmanlar_geojson_ihraci">🗺️ Analitik Katmanlar (GeoJSON İhracı)</h4>
+              <span class="live-pill" data-i18n="main.ogc_geojson">OGC GeoJSON</span>
+            </div>
+            <p class="card-note" data-i18n="main.gorunur_calisma_alaninda_filtrelenmis_binalar">Görünür çalışma alanında filtrelenmiş binalar, yollar, adaylar, servis alanları ve LISA kriz kümelerini GeoJSON formatında dışa aktarır.</p>
+            <div class="export-actions-row">
+              <button class="secondary" id="btnExportActiveRouteGeo" type="button" data-i18n="main.3b_rota_geojson">📍 3B Rota GeoJSON</button>
+              <button class="secondary" id="btnExportFlowlinesGeo" type="button" data-i18n="main.tahsis_akislari_geojson">⚡ Tahsis Akışları GeoJSON</button>
+            </div>
+          </article>
+
+          <!-- Pareto Karar Matrisi CSV İhracı -->
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.pareto_cozum_matrisi_csv_ihraci">📊 Pareto Çözüm Matrisi (CSV İhracı)</h4>
+              <span class="live-pill" data-i18n="main.u_c_r_q_cozumleri">U, C, R, Q Çözümleri</span>
+            </div>
+            <p class="card-note" data-i18n="main.nsga_ii_ve_exact_highs">NSGA-II ve Exact HiGHS tarafından üretilen nondominated portföy adaylarını, maliyetlerini ve karar metriklerini tablo halinde indirir.</p>
+            <button class="secondary wide" id="btnExportParetoCsvAction" type="button" data-i18n="main.pareto_cozumleri_csv">↓ Pareto Çözümleri CSV</button>
+          </article>
+
+          <!-- Yönetici Özeti HTML / PDF Raporu -->
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.doktora_tez_yonetici_ozeti_html">📄 Doktora Tez Yönetici Özeti (HTML Raporu)</h4>
+              <span class="live-pill" data-i18n="main.akademik_format">Akademik Format</span>
+            </div>
+            <p class="card-note" data-i18n="main.mekansal_adalet_gini_katsayisi_pareto">Mekânsal adalet, Gini katsayısı, Pareto ödünleşimleri ve TOPSIS uzlaşma sıralamasını içeren kapsamlı yürütücü özetini oluşturur.</p>
+            <button class="primary wide" id="btnExportExecutiveReportAction" type="button" data-i18n="main.yonetici_ozeti_raporu_uret">📄 Yönetici Özeti Raporu Üret</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. MEKÂNSAL VERİ YÖNETİMİ & ŞEMA MODÜLÜ -->
+      <section class="datamgmt-panel" id="datamgmtPanel" aria-labelledby="datamgmtTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.mekansal_veri_yonetimi_sema_denetleyicisi">MEKÂNSAL VERİ YÖNETİMİ & ŞEMA DENETLEYİCİSİ</p>
+            <h3 id="datamgmtTitle" data-i18n="main.izmir_fur_vektor_katalogu_veri">İzmir FUR Vektör Kataloğu & Veri Bütünlüğü</h3>
+          </div>
+          <span class="data-chip" data-i18n="main.canli_kaynak_katalogu_epsg_5253">Canlı kaynak kataloğu · EPSG:5253 Analitik</span>
+        </div>
+
+        <div class="datamgmt-grid">
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.kriptografik_veri_sagligi_manifest">🛡️ Kriptografik Veri Sağlığı & Manifest</h4>
+              <span class="live-pill" id="healthPill" data-i18n-default="main.denetleniyor">Denetleniyor</span>
+            </div>
+            <p class="card-note" data-i18n="main.tum_analitik_geoparquet_kaynaklari_sha">Tüm analitik GeoParquet kaynakları SHA-256 sağlama toplamlarıyla doğrulanır; değiştirilemez girdi garantisi sunar.</p>
+            <div class="signal-list" id="healthStats">
+              <div><span data-i18n="main.erisilebilir_katman">Erişilebilir Katman</span><b id="healthAvailable">—</b><small data-i18n="main.yerel_depo">Yerel Depo</small></div>
+              <div><span data-i18n="main.kayip_engelli">Kayıp / Engelli</span><b id="healthMissing">—</b><small data-i18n="main.fail_closed">Fail-Closed</small></div>
+            <div><span data-i18n="main.crs_dogrulama">CRS Doğrulama</span><b style="color:var(--teal);">EPSG:5253</b><small>TUREF / TM27</small></div>
+            </div>
+          </article>
+
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.osm_overpass_canli_onbellek">⚡ OSM Overpass Canlı Önbellek</h4>
+              <span class="live-pill" data-i18n="main.disk_bellek">Disk + Bellek</span>
+            </div>
+            <p class="card-note" data-i18n="main.canli_osm_yapi_ve_yol">Canlı OSM yapı ve yol sorguları 10 dk bellek ve disk üzerinde `.local/osm_cache/` dizininde önbelleklenir.</p>
+            <div class="signal-list">
+              <div><span data-i18n="main.onbellek_kaydi">Önbellek Kaydı</span><b id="osmCacheCount">—</b><small data-i18n="main.sorgu_hash">Sorgu Hash</small></div>
+              <div><span data-i18n="main.onbellek_boyutu">Önbellek Boyutu</span><b id="osmCacheSize">—</b><small data-i18n="main.disk_boyutu">Disk Boyutu</small></div>
+              <div><span data-i18n="main.canli_bbox">Canlı BBox</span><b id="osmCacheBbox" data-i18n="main.hazir">Hazır</b><small data-i18n="main.gorunur_alan">Görünür Alan</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-table-wrap">
+          <div class="catalog-table-head">
+            <h4 data-i18n="main.yerel_mekansal_katmanlar_listesi">Yerel Mekânsal Katmanlar Listesi</h4>
+            <input type="search" id="catalogSearchInput" class="layer-search" placeholder="Tabloda ara (ör. binalar, yollar, park)..." data-i18n-attr="placeholder:main.tabloda_ara_or_binalar_yollar">
+          </div>
+          <table class="ranking-table" id="catalogTable">
+            <thead>
+              <tr>
+                <th data-i18n="main.katman_id">Katman ID</th>
+                <th data-i18n="main.katman_adi_baslik">Katman Adı / Başlık</th>
+                <th data-i18n="main.tur">Tür</th>
+                <th data-i18n="main.kayit_sayisi">Kayıt Sayısı</th>
+                <th data-i18n="main.durum">Durum</th>
+                <th data-i18n="main.islemler">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody">
+              <tr><td colspan="6" data-i18n="main.yerel_katman_listesi_hazirlaniyor">Yerel katman listesi hazırlanıyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Şema İnceleme Modalı -->
+      <dialog class="schema-modal" id="schemaModal">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow" data-i18n="main.sema_ve_oznitelik_denetleyicisi">ŞEMA VE ÖZNİTELİK DENETLEYİCİSİ</span>
+            <h3 id="schemaModalTitle" data-i18n-default="main.katman_semasi">Katman Şeması</h3>
+          </div>
+          <button id="closeSchemaModal" type="button" class="btn-close">×</button>
+        </div>
+        <div class="modal-body" id="schemaModalBody">
+          <div class="schema-meta" id="schemaMeta"></div>
+          <table class="ranking-table schema-table">
+            <thead>
+              <tr>
+                <th data-i18n="main.alan_adi_field">Alan Adı (Field)</th>
+                <th data-i18n="main.veri_tipi">Veri Tipi</th>
+                <th data-i18n="main.null_bos_deger">Null / Boş Değer</th>
+                <th data-i18n="main.ornek_deger">Örnek Değer</th>
+              </tr>
+            </thead>
+            <tbody id="schemaFieldsBody"></tbody>
+          </table>
+        </div>
+      </dialog>
+
+      <!-- 4. MEKÂNSAL ADALET (SPATIAL EQUITY & LORENZ CURVE) MODÜLÜ -->
+      <section class="equity-panel" id="equityPanel" aria-labelledby="equityTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.mekansal_adalet_ve_dagilimsal_esitsizlik">MEKÂNSAL ADALET VE DAĞILIMSAL EŞİTSİZLİK STÜDYOSU</p>
+            <h3 id="equityTitle" data-i18n="main.lorenz_egrisi_gini_katsayisi_atkinson">Lorenz Eğrisi, Gini Katsayısı & Atkinson İndeksi</h3>
+          </div>
+          <span class="data-chip" data-i18n="main.agirlikli_nufus_esitsizligi">Ağırlıklı Nüfus Eşitsizliği</span>
+        </div>
+
+        <p class="card-note equity-data-note" id="equityDataState" role="status"></p>
+        <div class="equity-grid">
+          <article class="insight-card equity-lorenz-card">
+            <div class="card-head">
+              <h4 data-i18n="main.park_erisilebilirligi_lorenz_egrisi">📈 Park Erişilebilirliği Lorenz Eğrisi</h4>
+              <span class="live-pill" id="giniBadge" data-i18n-default="main.gini">Gini = —</span>
+            </div>
+            <p class="card-note" data-i18n="main.kumulatif_nufus_payina_karsilik_kumulatif">Kümülatif nüfus payına karşılık kümülatif park erişim süresi dağılımı. 45° köşegen çizgisinden sapma mekânsal adaletsizliği gösterir.</p>
+            <div class="lorenz-canvas-wrap">
+              <canvas id="lorenzCanvas" width="460" height="280"></canvas>
+            </div>
+            <div class="lorenz-legend">
+              <span><i style="background:#1f9b8e;"></i> <span data-i18n="main.gercek_erisim_lorenz_egrisi">Gerçek Erişim Lorenz Eğrisi</span></span>
+              <span><i style="background:#82786d; border-style:dashed;"></i> <span data-i18n="main.tam_esitlik_cizgisi_gini_0">Tam Eşitlik Çizgisi (Gini=0)</span></span>
+            </div>
+          </article>
+
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.gelismis_esitsizlik_indeksleri">📊 Gelişmiş Eşitsizlik İndeksleri</h4>
+              <button class="chart-csv-btn" id="btnRunEquityAnalysis" type="button" data-i18n="main.analizi_guncelle">🔄 Analizi Güncelle</button>
+            </div>
+            <div class="equity-metrics-list">
+              <div class="eq-metric-row"><span data-i18n="main.nufus_agirlikli_gini_g">Nüfus-Ağırlıklı Gini ($G$):</span><b id="eqGiniVal">—</b><small data-i18n="main.0_esit_1_adaletsiz">0 (Eşit) · 1 (Adaletsiz)</small></div>
+              <div class="eq-metric-row"><span data-i18n="main.atkinson_indeksi_epsilon_0_5">Atkinson İndeksi ($\epsilon=0.5$):</span><b id="eqAtk05Val">—</b><small data-i18n="main.dusuk_kacinma">Düşük kaçınma</small></div>
+              <div class="eq-metric-row"><span data-i18n="main.atkinson_indeksi_epsilon_1_0">Atkinson İndeksi ($\epsilon=1.0$):</span><b id="eqAtk10Val">—</b><small data-i18n="main.standart_kacinma">Standart kaçınma</small></div>
+              <div class="eq-metric-row"><span data-i18n="main.atkinson_indeksi_epsilon_2_0">Atkinson İndeksi ($\epsilon=2.0$):</span><b id="eqAtk20Val">—</b><small data-i18n="main.yuksek_alt_kuyruk_odaklilik">Yüksek alt-kuyruk odaklılık</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="equity-catchment-card">
+          <h4 data-i18n="main.kumulatif_yurume_suresi_nufus_dagilimi">⏱️ Kümülatif Yürüme Süresi Nüfus Dağılımı</h4>
+          <div class="catchment-bars" id="catchmentBars">
+            <div class="catchment-col"><span>≤ 5 dk</span><div class="bar-fill"><i id="bar5m" style="height:0%;"></i></div><b id="lbl5m">%0</b></div>
+            <div class="catchment-col"><span>≤ 10 dk</span><div class="bar-fill"><i id="bar10m" style="height:0%;"></i></div><b id="lbl10m">%0</b></div>
+            <div class="catchment-col"><span>≤ 15 dk</span><div class="bar-fill"><i id="bar15m" style="height:0%;"></i></div><b id="lbl15m">%0</b></div>
+            <div class="catchment-col"><span>≤ 20 dk</span><div class="bar-fill"><i id="bar20m" style="height:0%;"></i></div><b id="lbl20m">%0</b></div>
+            <div class="catchment-col"><span data-i18n="main.20_dk_erisilemez">&gt; 20 dk (Erişilemez)</span><div class="bar-fill red"><i id="barUnreach" style="height:0%;"></i></div><b id="lblUnreach">%0</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAKALE 01 + PLANX BÜTÜNLEŞİK MAHALLE/GRID KARAR ZEKÂSI -->
+      <section class="territorial-intelligence" id="territorialIntelligencePanel" aria-labelledby="territorialIntelligenceTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">MAKALE 01 · PLANX GEOSTATS LAB</p>
+            <h3 id="territorialIntelligenceTitle" data-i18n="main.mahalle_gercek_h3_grid_karar">Mahalle & Gerçek H3 Grid Karar Zekâsı</h3>
+          </div>
+          <span class="data-chip" id="intelligenceDataState" data-i18n="main.kaynaklar_denetleniyor">Kaynaklar denetleniyor</span>
+        </div>
+        <p class="intelligence-intro" data-i18n="main.gundelik_ag_erisimi_acil_acik">Gündelik ağ erişimi, acil açık alan kapasitesi, kırılganlık ve müdahale adaylarını aynı mekânsal birimde inceleyin.</p>
+
+        <div class="intelligence-controls">
+          <label><span data-i18n="main.olcek">Ölçek</span>
+            <select id="intelligenceScale">
+              <option value="mahalle" data-i18n="main.mahalle_391_birim">Mahalle · 391 birim</option>
+              <option value="h3" data-i18n="main.h3_r9_11_ilce_tam">H3 r9 · 11 ilçe tam kapsama</option>
+            </select>
+          </label>
+          <label><span data-i18n="main.gosterge">Gösterge</span>
+            <select id="intelligenceMetric"><option data-i18n="main.gosterge_katalogu_yukleniyor">Gösterge kataloğu yükleniyor…</option></select>
+          </label>
+          <button class="primary" id="btnLoadIntelligence" type="button" data-i18n-default="main.haritada_goster">Haritada Göster</button>
+        </div>
+
+        <div class="intelligence-kpis" id="intelligenceKpis">
+          <div><span data-i18n="main.birim">Birim</span><b id="intelligenceCount">—</b></div>
+          <div><span data-i18n="main.en_dusuk">En düşük</span><b id="intelligenceMin">—</b></div>
+          <div><span data-i18n="main.ortalama">Ortalama</span><b id="intelligenceMean">—</b></div>
+          <div><span data-i18n="main.en_yuksek">En yüksek</span><b id="intelligenceMax">—</b></div>
+        </div>
+        <div class="intelligence-legend" id="intelligenceLegend"><span data-i18n="main.dusuk">Düşük</span><i></i><span data-i18n="main.yuksek">Yüksek</span></div>
+        <p class="intelligence-status" id="intelligenceStatus" role="status" data-i18n-default="main.bir_olcek_ve_gosterge_secerek">Bir ölçek ve gösterge seçerek gerçek analiz katmanını açın.</p>
+
+        <details class="intelligence-lab" open>
+          <summary><span><b data-i18n="main.mekansal_esitsizlik_laboratuvari">Mekânsal Eşitsizlik Laboratuvarı</b><small data-i18n="main.klasik_gini_spatial_gini_ayristirmasi">Klasik Gini + Spatial Gini ayrıştırması</small></span><span data-i18n="main.planx">PlanX</span></summary>
+          <div class="intelligence-lab-body">
+            <div class="inequality-controls">
+              <label><span data-i18n="main.k_komsu">K komşu</span> <input id="intelligenceK" type="number" min="1" max="32" value="8"></label>
+              <label><span data-i18n="main.permutasyon">Permütasyon</span> <select id="intelligencePermutations"><option value="99">99</option><option value="499">499</option><option value="999">999</option></select></label>
+              <button class="secondary" id="btnRunSpatialGini" type="button" data-i18n="main.esitsizligi_hesapla">Eşitsizliği Hesapla</button>
+            </div>
+            <div class="spatial-gini-results" id="spatialGiniResults" hidden>
+              <div><span data-i18n="main.klasik_gini">Klasik Gini</span><b id="spatialGiniClassic">—</b></div>
+              <div><span data-i18n="main.mekansal_gini_payi">Mekânsal Gini payı</span><b id="spatialGiniShare">—</b></div>
+              <div><span data-i18n="main.kutuplasma">Kutuplaşma</span><b id="spatialGiniPolarization">—</b></div>
+              <div><span data-i18n="main.permutasyon_p">Permütasyon p</span><b id="spatialGiniP">—</b></div>
+            </div>
+            <p id="spatialGiniInterpretation" data-i18n-default="main.komsuluk_olcegine_duyarli_esitsizlik_yapisini">Komşuluk ölçeğine duyarlı eşitsizlik yapısını hesaplayın.</p>
+          </div>
+        </details>
+
+        <div class="intervention-browser">
+          <div class="intervention-browser-head">
+            <div><b data-i18n="main.mudahale_adaylari">Müdahale Adayları</b><small data-i18n="main.makale_01_kanit_turevleri">Makale 01 kanıt türevleri</small></div>
+            <span id="interventionCount">—</span>
+          </div>
+          <div class="intervention-type-grid" role="group" aria-label="Müdahale türü" data-i18n-attr="aria-label:main.mudahale_turu">
+            <button type="button" data-intervention-layer="protect"><span>◆</span><b data-i18n="main.koru">Koru</b><small data-i18n="main.stratejik_arz">Stratejik arz</small></button>
+            <button type="button" data-intervention-layer="upgrade"><span>↑</span><b data-i18n="main.iyilestir">İyileştir</b><small data-i18n="main.kapasite_hazirlik">Kapasite/hazırlık</small></button>
+            <button type="button" data-intervention-layer="connect"><span>↝</span><b data-i18n="main.bagla">Bağla</b><small data-i18n="main.ag_baglantisi">Ağ bağlantısı</small></button>
+            <button type="button" data-intervention-layer="create"><span>＋</span><b data-i18n="main.olustur">Oluştur</b><small data-i18n="main.yeni_acik_alan">Yeni açık alan</small></button>
+          </div>
+          <p class="method-guardrail" id="interventionGuardrail" data-i18n-default="main.bagla_adaylari_tanisal_katmandir_ag">Bağla adayları tanısal katmandır; ağ maliyetini yeniden hesaplamadan ana optimizasyona girmez.</p>
+        </div>
+      </section>
+
+      <!-- 5. MAHALLE DERİN ANALİZİ MODÜLÜ -->
+      <section class="mahalle-analysis" id="mahallePanel" aria-label="Mahalle analiz paneli" hidden data-i18n-attr="aria-label:main.mahalle_analiz_paneli">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.mahalle_derin_analizi">MAHALLE DERİN ANALİZİ</p>
+            <h3 id="mahalleTitle" data-i18n-default="main.bir_mahalle_secilmedi">Bir mahalle seçilmedi</h3>
+          </div>
+          <span class="data-chip">EPSG:5253 · TUREF / TM27</span>
+        </div>
+        <div class="mahalle-picker">
+          <label for="mahalleSelect" data-i18n="main.analiz_birimi">Analiz Birimi:</label>
+          <select id="mahalleSelect"><option data-i18n="main.mahalle_verisi_yukleniyor">Mahalle verisi yükleniyor…</option></select>
+          <span data-i18n="main.harita_gorunumune_odaklanmak_icin_bir">Harita görünümüne odaklanmak için bir mahalle seçin</span>
+        </div>
+        <div class="mahalle-kpis">
+          <div><span data-i18n="main.nufus">Nüfus</span><b id="mahallePopulation">—</b></div>
+          <div><span data-i18n="main.bina_yogunlugu">Bina Yoğunluğu</span><b id="mahalleDensity">—</b></div>
+          <div><span data-i18n="main.secili_katman">Seçili Katman</span><b id="mahalleLayer">—</b></div>
+          <div><span data-i18n="main.kanit_durumu">Kanıt Durumu</span><b id="mahalleEvidence" data-i18n-default="main.bekliyor">Bekliyor</b></div>
+        </div>
+        <p id="mahalleNote" data-i18n-default="main.harita_uzerinde_bir_mahalle_sinirina">Harita üzerinde bir mahalle sınırına tıklayın. Yol eğimi, demografi ve erişim katmanlarını birlikte okuyun.</p>
+      </section>
+
+      <!-- 6. GERÇEK VERİ SIRALAMALARI -->
+      <section class="ranking-panel" id="rankingPanel" aria-label="Mahalle sıralaması" hidden data-i18n-attr="aria-label:main.mahalle_siralamasi">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.gercek_veri_siralamasi">GERÇEK VERİ SIRALAMASI</p>
+            <h3 data-i18n="main.mahalleler_arasi_karsilastirma">Mahalleler Arası Karşılaştırma</h3>
+          </div>
+          <div class="ranking-controls">
+            <label class="ranking-control"><span data-i18n="main.metrik">Metrik:</span>
+              <select id="rankingMetric">
+                <option value="pop_total" data-i18n="main.toplam_nufus">Toplam Nüfus</option>
+                <option value="elderly_65_plus_share" data-i18n="main.65_yasli_nufus_payi">65+ Yaşlı Nüfus Payı</option>
+                <option value="building_density_per_km2" data-i18n="main.bina_yogunlugu_adet_km2">Bina Yoğunluğu (adet/km²)</option>
+                <option value="road_slope_pct_mean" data-i18n="main.ortalama_yol_egimi">Ortalama Yol Eğimi (%)</option>
+                <option value="src_assembly_walk_dist_m" data-i18n="main.toplanma_yurume_mesafesi_m">Toplanma Yürüme Mesafesi (m)</option>
+              </select>
+            </label>
+            <label class="direction-control"><input type="checkbox" id="rankingDescending" checked> <span data-i18n="main.yuksekten_dusuge">Yüksekten Düşüğe</span></label>
+          </div>
+        </div>
+        <div class="ranking-table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr><th>#</th><th data-i18n="main.mahalle">Mahalle</th><th data-i18n="main.ilce">İlçe</th><th data-i18n="main.deger">Değer</th></tr>
+            </thead>
+            <tbody id="rankingRows">
+              <tr><td colspan="4" data-i18n="main.gercek_siralama_yukleniyor">Gerçek sıralama yükleniyor…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ranking-note" id="rankingNote" data-i18n-default="main.kaynak_a01_mahalle_ara_urunu">Kaynak: A01 mahalle ara ürünü · eksik değerler dışarıda bırakılır.</p>
+      </section>
+
+      <!-- 7. KONTROLLÜ GERÇEK-VERİ PİLOTU & PARETO HARİTASI -->
+      <section class="pilot-panel" id="pilotPanel" aria-labelledby="pilotTitle" hidden>
+        <div class="pilot-heading">
+          <div>
+            <p class="eyebrow" data-i18n="main.kontrollu_gercek_veri_pilotu_pareto">KONTROLLÜ GERÇEK-VERİ PİLOTU & PARETO ARAMASI</p>
+            <h3 id="pilotTitle" data-i18n="main.tek_mahallede_sinirli_nsga_ii">Tek Mahallede Sınırlı NSGA-II Pilotu (keşifsel)</h3>
+          </div>
+          <span class="pilot-badge" data-i18n="main.pilot_not_final">pilot_not_final</span>
+        </div>
+        <p class="pilot-warning"><span data-i18n="main.bu_calisma_yalniz_tek_mahalle">Bu çalışma yalnız tek mahalle, bağıl maliyet vekili, yönlü ağ erişimi ve kapasite kısıtlarıyla çalışır.</span> <b data-i18n="main.research_result_ready_false">research_result_ready=false</b><span data-i18n="main.tekil_bir_nihai_optimum_iddia">; tekil bir nihai optimum iddia edilmez.</span></p>
+
+        <div class="pilot-form">
+          <label><span data-i18n="main.birim_mahalle">Birim Mahalle:</span>
+            <select id="pilotUnit" aria-label="Pilot mahalle birimi" disabled data-i18n-attr="aria-label:main.pilot_mahalle_birimi">
+              <option data-i18n="main.birimler_yukleniyor">Birimler yükleniyor…</option>
+            </select>
+          </label>
+          <label><span data-i18n="main.kullanici_profili">Kullanıcı Profili:</span>
+            <select id="pilotProfile" aria-label="Pilot kullanıcı profili" data-i18n-attr="aria-label:main.pilot_kullanici_profili">
+              <option value="adult" data-i18n="main.yetiskin">Yetişkin</option>
+              <option value="older_adult" data-i18n="main.yasli">Yaşlı</option>
+              <option value="child" data-i18n="main.cocuk">Çocuk</option>
+              <option value="stroller" data-i18n="main.bebek_arabasi">Bebek Arabası</option>
+              <option value="wheelchair" data-i18n="main.tekerlekli_sandalye">Tekerlekli Sandalye</option>
+              <option value="thermal_sensitive" data-i18n="main.termal_duyarli">Termal-Duyarlı</option>
+            </select>
+          </label>
+          <label><span data-i18n="main.planlama_modu">Planlama Modu:</span>
+            <select id="pilotMode" aria-label="Pilot planlama modu" data-i18n-attr="aria-label:main.pilot_planlama_modu">
+              <option value="everyday_accessibility" data-i18n="main.gunluk_park_erisimi">Günlük Park Erişimi</option>
+              <option value="emergency_assembly" data-i18n="main.afet_acil_toplanma">Afet Acil Toplanma</option>
+            </select>
+          </label>
+          <label><span data-i18n="main.ag_senaryosu">Ağ Senaryosu:</span>
+            <select id="pilotScenario" aria-label="Pilot ağ senaryosu" data-i18n-attr="aria-label:main.pilot_ag_senaryosu">
+              <option value="N0_undisrupted" data-i18n="main.n0_kesintisiz_temel_ag">N0 · Kesintisiz Temel Ağ</option>
+              <option value="N1_degraded" data-i18n="main.n1_bozulmus_ag">N1 · Bozulmuş Ağ</option>
+              <option value="N2_closure" data-i18n="main.n2_kapanma_senaryosu">N2 · Kapanma Senaryosu</option>
+            </select>
+          </label>
+          <label><span data-i18n="main.butce_vekili_q_max">Bütçe Vekili ($Q_{max}$):</span>
+            <input id="pilotBudget" type="number" min="0" step="100" value="5000" inputmode="decimal">
+          </label>
+        </div>
+
+        <div class="pilot-limits" aria-label="Pilot hesap sınırları" data-i18n-attr="aria-label:main.pilot_hesap_sinirlari">
+          <span data-i18n="main.talep_10">talep ≤10</span><span data-i18n="main.mevcut_8">mevcut ≤8</span><span data-i18n="main.create_4">create ≤4</span><span data-i18n="main.upgrade_4">upgrade ≤4</span><span data-i18n="main.pop_12">pop 12</span><span data-i18n="main.gen_4">gen 4</span><span data-i18n="main.eval_60">eval 60</span><span data-i18n="main.seed_101">seed 101</span>
+        </div>
+
+        <div class="pilot-actions">
+          <button class="primary" id="pilotOptimize" type="button" disabled data-i18n-default="main.pilot_pareto_ara_nsga_ii">Pilot Pareto Ara (NSGA-II)</button>
+          <button class="btn-secondary" id="btnExportPareto" type="button" disabled data-i18n="main.cozumleri_csv">↓ Çözümleri CSV</button>
+          <button class="btn-secondary" id="btnExportExecutiveReport" type="button" data-i18n="main.yonetici_ozeti">📄 Yönetici Özeti</button>
+          <span id="pilotProgress" role="status" aria-live="polite" data-i18n-default="main.birim_secimi_bekleniyor">Birim seçimi bekleniyor</span>
+        </div>
+
+        <div class="pareto-chart-container" id="paretoChartContainer" hidden>
+          <div class="card-head">
+            <h4 data-i18n="main.etkilesimli_pareto_cephesi_u_vs">🎯 Etkileşimli Pareto Cephesi ($U$ vs $C$, Renk: $R$ / $Q$)</h4>
+            <span class="live-pill" id="paretoFrontCount" data-i18n-default="main.0_cozum">0 Çözüm</span>
+          </div>
+          <p class="card-note" data-i18n="main.bir_noktanin_uzerine_gelin_veya">Bir noktanın üzerine gelin veya tıklayın; çözümün adayları haritada aydınlatılır ve Before-After Delta etkisi hesaplanır.</p>
+          <div class="pareto-svg-wrap" id="paretoSvgWrap"></div>
+        </div>
+
+        <div class="scenario-delta-box" id="scenarioDeltaBox" hidden>
+          <h4 data-i18n="main.mudahale_etki_delta_raporu_before">🔄 Müdahale Etki Delta Raporu (Before vs After)</h4>
+          <div class="delta-grid">
+            <div><span data-i18n="main.acik_talep_kazanci_delta_u">Açık Talep Kazancı ($\Delta U$)</span><b id="deltaU" style="color:var(--teal);">—</b></div>
+            <div><span data-i18n="main.maliyet_azalisi_delta_c">Maliyet Azalışı ($\Delta C$)</span><b id="deltaC" style="color:var(--teal);">—</b></div>
+            <div><span data-i18n="main.kuyruk_riski_iyilesmesi_delta_r">Kuyruk Riski İyileşmesi ($\Delta R$)</span><b id="deltaR" style="color:var(--teal);">—</b></div>
+            <div><span data-i18n="main.yatirim_verimlilik_orani_delta_u">Yatırım Verimlilik Oranı ($\Delta U / Q$)</span><b id="deltaRoi">—</b></div>
+          </div>
+        </div>
+
+        <div class="pilot-result" id="pilotResult" hidden></div>
+      </section>
+
+      <!-- 8. POST-HOC TERCİH KATMANI (YALNIZ TOPSIS; VIKOR/PROMETHEE ARŞİVDE) -->
+      <section class="mcda-panel" id="mcdaPanel" aria-labelledby="mcdaTitle" hidden>
+        <div class="pilot-heading">
+          <div>
+            <p class="eyebrow" data-i18n="main.post_hoc_tercih_katmani">POST-HOC TERCİH KATMANI</p>
+            <h3 id="mcdaTitle" data-i18n="main.topsis_post_hoc_tercih_siralamasi">TOPSIS Post-hoc Tercih Sıralaması</h3>
+          </div>
+          <span class="pilot-badge" data-i18n="main.post_hoc_tez_sonucu_degil">post-hoc · tez sonucu değil</span>
+        </div>
+        <p class="pilot-warning" data-i18n="main.pareto_kumesi_tek_puana_indirgenmez">Pareto kümesi tek puana indirgenmez. Bu katman yalnız sizin verdiğiniz ağırlıklarla ayrı, açıklanabilir bir post-hoc sıralama üretir; tez bulgusu değildir. Eksik amaç değeri olan çözüm sıralamaya alınmaz.</p>
+
+        <div class="mcda-sliders">
+          <label><span data-i18n="main.kirilgan_talep_agirligi_w_u">Kırılgan Talep Ağırlığı ($w_U$):</span> <b id="wValU">0.25</b>
+            <input type="range" id="sliderWU" min="0" max="1" step="0.05" value="0.25">
+          </label>
+          <label><span data-i18n="main.ag_seyahat_maliyeti_agirligi_w">Ağ Seyahat Maliyeti Ağırlığı ($w_C$):</span> <b id="wValC">0.25</b>
+            <input type="range" id="sliderWC" min="0" max="1" step="0.05" value="0.25">
+          </label>
+          <label><span data-i18n="main.kuyruk_riski_agirligi_w_r">Kuyruk Riski Ağırlığı ($w_R$):</span> <b id="wValR">0.25</b>
+            <input type="range" id="sliderWR" min="0" max="1" step="0.05" value="0.25">
+          </label>
+          <label><span data-i18n="main.maliyet_vekili_agirligi_w_q">Maliyet Vekili Ağırlığı ($w_Q$):</span> <b id="wValQ">0.25</b>
+            <input type="range" id="sliderWQ" min="0" max="1" step="0.05" value="0.25">
+          </label>
+        </div>
+
+
+        <div class="analytics-grid mcda-single" style="margin-top:14px;">
+          <article class="insight-card">
+            <div class="card-head">
+              <h4 data-i18n="main.cok_amacli_profil_radar_grafigi">🕸️ Çok Amaçlı Profil Radar Grafiği ($U, C, R, Q$)</h4>
+              <span class="live-pill" data-i18n="main.normallestirilmis_skorlar">Normalleştirilmiş Skorlar</span>
+            </div>
+            <div id="radarChartWrap" style="text-align:center;min-height:180px;"></div>
+          </article>
+        </div>
+
+        <div id="mcdaRankingsList" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- NİHAİ KOŞULAR: YALNIZ YAYIMLANMIŞ paretiz_core ÇIKTILARI (SALT-OKUNUR) -->
+      <section class="final-runs-panel" id="finalRunsPanel" aria-labelledby="finalRunsTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="fr.eyebrow">TEK MOTOR · paretiz_core</p>
+            <h3 id="finalRunsTitle" data-i18n="fr.title">Nihai Koşular</h3>
+          </div>
+          <div class="final-runs-actions">
+            <button class="primary" type="button" data-open-explorer aria-haspopup="dialog" aria-controls="paretoExplorer" data-i18n="fr.btn.explorer">Pareto gezgini</button>
+            <button class="btn-secondary" id="btnReloadFinalRuns" type="button" data-i18n="fr.btn.reload">Yeniden oku</button>
+          </div>
+        </div>
+        <p class="card-note" data-i18n-html="fr.note">Bu panel hesap yapmaz. <code>06_analysis_outputs/final_runs</code> altındaki koşular
+          <code>py -3.13 -m etl publish-all</code> ile yayımlandıktan sonra sözleşme ve SHA-256 doğrulamasıyla gösterilir.
+          Tüm §7 kapıları geçmeyen koşu <b>nihai sonuç değil</b> olarak işaretlenir.</p>
+        <label class="final-superseded-toggle"><input type="checkbox" id="finalShowSuperseded"> <span data-i18n="fr.show_superseded">Yerine yenisi konmuş (eski) koşuları da göster</span></label>
+        <div id="finalRunsList" class="final-runs-list" aria-live="polite"></div>
+        <div id="finalRunDetail" class="final-run-detail" hidden></div>
+      </section>
+
+      <!-- 9. BİLİMSEL KABUL KAPILARI DENETİMİ (RESEARCH GATES) -->
+      <section class="gates-panel" id="gatesPanel" aria-labelledby="gatesTitle" hidden>
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow" data-i18n="main.platform_pilotu_kabul_kapilari">PLATFORM PİLOTU · KABUL KAPILARI</p>
+            <h3 id="gatesTitle" data-i18n="main.pilot_kaniti_icin_10_kabul">Pilot Kanıtı İçin 10 Kabul Kapısı</h3>
+          </div>
+          <button class="primary" id="btnAuditGates" type="button" data-i18n="main.kapilari_simdi_denetle">🛡️ Kapıları Şimdi Denetle</button>
+        </div>
+        <p class="card-note"><span data-i18n="main.bu_denetleyici_platformun_kendi_pilot">Bu denetleyici platformun kendi pilot kanıtını</span> <code>final_runner_spec.md</code> <span data-i18n="main.7_kapilarina_karsi_sinar_bos">§7 kapılarına karşı sınar; boş girdide tüm kapılar fail-closed kalır.</span> <code>paretiz_core</code> <span data-i18n="main.nihai_kosularinin_kapilari_yukaridaki">nihai koşularının kapıları yukarıdaki</span> <b data-i18n="main.nihai_kosular">Nihai Koşular</b> <span data-i18n="main.panelindedir">panelindedir.</span></p>
+
+        <div class="gates-grid" id="gatesGrid">
+          <div class="gate-loading" data-i18n="main.kabul_kapilari_denetimi_bekleniyor">Kabul kapıları denetimi bekleniyor…</div>
+        </div>
+      </section>
+
+      <!-- SİSTEM DURUMU -->
+      <section class="readiness" id="readinessPanel" aria-labelledby="readinessTitle">
+        <div>
+          <p class="eyebrow" data-i18n="main.sistem_kabul_ve_calisma_durumu">SİSTEM KABUL VE ÇALIŞMA DURUMU</p>
+          <h3 id="readinessTitle" data-i18n="main.platform_servisleri">Platform Servisleri</h3>
+        </div>
+        <ul>
+          <li id="readyApi" data-state="waiting"><i></i><span data-i18n="main.yerel_api">Yerel API</span><b data-i18n="main.kontrol_ediliyor">Kontrol ediliyor</b></li>
+          <li id="readyMap" data-state="waiting"><i></i><span data-i18n="main.3b_harita_motoru">3B Harita Motoru</span><b data-i18n="main.geometri_bekleniyor">Geometri bekleniyor</b></li>
+          <li id="readyOverview" data-state="waiting"><i></i><span data-i18n="main.mevcut_analiz_ozeti">Mevcut Analiz Özeti</span><b data-i18n="main.ozet_bekleniyor">Özet bekleniyor</b></li>
+          <li id="readyRun" data-state="waiting"><i></i><span data-i18n="main.deney_calistirma">Deney Çalıştırma</span><b data-i18n="main.kayit_yok">Kayıt yok</b></li>
+        </ul>
+        <p class="readiness-note" id="readinessNote" data-i18n-default="main.bu_panel_yalnizca_yerel_api">Bu panel yalnızca yerel API’nin bildirdiği durumları gösterir; sahte sonuç üretmez.</p>
+      </section>
+    </section>
+
+    <!-- RESIZABLE SPLITTER HANDLE FOR RIGHT EVIDENCE PANEL -->
+    <div class="splitter-resizer" id="rightSplitter" role="separator" aria-orientation="vertical" aria-label="Kanıt Odası panel genişliği" aria-valuemin="240" aria-valuemax="800" aria-valuenow="400" tabindex="0" title="Sola doğru sürükleyerek veya ok tuşlarıyla Kanıt Odası panelini genişletin / daraltın" data-i18n-attr="title:main.sola_dogru_surukleyerek_veya_ok;aria-label:main.kanit_odasi_panel_genisligi"></div>
+
+    <!-- SAĞ PANEL: SENARYO PARAMETRELERİ & KANIT KAYDI -->
+    <aside class="evidence-panel" id="rightRail" aria-label="Senaryo ve kanıt paneli" data-i18n-attr="aria-label:main.senaryo_ve_kanit_paneli">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow" data-i18n="main.paretiz_karar_is_akisi">PARETİZ KARAR İŞ AKIŞI</p>
+          <h2 data-i18n="main.karar_calisma_alani">Karar Çalışma Alanı</h2>
+        </div>
+      </div>
+
+      <div class="right-analysis-dock" id="rightAnalysisDock" aria-live="polite">
+        <section class="decision-overview" id="decisionOverview" aria-labelledby="decisionOverviewTitle">
+          <div class="decision-overview-head">
+            <div><p class="eyebrow" data-i18n="main.aktif_gorev">AKTİF GÖREV</p><h3 id="decisionOverviewTitle" data-i18n-default="main.calisma_alanini_kesfet">Çalışma alanını keşfet</h3></div>
+            <span class="scientific-state scientific-state-pilot" data-i18n="main.pilot_nihai_degil">Pilot · nihai değil</span>
+          </div>
+          <p id="decisionOverviewCopy" data-i18n-default="main.katmanlari_acin_mahalle_veya_park">Katmanları açın, mahalle veya park seçin ve mekânsal bağlamı inceleyin. Harita tüm karar aşamalarında sabit kalır.</p>
+          <div class="decision-quick-actions">
+            <button class="secondary" type="button" data-open-module="datamgmt" data-i18n="main.veri_sagligi">Veri sağlığı</button>
+            <button class="secondary" type="button" data-open-module="analytics" data-i18n="main.analiz_araclari">Analiz araçları</button>
+            <button class="secondary" type="button" data-open-module="export" data-i18n="main.raporla">Raporla</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="evidence">
+        <dl>
+          <div><dt data-i18n="main.calisma_adi">Çalışma Adı</dt><dd id="runName">—</dd></div>
+          <div><dt data-i18n="main.veri_surumu">Veri Sürümü</dt><dd id="dataVersion" data-i18n-default="main.yerel_api_bekleniyor">Yerel API bekleniyor</dd></div>
+          <div><dt data-i18n="main.analitik_crs">Analitik CRS</dt><dd><b>EPSG:5253</b></dd></div>
+          <div><dt data-i18n="main.yontem">Yöntem</dt><dd data-i18n="main.highs_lp_nsga_ii">HiGHS LP + NSGA-II</dd></div>
+          <div><dt data-i18n="main.dogrulama">Doğrulama</dt><dd id="validationState" data-i18n-default="main.henuz_calistirilmadi">Henüz çalıştırılmadı</dd></div>
+        </dl>
+        <p class="hint" id="prototypeEvidence" hidden></p>
+        <span id="sceneDataState" hidden></span>
+        <span id="sceneCoordinates" hidden></span>
+      </section>
+
+      <section class="objective-legend-sidebar" aria-labelledby="objectiveLegendTitle">
+        <span class="eyebrow" id="objectiveLegendTitle" data-i18n="main.optimizasyon_amac_ailesi">OPTİMİZASYON AMAÇ AİLESİ</span>
+        <p class="objective-intro" data-i18n="main.tum_amaclar_birlikte_en_kucuklenir">Tüm amaçlar birlikte en küçüklenir.</p>
+        <div class="obj-item"><b class="tag-u objective-symbol" data-i18n="main.min_u">min U</b><span><strong data-i18n="main.karsilanmayan_kirilgan_talep">Karşılanmayan kırılgan talep</strong><small>Σ dᵢ · vᵢ · yᵢ</small></span></div>
+        <div class="obj-item"><b class="tag-c objective-symbol" data-i18n="main.min_c">min C</b><span><strong data-i18n="main.ag_seyahat_suresi_ve_empedansi">Ağ seyahat süresi ve empedansı</strong><small>Σ cᵢⱼ · xᵢⱼ</small></span></div>
+        <div class="obj-item"><b class="tag-r objective-symbol" data-i18n="main.min_r">min R</b><span><strong data-i18n="main.ust_kuyruk_erisim_riski">Üst-kuyruk erişim riski</strong><small data-i18n="main.cvar0_90_c">CVaR₀․₉₀(C)</small></span></div>
+        <div class="obj-item"><b class="tag-q objective-symbol" data-i18n="main.min_q">min Q</b><span><strong data-i18n="main.bagil_yatirim_maliyeti">Bağıl yatırım maliyeti</strong><small>Σ fⱼ · zⱼ</small></span></div>
+      </section>
+
+      <section class="recent-runs" aria-labelledby="recentRunsTitle">
+        <div class="section-title">
+          <h3 id="recentRunsTitle" data-i18n="main.son_deney_kayitlari">Son Deney Kayıtları</h3>
+          <span class="pill" id="recentRunsCount" data-i18n-default="main.0_kayit">0 kayıt</span>
+        </div>
+        <p class="hint" id="recentRunsEmpty" data-i18n="main.yerel_kayit_deposunda_henuz_deney">Yerel kayıt deposunda henüz deney tanımı yok.</p>
+        <ol id="recentRuns" hidden></ol>
+        <p class="hint" id="runIntegrityState" data-i18n-default="main.kayit_butunlugu_henuz_dogrulanmadi">Kayıt bütünlüğü henüz doğrulanmadı.</p>
+        <p class="hint" data-i18n="main.kayitlar_henuz_yurutulmus_optimizasyon_sonucu">Kayıtlar henüz yürütülmüş optimizasyon sonucu değildir.</p>
+      </section>
+
+      <section class="recent-runs" aria-labelledby="experimentArtifactsTitle">
+        <div class="section-title">
+          <h3 id="experimentArtifactsTitle" data-i18n="main.muhurlu_pilot_kanitlari">Mühürlü Pilot Kanıtları</h3>
+          <span class="pill" id="experimentArtifactsCount" data-i18n-default="main.0_paket">0 paket</span>
+        </div>
+        <p class="hint" id="experimentArtifactsEmpty" data-i18n="main.henuz_kalici_pilot_kanit_paketi">Henüz kalıcı pilot kanıt paketi yok.</p>
+        <ol id="experimentArtifacts" hidden></ol>
+        <p class="hint" id="artifactIntegrityState" data-i18n-default="main.pilot_kanit_zinciri_henuz_dogrulanmadi">Pilot kanıt zinciri henüz doğrulanmadı.</p>
+        <p class="hint" data-i18n="main.bu_paketler_append_only_yerel">Bu paketler append-only yerel kanıttır; FUR sonucu veya nihai tez bulgusu değildir.</p>
+      </section>
+
+      <section class="next-action">
+        <p class="eyebrow" data-i18n="main.deney_sozlesmesi">DENEY SÖZLEŞMESİ</p>
+        <h3 id="nextTitle" data-i18n-default="main.senaryoyu_dogrula_kaydet">Senaryoyu Doğrula & Kaydet</h3>
+        <p id="nextCopy" data-i18n-default="main.deney_kaydedildiginde_parametreler_sha256_girdi">Deney kaydedildiğinde parametreler, SHA256 girdi manifesti ve seed dizisi burada arşivlenir.</p>
+        <div class="experiment-contract-controls">
+          <span class="control-label" data-i18n="main.mudahale_kapsami">Müdahale kapsamı</span>
+          <div class="chip-group" role="group" aria-label="Müdahale türü" data-i18n-attr="aria-label:main.mudahale_turu">
+            <button class="chip on" type="button" data-intervention="create" data-i18n="main.create">+ Create</button>
+            <button class="chip on" type="button" data-intervention="upgrade" data-i18n="main.upgrade">↑ Upgrade</button>
+          </div>
+          <label for="budget"><span id="budgetValue" data-i18n="main.orta_bagil_50">Orta · Bağıl 50</span><input id="budget" type="range" min="10" max="100" value="50" step="5"></label>
+        </div>
+        <button class="primary wide" id="runButton" type="button" data-i18n-default="main.deney_tanimini_kaydet">Deney Tanımını Kaydet</button>
+      </section>
+    </aside>
+  </main>
+
+  <section class="territorial-map-window" id="territorialMapWindow" role="dialog" aria-modal="true" aria-labelledby="territorialWindowTitle" hidden>
+    <header class="territorial-window-header">
+      <div class="territorial-window-brand">
+        <span class="territorial-window-mark">P</span>
+        <div><small data-i18n="main.paretiz_olcek_bazli_mekansal_analiz">PARETİZ · ÖLÇEK BAZLI MEKÂNSAL ANALİZ</small><h2 id="territorialWindowTitle" data-i18n-default="main.mahalle_analiz_haritasi">Mahalle Analiz Haritası</h2></div>
+      </div>
+      <div class="territorial-window-tabs" role="tablist" aria-label="Analiz ölçeği" data-i18n-attr="aria-label:main.analiz_olcegi">
+        <button type="button" role="tab" data-territorial-scale="mahalle" aria-selected="true" data-i18n="main.mahalle_2">◇ Mahalle</button>
+        <button type="button" role="tab" data-territorial-scale="h3" aria-selected="false" data-i18n="main.h3_grid_r9">⬡ H3 Grid · r9</button>
+      </div>
+      <div class="territorial-window-actions">
+        <span id="territorialWindowSourceState" data-i18n-default="main.kaynak_hazirlaniyor">Kaynak hazırlanıyor</span>
+        <button type="button" id="btnCloseTerritorialWindow" aria-label="Analiz haritasını kapat" data-i18n-attr="aria-label:main.analiz_haritasini_kapat">×</button>
+      </div>
+    </header>
+
+    <div class="territorial-window-body">
+      <section class="territorial-window-map-stage" aria-label="Tematik analiz haritası" data-i18n-attr="aria-label:main.tematik_analiz_haritasi">
+        <div id="territorialMapCanvas"></div>
+        <div class="territorial-window-map-controls">
+          <label><span data-i18n="main.gosterge">Gösterge</span>
+            <select id="territorialWindowMetric"><option data-i18n="main.gosterge_katalogu_yukleniyor">Gösterge kataloğu yükleniyor…</option></select>
+          </label>
+          <button type="button" id="btnRefreshTerritorialMap" data-i18n-default="main.haritayi_guncelle">Haritayı Güncelle</button>
+        </div>
+        <div class="territorial-window-legend">
+          <div><span data-i18n="main.dusuk">Düşük</span><i></i><span data-i18n="main.yuksek">Yüksek</span></div>
+          <p id="territorialWindowLegendText" data-i18n-default="main.gosterge_bekleniyor">Gösterge bekleniyor</p>
+        </div>
+        <p class="territorial-window-map-status" id="territorialWindowMapStatus" role="status" data-i18n-default="main.analiz_haritasi_hazirlaniyor">Analiz haritası hazırlanıyor…</p>
+      </section>
+
+      <aside class="territorial-window-inspector">
+        <div class="territorial-window-summary">
+          <p class="eyebrow" id="territorialWindowScaleEyebrow" data-i18n-default="main.mahalle_olcegi">MAHALLE ÖLÇEĞİ</p>
+          <h3 id="territorialWindowMetricTitle" data-i18n-default="main.gosterge_seciliyor">Gösterge seçiliyor</h3>
+          <p id="territorialWindowUniverse" data-i18n-default="main.izmir_fur_analiz_evreni">İzmir FUR analiz evreni</p>
+        </div>
+        <div class="territorial-window-kpis">
+          <div><span data-i18n="main.birim">Birim</span><b id="territorialWindowCount">—</b></div>
+          <div><span data-i18n="main.en_dusuk">En düşük</span><b id="territorialWindowMin">—</b></div>
+          <div><span data-i18n="main.ortalama">Ortalama</span><b id="territorialWindowMean">—</b></div>
+          <div><span data-i18n="main.en_yuksek">En yüksek</span><b id="territorialWindowMax">—</b></div>
+        </div>
+
+        <section class="territorial-window-selection" id="territorialWindowSelection">
+          <small data-i18n="main.haritadan_birim_sec">HARİTADAN BİRİM SEÇ</small>
+          <h3 id="territorialWindowSelectionTitle" data-i18n-default="main.henuz_secim_yok">Henüz seçim yok</h3>
+          <div id="territorialWindowSelectionFacts"><p data-i18n="main.bir_mahalle_veya_h3_hucresine">Bir mahalle veya H3 hücresine tıklayarak gerçek öznitelikleri inceleyin.</p></div>
+        </section>
+
+        <section class="territorial-window-gini">
+          <div><p class="eyebrow">PLANX GEOSTATS LAB</p><h3 data-i18n="main.mekansal_esitsizlik">Mekânsal Eşitsizlik</h3></div>
+          <div class="territorial-window-gini-controls">
+            <label><span data-i18n="main.k_komsu">K komşu</span> <input id="territorialWindowK" type="number" min="1" max="32" value="8"></label>
+            <label><span data-i18n="main.permutasyon">Permütasyon</span> <select id="territorialWindowPermutations"><option value="99">99</option><option value="499">499</option><option value="999">999</option></select></label>
+          </div>
+          <button type="button" id="btnTerritorialWindowGini" data-i18n-default="main.spatial_gini_hesapla">Spatial Gini Hesapla</button>
+          <div class="territorial-window-gini-results" id="territorialWindowGiniResults" hidden>
+            <div><span data-i18n="main.klasik_gini">Klasik Gini</span><b id="territorialWindowGiniClassic">—</b></div>
+            <div><span data-i18n="main.mekansal_pay">Mekânsal pay</span><b id="territorialWindowGiniShare">—</b></div>
+            <div><span data-i18n="main.kutuplasma">Kutuplaşma</span><b id="territorialWindowPolarization">—</b></div>
+            <div><span>p</span><b id="territorialWindowP">—</b></div>
+          </div>
+          <p id="territorialWindowGiniNote" data-i18n-default="main.secili_olcek_ve_gosterge_icin">Seçili ölçek ve gösterge için komşuluk ayrıştırmasını çalıştırın.</p>
+        </section>
+
+        <p class="territorial-window-method" data-i18n="main.gercek_h3_r9_indeks_sistemi">Gerçek H3 r9 indeks sistemi · 11 FUR ilçesi kesişim kuralıyla eksiksiz kaplanır · NULL metrikli hücreler silik kalır · Analitik CRS EPSG:5253.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PARETO GEZGİNİ: yayımlanmış paretiz_core koşusunun salt-okunur incelemesi -->
+  <section class="pareto-explorer" id="paretoExplorer" role="dialog" aria-modal="true" aria-labelledby="pxHeading" hidden>
+    <header class="px-header">
+      <div class="px-title">
+        <small data-i18n="px.eyebrow">PARETİZ · PARETO GEZGİNİ · otomatik “en iyi” seçimi yok</small>
+        <h2 id="pxHeading"><span id="pxTitle" data-i18n="px.title">Pareto gezgini</span> <span id="pxReady" class="final-badge final-badge-not-final" data-i18n-default="main.nihai_sonuc_degil">Nihai sonuç değil</span></h2>
+        <p id="pxStatus" class="px-note" role="status"></p>
+      </div>
+      <div class="px-header-controls">
+        <label><span data-i18n="px.run_label">Koşu</span> <select id="pxRun"></select></label>
+        <label class="px-check"><input type="checkbox" id="pxShowSuperseded"> <span data-i18n="px.old_runs">eski koşular</span></label>
+        <button class="btn-secondary" id="pxClose" type="button" aria-label="Pareto gezginini kapat" data-i18n="px.close" data-i18n-attr="aria-label:px.close_aria">Kapat</button>
+      </div>
+    </header>
+    <div class="px-body">
+      <section class="px-left" aria-label="Amaç uzayı" data-i18n-attr="aria-label:px.objective_space">
+        <div class="px-toolbar">
+          <label><span data-i18n="px.color">Renk</span> <select id="pxColorBy"></select></label>
+          <label><span data-i18n="px.seed_focus">Seed odağı</span> <select id="pxSeedFocus"></select></label>
+          <label class="px-check"><input type="checkbox" id="pxShowExact" checked> <span data-i18n="px.exact_front">kesin referans cephesi</span></label>
+          <button class="btn-secondary" id="pxClearBrush" type="button" disabled data-i18n="px.clear_brush">Fırçayı temizle</button>
+          <form id="pxGoto" class="px-goto"><label><span data-i18n="px.goto_label">Çözüm</span> <input id="pxGotoId" type="text" size="7" placeholder="S0012" aria-label="Çözüm kimliği" data-i18n-attr="aria-label:px.goto_aria"></label><button class="btn-secondary" type="submit" data-i18n="px.go">Git</button></form>
+        </div>
+        <p class="px-note" data-i18n="px.brush_help">Hücrede sürükleyerek 2B fırça, paralel eksende dikey sürükleyerek aralık seçin. Fırçalar sizin tercihinizdir; sistem bir portföyü öne çıkarmaz. Halkalar: kesin referans (küçük örnek) cephesi.</p>
+        <div id="pxMatrix" class="px-matrix"></div>
+        <div id="pxParallel" class="px-parallel"></div>
+        <h3 class="px-h" data-i18n="px.h.seeds">Seed'ler ve birleşik küme</h3>
+        <div id="pxSeeds" class="px-seeds"></div>
+      </section>
+      <section class="px-right" aria-label="Harita ve portföy" data-i18n-attr="aria-label:px.map_portfolio_aria">
+        <div class="px-map-tabs" role="group" aria-label="Harita görünümü" data-i18n-attr="aria-label:px.map_view">
+          <button type="button" class="btn-secondary" data-px-map="frequency" aria-pressed="true" data-i18n="px.tab.freq">Seçim sıklığı</button>
+          <button type="button" class="btn-secondary" data-px-map="portfolio" aria-pressed="false" data-i18n="px.tab.portfolio">Seçili portföy</button>
+        </div>
+        <div id="pxMap" class="px-map" role="region" aria-label="Yerel altlıklı portföy haritası" data-i18n-attr="aria-label:px.map_aria"></div>
+        <p id="pxMapStatus" class="px-note" role="status"></p>
+        <h3 class="px-h"><span data-i18n="px.h.brushed">Fırça içindeki portföyler</span> <small id="pxSelectionCount"></small></h3>
+        <div id="pxSelection"></div>
+        <div id="pxPortfolio" class="px-portfolio" aria-live="polite"></div>
+        <h3 class="px-h" data-i18n="px.h.compare">Karşılaştırma (en çok 3)</h3>
+        <div id="pxCompare"></div>
+      </section>
+    </div>
+  </section>
+
+  <dialog class="shortcuts-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+    <h2 id="shortcutsTitle" data-i18n="main.klavye_kisayollari">Klavye kısayolları</h2>
+    <dl>
+      <div><dt><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>5</kbd></dt><dd data-i18n="main.karar_gorevleri_kesfet_teshis_uret">Karar görevleri: Keşfet, Teşhis, Üret, Karşılaştır, Doğrula</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></dt><dd data-i18n="main.gorev_sekmeleri_arasinda_gezin">Görev sekmeleri arasında gezin</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd data-i18n="main.acik_cekmeceyi_menuyu_veya_secimi">Açık çekmeceyi, menüyü veya seçimi kapat</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd data-i18n="main.acik_koyu_tema">Açık / koyu tema</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd data-i18n="main.bu_pencere">Bu pencere</dd></div>
+      <div><dt><kbd>Tab</kbd> · <kbd>Enter</kbd></dt><dd data-i18n="main.pareto_grafigindeki_noktalari_sec">Pareto grafiğindeki noktaları seç</dd></div>
+    </dl>
+    <button class="primary" id="shortcutsClose" type="button" data-i18n="main.kapat">Kapat</button>
+  </dialog>
+
+  <script src="config.js?v=20261112-b2"></script>
+  <script src="vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
+  <script src="vendor/three-0.160.0/three.min.js"></script>
+  <script src="app.js?v=20261205c"></script>
+  <script src="territorial-window.js?v=20261113-i18n2"></script>
+  <script src="final-runs.js?v=20261113-i18n"></script>
+  <script src="pareto-explorer.js?v=20261113-i18n"></script>
+  <script src="vendor/echarts-5.4.3/echarts.min.js"></script>
+  <script src="ext/ext-core.js?v=20261205c"></script>
+  <script src="ext/radial.js?v=20261205c"></script>
+  <script src="ext/spatial.js?v=20261205c"></script>
+  <script src="ext/mapux.js?v=20261205c"></script>
+  <script src="ext/sites.js?v=20261205c"></script>
+  <script src="ext/webgis.js?v=20261205c"></script>
+  <script src="ext/measure.js?v=20261205c"></script>
+  <script src="ext/robust.js?v=20261205c"></script>
+  <script src="ext/phasing.js?v=20261205c"></script>
+  <script src="ext/equity.js?v=20261205c"></script>
+  <script src="ext/multimap.js?v=20261205c"></script>
+  <script src="ext/whatif.js?v=20261205c"></script>
+  <script src="ext/decide.js?v=20261205c"></script>
+  <script src="ext/importer.js?v=20261205c"></script>
+  <script src="ext/shade.js?v=20261205c"></script>
+  <script src="ext/story.js?v=20261205c"></script>
+  <script src="ext/standards.js?v=20261205c"></script>
+  <script src="ext/coolwalk.js?v=20261205c"></script>
+  <script src="ext/dossier.js?v=20261205c"></script>
+  <script src="ext/disrupt.js?v=20261205c"></script>
+  <script src="ext/flow.js?v=20261205c"></script>
+  <script src="ext/notes.js?v=20261205c"></script>
+  <script src="ext/atlas.js?v=20261205c"></script>
+  <script src="ext/cockpit.js?v=20261205c"></script>
+  <script src="ext/help.js?v=20261205c"></script>
+  <script src="ext/bundle.js?v=20261205c"></script>
+  <script src="ext/feasible.js?v=20261205c"></script>
+  <script src="ext/crowding.js?v=20261205c"></script>
+  <script src="ext/sheets.js?v=20261205c"></script>
+  <script src="ext/flows.js?v=20261205c"></script>
+  <script src="ext/site3d.js?v=20261205c"></script>
+  <script src="ext/budget.js?v=20261205c"></script>
+  <script src="ext/front3d.js?v=20261205c"></script>
+  <script src="ext/offline.js?v=20261205c"></script>
+  <script src="ext/evidence.js?v=20261205c"></script>
+  <script src="ext/deck.js?v=20261205c"></script>
+  <script src="ext/catalog.js?v=20261205c"></script>
+  <script src="ext/scenario.js?v=20261205c"></script>
+  <script src="ext/districts.js?v=20261205c"></script>
+  <script src="ext/monitor.js?v=20261205c"></script>
+  <script src="ext/plotsheet.js?v=20261205c"></script>
+</body>
+</html>

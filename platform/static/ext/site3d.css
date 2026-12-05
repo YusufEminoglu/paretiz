@@ -1,0 +1,66 @@
+/* PARETİZ ext module: site3d — 3B Alan Görünümü / 3D Site View. Colours come from paretiz-theme.css tokens. */
+.ext-panel.s3-panel { width: min(980px, calc(100% - 28px)); max-height: calc(100% - 80px); }
+.s3-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 12.5px; color: var(--ink, #2d2925); }
+.s3-top, .s3-bottom { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.s3-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; min-width: 0; }
+.s3-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--muted, #6f665c); font-size: 11.5px; }
+.s3-row { display: flex; gap: 6px; min-width: 0; }
+.s3-root input[type="text"], .s3-root select { font: inherit; font-size: 12.5px; min-height: 30px; min-width: 0; padding: 3px 7px; border: 1px solid var(--line2, #ece2d4); border-radius: 7px; background: var(--panel, #fff); color: var(--ink, #2d2925); }
+.s3-id { width: 150px; max-width: 100%; text-transform: uppercase; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.s3-btn { font: inherit; font-weight: 600; min-height: 30px; border: 1px solid var(--line2, #ece2d4); background: var(--panel3, #f5efe4); color: var(--ink, #2d2925); border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.s3-btn:hover { border-color: var(--teal, #1f9b8e); }
+.s3-btn.primary { background: var(--teal-d, #14756a); border-color: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.s3-root button:focus-visible, .s3-root input:focus-visible, .s3-root select:focus-visible, .s3-view:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 1px; }
+.s3-pf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 8px; border-radius: 9px; background: var(--panel2, #faf6ef); border: 1px solid var(--line2, #ece2d4); }
+.s3-pf > span:first-child { font-weight: 700; }
+.s3-pf-pos { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--muted, #6f665c); overflow-wrap: anywhere; }
+.s3-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.s3-info strong { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.s3-kind { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.s3-kind i { width: 11px; height: 11px; border-radius: 3px; background: var(--k); display: inline-block; }
+.s3-muted, .s3-small { color: var(--muted, #6f665c); }
+.s3-small { margin: 0; font-size: 11px; line-height: 1.4; }
+.s3-note { margin: 0; color: var(--muted, #6f665c); line-height: 1.45; }
+.s3-err { margin: 0; color: var(--final-no, #9a4a33); overflow-wrap: anywhere; }
+.s3-warn, .s3-warn-inline { color: var(--pilot, #8a5a12); }
+.s3-warn { padding: 8px 10px; border-radius: 9px; background: var(--pilot-bg, #fbf1de); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.s3-warn p { margin: 0; }
+
+.s3-stage { position: relative; width: 100%; height: clamp(280px, 56vh, 620px); border-radius: 10px; overflow: hidden; border: 1px solid var(--line, #e3d7c6); background: var(--bg2, #efe8dd); }
+.s3-stage[hidden] { display: none; }
+.s3-view { position: absolute; inset: 0; touch-action: none; }
+.s3-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.s3-canvas:active { cursor: grabbing; }
+.s3-north { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; background: var(--glass, rgba(255,255,255,.94)); box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.s3-north svg { display: block; }
+.s3-north .s3-n { fill: var(--terracotta, #c96e52); }
+.s3-north .s3-s { fill: var(--muted, #6f665c); }
+.s3-north .s3-nt { font: 800 6.5px "DM Sans", system-ui, sans-serif; fill: var(--ink, #2d2925); }
+.s3-scale { position: absolute; left: 10px; bottom: 10px; height: 6px; border: 2px solid var(--ink, #2d2925); border-top: 0; pointer-events: none; min-width: 20px; }
+.s3-scale span { position: absolute; left: 0; bottom: 6px; font-size: 11px; font-weight: 700; color: var(--ink, #2d2925); white-space: nowrap; text-shadow: 0 0 3px var(--panel, #fff), 0 0 3px var(--panel, #fff); }
+.s3-msg { position: absolute; inset: auto 10px 40px 10px; margin: 0; padding: 8px; border-radius: 8px; background: var(--panel, #fff); color: var(--final-no, #9a4a33); }
+
+.s3-ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; align-items: start; }
+.s3-ctl > .s3-small, .s3-ctl > .s3-legend { grid-column: 1 / -1; }
+.s3-dates { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line2, #ece2d4); border-radius: 9px; overflow: hidden; align-self: start; max-width: 100%; }
+.s3-dates button { font: inherit; font-weight: 600; min-height: 30px; padding: 3px 9px; border: 0; border-right: 1px solid var(--line2, #ece2d4); background: var(--panel2, #faf6ef); color: var(--ink, #2d2925); cursor: pointer; }
+.s3-dates button:last-child { border-right: 0; }
+.s3-dates button[aria-pressed="true"] { background: var(--teal-d, #14756a); color: var(--panel, #fff); }
+.s3-time { display: flex; flex-direction: column; gap: 3px; color: var(--muted, #6f665c); min-width: 0; }
+.s3-time b { color: var(--ink, #2d2925); font-family: "JetBrains Mono", ui-monospace, monospace; }
+.s3-slider { width: 100%; accent-color: var(--teal-d, #14756a); }
+.s3-readout { display: flex; flex-wrap: wrap; gap: 6px 16px; min-width: 0; }
+.s3-readout div { display: flex; flex-direction: column; min-width: 0; }
+.s3-readout span { color: var(--muted, #6f665c); font-size: 11px; }
+.s3-readout strong { font-size: 13px; overflow-wrap: anywhere; }
+.s3-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s3-check { display: inline-flex; align-items: center; gap: 5px; color: var(--ink2, #524c45); }
+.s3-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--muted, #6f665c); }
+.s3-chip { display: inline-flex; align-items: center; gap: 4px; }
+.s3-chip i { width: 12px; height: 10px; border-radius: 2px; border: 1px solid rgba(0,0,0,.18); display: inline-block; }
+
+@media (max-width: 720px) {
+  .s3-ctl { grid-template-columns: minmax(0, 1fr); }
+  .s3-stage { height: clamp(240px, 46vh, 420px); }
+  .s3-id { width: 120px; }
+}

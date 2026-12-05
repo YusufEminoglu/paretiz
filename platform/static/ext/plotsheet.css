@@ -1,0 +1,26 @@
+/* PARETİZ ext module: plotsheet — Harita Paftası. Colours from paretiz-theme.css tokens. */
+.plotsheet-root { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plotsheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.plotsheet-grid select, .plotsheet-grid input { width: 100%; box-sizing: border-box; }
+.plotsheet-viewbtn { display: flex; align-items: flex-end; min-width: 0; }
+.plotsheet-viewbtn .ext-btn { width: 100%; }
+.plotsheet-layers { border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 6px 10px 8px; margin: 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; min-width: 0; }
+.plotsheet-layers legend { font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); padding: 0 4px; }
+.plotsheet-check { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--ink2, #524c45); min-width: 0; overflow-wrap: anywhere; }
+.plotsheet-check input { accent-color: var(--teal, #1f9b8e); margin: 2px 0 0; flex: 0 0 auto; }
+.plotsheet-box { border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 8px 10px; margin: 0; display: flex; flex-direction: column; gap: 7px;
+  background: var(--panel2, #faf6ef); min-width: 0; }
+.plotsheet-box summary { font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); cursor: pointer; }
+.plotsheet-box summary:focus-visible { outline: 2px solid var(--focus-ring, #14756a); outline-offset: 2px; border-radius: 4px; }
+.plotsheet-plan { display: flex; flex-direction: column; gap: 3px; min-height: 18px; }
+.plotsheet-sum { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--teal-d, #14756a); font-variant-numeric: tabular-nums; }
+.plotsheet-progress { height: 8px; border-radius: 4px; background: var(--line2, #ece2d4); overflow: hidden; }
+.plotsheet-progress i { display: block; height: 100%; background: var(--teal, #1f9b8e); transition: width .3s ease; }
+.plotsheet-job a { color: var(--teal-d, #14756a); font-weight: 600; }
+.plotsheet-preview img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line, #e3d7c6); border-radius: 6px; background: #fff; }
+.plotsheet-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .plotsheet-grid, .plotsheet-layers { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .plotsheet-progress i { transition: none; } }

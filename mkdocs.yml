@@ -1,0 +1,110 @@
+site_name: PARETİZ
+site_description: >-
+  Capacity-constrained, network-based multi-objective park intervention portfolios
+  (exact MIP reference + NSGA-II) and a planning-support platform.
+site_author: Yusuf Eminoğlu
+site_url: https://geophilo1.gitlab.io/paretiz/
+repo_url: https://github.com/YusufEminoglu/paretiz
+repo_name: YusufEminoglu/paretiz
+edit_uri: ""
+copyright: >-
+  &copy; 2026 Yusuf Eminoğlu &middot; BSD-3-Clause &middot;
+  third-party material is listed under About &rsaquo; Licence and notices
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: deep orange
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: deep orange
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+hooks:
+  - overrides/hooks/version.py
+
+extra_css:
+  - stylesheets/extra.css
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
+extra_javascript:
+  - javascripts/katex.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Model:
+      - model/index.md
+      - Evaluation policy and objectives: model/evaluation.md
+      - Exact reference and baselines: model/exact.md
+      - NSGA-II search: model/nsga2.md
+      - Quality metrics: model/metrics.md
+      - Gates and result contract: model/contract.md
+  - Platform:
+      - platform/index.md
+      - Tools: platform/tools.md
+      - Araçlar (Türkçe): platform/araclar.md
+      - Configuration and deployment: platform/configuration.md
+  - API:
+      - api/index.md
+      - HTTP arayüzü kılavuzu (Türkçe): api/kilavuz.md
+  - Data and reproducibility: data.md
+  - About:
+      - about/index.md
+      - How to cite: about/citing.md
+      - Changelog: about/changelog.md
+      - Licence and notices: about/license.md
+      - Contributing: about/contributing.md

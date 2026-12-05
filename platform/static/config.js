@@ -1,0 +1,45 @@
+/** Single place for local API integration. No remote service is assumed.
+ *  Archived (out-of-scope) endpoints were removed on 2026-11-12; see docs/AUDIT_2026-11.md. */
+window.PARKOPT_CONFIG = {
+  apiBaseUrl: "/api/v1",
+  endpoints: {
+    health: "/health",
+    study: "/study",
+    profiles: "/profiles",
+    pilotUnits: "/pilot/units",
+    pilotOptimize: "/pilot/optimize",
+    mapStudyArea: "/map/study-area",
+    mapLayers: "/map/layers",
+    mapDataHealth: "/map/data-health",
+    mapLayer: "/map/layer",
+    mapLayerSchema: "/map/layer",
+    mahalleContext: "/mahalle",
+    mahalleRankings: "/mahalle-rankings",
+    mapCandidates: "/map/candidates",
+    scenarioValidate: "/scenarios/validate",
+    dashboardOverview: "/dashboard/overview",
+    dashboardBaseline: "/dashboard/baseline",
+    dashboardPareto: "/dashboard/pareto",
+    gatesAudit: "/gates/audit",
+    mcdaCompromise: "/mcda/compromise",
+    mcdaTopsis: "/mcda/topsis",
+    allocationFlowlines: "/allocation-flowlines",
+    scenariosCompareDelta: "/scenarios/compare-delta",
+    equityEvaluate: "/equity/evaluate",
+    routingCalculate: "/routing/calculate",
+    accessibilityServiceArea: "/accessibility/service-area",
+    accessibilityE2sfca: "/accessibility/e2sfca",
+    accessibilityH3: "/accessibility/h3",
+    intelligenceCatalog: "/intelligence/catalog",
+    intelligenceUnits: "/intelligence/units",
+    intelligenceInequality: "/intelligence/inequality",
+    intelligenceInterventions: "/intelligence/interventions",
+    runs: "/runs",
+    experimentArtifacts: "/experiment-artifacts",
+    finalRuns: "/final-runs",
+    methodologyReferences: "/methodology/references",
+    mapTiles: "/map/tiles"
+  },
+  // /api/health is probed for a changed source fingerprint or new publication; no full-data polling.
+  healthPollMs: 30000
+};

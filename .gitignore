@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.coverage*
+coverage.xml
+report.xml
+
+# Documentation build
+site/
+public/
+
+# Platform local state (run registry, notes, decision log, uploads, published runs, caches)
+platform/.local/
+platform/test-results/
+test-results/
+
+# Study data is never part of this repository
+platform/data/
+data/
+03_data_repository/
+06_analysis_outputs/
+*.parquet
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.tif
+*.tiff
+
+# Local compute policy (host names, affinities)
+src/paretiz_core/compute_policy.json

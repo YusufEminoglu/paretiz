@@ -1,0 +1,38 @@
+/* PARETİZ ext module: equity — Hakkaniyet Etkisi. Uses paretiz-theme.css tokens (light + dark). */
+.eq-panel.ext-panel-wide { width: min(720px, calc(100% - 28px)); }
+.eq-root { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.eq-root h5 { margin: 4px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.eq-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.eq-top select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
+.eq-loading { margin: 14px 4px; color: var(--muted, #6f665c); }
+.eq-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; overflow-wrap: anywhere; }
+.eq-warn { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); font-size: 12px; overflow-wrap: anywhere; }
+.eq-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; font-family: inherit; white-space: nowrap; }
+.eq-kpis { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+.eq-kpis .ext-kpi { min-width: 0; }
+.eq-kpis .ext-kpi b { font-size: 15px; overflow-wrap: anywhere; }
+.eq-kpis .ext-kpi small { display: block; font-size: 10.5px; color: var(--muted, #6f665c); margin-top: 2px; overflow-wrap: anywhere; }
+.eq-pane { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.eq-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.eq-seg .ext-btn { font-size: 12px; padding: 4px 9px; }
+.eq-legend { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+.eq-legend span { white-space: nowrap; }
+.eq-chart { height: 260px; }
+.eq-card { border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 8px 10px; background: var(--panel, #fff); min-width: 0; }
+.eq-card h4 { margin: 0 0 6px; font-size: 13.5px; overflow-wrap: anywhere; }
+.eq-card-table td, .eq-card-table th { white-space: normal; }
+.eq-cls { display: inline-block; padding: 0 7px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.eq-cls-gain { background: var(--final-ok-bg, #e2f2ef); color: var(--final-ok, #14756a); }
+.eq-cls-loss { background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); }
+.eq-cls-none, .eq-cls-nd { background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); }
+.eq-arrow { font-weight: 700; margin-left: 3px; }
+.eq-arrow.down { color: var(--teal-d, #14756a); }
+.eq-arrow.up { color: var(--final-no, #9a4a33); }
+.eq-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted, #6f665c); }
+.eq-root .ext-table-wrap { max-width: 100%; }
+
+@media (max-width: 480px) {
+  .eq-top { grid-template-columns: minmax(0, 1fr); }
+  .eq-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eq-chart { height: 220px; }
+}

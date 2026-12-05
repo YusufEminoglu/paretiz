@@ -1,0 +1,42 @@
+/* PARETİZ ext module: feasible — Uygulanabilirlik. Uses paretiz-theme.css tokens (light + dark). */
+.fz-panel.ext-panel-wide { width: min(720px, calc(100% - 28px)); }
+.fz-root { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fz-root h5 { margin: 6px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink2, #524c45); }
+.fz-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.fz-top select { width: 100%; max-width: 100%; }
+.fz-loading { margin: 14px 4px; color: var(--muted, #6f665c); }
+.fz-err { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--final-no-bg, #fbe9e2); color: var(--final-no, #9a4a33); font-size: 12px; overflow-wrap: anywhere; }
+.fz-warn { margin: 0; padding: 7px 10px; border-radius: 8px; background: var(--pilot-bg, #fbf1de); color: var(--pilot, #8a5a12); font-size: 12px; overflow-wrap: anywhere; }
+.fz-nd { display: inline-block; padding: 0 6px; border-radius: 99px; background: var(--veri-yok-bg, #f2ece2); color: var(--veri-yok-ink, #6f665c); font-size: 10.5px; white-space: nowrap; }
+.fz-kpis { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+.fz-kpis .ext-kpi { min-width: 0; }
+.fz-kpis .ext-kpi b { font-size: 15px; overflow-wrap: anywhere; }
+.fz-audit.ok { color: var(--final-ok, #14756a); font-family: inherit; font-size: 13px; }
+.fz-audit.no { color: var(--final-no, #9a4a33); font-family: inherit; font-size: 13px; }
+.fz-classbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line, #e3d7c6); }
+.fz-classbar span { display: block; min-width: 2px; }
+.fz-legend { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+.fz-legend span { white-space: nowrap; }
+.fz-pane { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fz-chart { height: 250px; }
+.fz-sentence { margin: 0; font-size: 12.5px; color: var(--ink2, #524c45); }
+.fz-cls { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; white-space: nowrap; }
+.fz-cls::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c, #9a9389); }
+.fz-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.fz-reasons { white-space: normal !important; min-width: 180px; font-size: 11.5px; }
+.fz-risk { max-height: 360px; }
+.fz-risk tbody tr { cursor: pointer; }
+.fz-dl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fz-card { border: 1px solid var(--line, #e3d7c6); border-radius: 10px; padding: 8px 10px; background: var(--panel, #fff); min-width: 0; }
+.fz-card h4 { margin: 0 0 6px; font-size: 13.5px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.fz-card h4 small { font-family: "DM Sans", system-ui, sans-serif; color: var(--muted, #6f665c); font-weight: 600; margin-left: 4px; }
+.fz-dl { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 3px 10px; margin: 0; font-size: 12px; }
+.fz-dl dt { color: var(--muted, #6f665c); }
+.fz-dl dd { margin: 0; overflow-wrap: anywhere; }
+.fz-root .ext-table-wrap { max-width: 100%; }
+
+@media (max-width: 480px) {
+  .fz-top { grid-template-columns: minmax(0, 1fr); }
+  .fz-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fz-dl { grid-template-columns: minmax(0, 1fr); }
+}
